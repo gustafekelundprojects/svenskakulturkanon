@@ -1,6 +1,10 @@
 // Skapar en Stripe Checkout-session för en beställning från svenskakulturkanon.se/bestall.
-// Miljövariabler i Vercel: STRIPE_SECRET_KEY (och valfritt SITE_URL).
-// Betalsätt (kort, Klarna, Swish) slås på i Stripe: Settings → Payment methods.
+// Miljövariabler i Vercel:
+//   STRIPE_SECRET_KEY  – helst en begränsad nyckel (rk_…): Checkout Sessions = Write, Products = Read.
+//   STRIPE_AUTOMATIC_TAX=true – momsen räknas av Stripe Tax (kräver registrering för Sverige i Dashboard → Tax).
+//   STRIPE_TAX_RATE_BOOK – reserv om Stripe Tax inte används: id för en fast skattesats 6 % inklusive (txr_…).
+//   SITE_URL (valfritt).
+// Betalsätt (kort, Klarna, Swish) slås på i Stripe: Settings → Payment methods. Ange aldrig payment_method_types här.
 import butik from '../butik.json' with { type: 'json' };
 
 const SITE = process.env.SITE_URL || 'https://svenskakulturkanon.se';
@@ -18,9 +22,12 @@ export async function POST(request) {
   if (antal > butik.max_antal_per_order) return json({ error: `Beställ högst ${butik.max_antal_per_order} böcker här. Större beställningar: svenskakulturkanon.se/foretagsgava` }, 400);
   const fraktId = butik.frakt[body.ship] ? body.ship : 'ombud';
   const fri = antal >= butik.fri_frakt_fran_antal;
+  const autoTax = process.env.STRIPE_AUTOMATIC_TAX === 'true';
 
   const p = new URLSearchParams();
   p.set('mode', 'payment');
+  p.set('integration_identifier', butik.stripe.integration_identifier);
+  if (autoTax) p.set('automatic_tax[enabled]', 'true');
   p.set('locale', 'sv');
   p.set('currency', butik.valuta);
   p.set('success_url', `${SITE}/tack?order={CHECKOUT_SESSION_ID}`);
@@ -37,7 +44,10 @@ export async function POST(request) {
     p.set(`line_items[${i}][price_data][product_data][name]`, pr.namn);
     p.set(`line_items[${i}][price_data][product_data][description]`, pr.beskrivning);
     p.set(`line_items[${i}][price_data][product_data][metadata][artikelnr]`, pr.artikelnr);
-    if (process.env.STRIPE_TAX_RATE_BOOK) p.set(`line_items[${i}][tax_rates][0]`, process.env.STRIPE_TAX_RATE_BOOK);
+    if (autoTax) {
+      p.set(`line_items[${i}][price_data][product_data][tax_code]`, butik.stripe.tax_code_bok);
+      p.set(`line_items[${i}][price_data][tax_behavior]`, 'inclusive'); // priserna på sajten är inklusive moms
+    } else if (process.env.STRIPE_TAX_RATE_BOOK) p.set(`line_items[${i}][tax_rates][0]`, process.env.STRIPE_TAX_RATE_BOOK);
   });
   const fr = butik.frakt[fraktId];
   p.set('shipping_options[0][shipping_rate_data][type]', 'fixed_amount');
@@ -45,16 +55,20 @@ export async function POST(request) {
   p.set('shipping_options[0][shipping_rate_data][fixed_amount][amount]', String(fri ? 0 : fr.pris * 100));
   p.set('shipping_options[0][shipping_rate_data][fixed_amount][currency]', butik.valuta);
   p.set('shipping_options[0][shipping_rate_data][metadata][frakt]', fraktId);
+  if (autoTax) { // frakt följer bokens momssats när den säljs tillsammans med boken
+    p.set('shipping_options[0][shipping_rate_data][tax_behavior]', 'inclusive');
+    p.set('shipping_options[0][shipping_rate_data][tax_code]', butik.stripe.tax_code_frakt);
+  }
   p.set('metadata[frakt]', fraktId);
   p.set('metadata[kalla]', 'svenskakulturkanon.se');
   p.set('payment_intent_data[description]', 'Svenska Kulturkanon – webborder');
 
   const res = await fetch('https://api.stripe.com/v1/checkout/sessions', {
     method: 'POST',
-    headers: { authorization: `Bearer ${process.env.STRIPE_SECRET_KEY}`, 'content-type': 'application/x-www-form-urlencoded' },
+    headers: { authorization: `Bearer ${process.env.STRIPE_SECRET_KEY}`, 'content-type': 'application/x-www-form-urlencoded', 'stripe-version': butik.stripe.api_version },
     body: p,
   });
   const s = await res.json();
-  if (!res.ok) { console.error('Stripe', s.error); return json({ error: 'Kassan kunde inte öppnas. Försök igen om en stund.' }, 502); }
+  if (!res.ok) { console.error('Stripe', s.error?.type, s.error?.code, s.error?.message); return json({ error: 'Kassan kunde inte öppnas. Försök igen om en stund.' }, 502); }
   return json({ url: s.url });
 }

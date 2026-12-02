@@ -1,9 +1,11 @@
 // Tar emot Stripes besked om betalda order och skickar dem vidare till Stardist.
 // Miljövariabler i Vercel: STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET,
 // och när Stardist lämnat uppgifter om sin order-API: STARDIST_ORDER_URL, STARDIST_API_KEY.
-// Webhook i Stripe: https://svenskakulturkanon.se/api/stripe-webhook, händelse checkout.session.completed.
+// Webhook i Stripe: https://svenskakulturkanon.se/api/stripe-webhook, händelser:
+//   checkout.session.completed, checkout.session.async_payment_succeeded, checkout.session.async_payment_failed.
 import crypto from 'node:crypto';
 import { tillStardist } from './_stardist.mjs';
+import butik from '../butik.json' with { type: 'json' };
 
 function verifiera(raw, header, secret) {
   const delar = Object.fromEntries((header || '').split(',').map(x => x.split('=')));
@@ -18,12 +20,14 @@ export async function POST(request) {
   const raw = await request.text();
   if (!verifiera(raw, request.headers.get('stripe-signature'), process.env.STRIPE_WEBHOOK_SECRET || '')) return new Response('Ogiltig signatur', { status: 400 });
   const event = JSON.parse(raw);
+  if (event.type === 'checkout.session.async_payment_failed') { console.warn('Betalning misslyckades', event.data.object.id); return new Response('ok'); }
   if (event.type !== 'checkout.session.completed' && event.type !== 'checkout.session.async_payment_succeeded') return new Response('ok');
   const s0 = event.data.object;
   if (s0.payment_status !== 'paid') return new Response('ok – väntar på betalning');
 
-  const r = await fetch(`https://api.stripe.com/v1/checkout/sessions/${s0.id}?expand[]=line_items.data.price.product`, { headers: { authorization: `Bearer ${process.env.STRIPE_SECRET_KEY}` } });
+  const r = await fetch(`https://api.stripe.com/v1/checkout/sessions/${s0.id}?expand[]=line_items.data.price.product`, { headers: { authorization: `Bearer ${process.env.STRIPE_SECRET_KEY}`, 'stripe-version': butik.stripe.api_version } });
   const s = await r.json();
+  if (!r.ok) { console.error('Stripe', s.error?.type, s.error?.message); return new Response('Kunde inte hämta ordern', { status: 500 }); } // Stripe försöker igen
   const adr = s.collected_information?.shipping_details || s.shipping_details || {};
   const order = {
     ordernummer: s.id.slice(-12).toUpperCase(),
@@ -34,6 +38,7 @@ export async function POST(request) {
     frakt: s.metadata?.frakt,
     rader: s.line_items.data.map(l => ({ artikelnr: l.price.product.metadata?.artikelnr, namn: l.description, antal: l.quantity, pris_inkl_moms: l.amount_total / 100 })),
     totalt_inkl_moms: s.amount_total / 100,
+    varav_moms: (s.total_details?.amount_tax || 0) / 100,
     valuta: s.currency,
   };
   console.log('Ny order', JSON.stringify(order));

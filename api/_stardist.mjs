@@ -6,7 +6,8 @@ export async function tillStardist(order) {
   if (!url) { console.log('STARDIST_ORDER_URL saknas – ordern registreras manuellt på Stardists rapportwebb.'); return; }
   const res = await fetch(url, {
     method: 'POST',
-    headers: { 'content-type': 'application/json', authorization: `Bearer ${process.env.STARDIST_API_KEY || ''}` },
+    // Stripe kan skicka samma händelse mer än en gång: Stardist ska ignorera ett ordernummer som redan finns.
+    headers: { 'content-type': 'application/json', authorization: `Bearer ${process.env.STARDIST_API_KEY || ''}`, 'idempotency-key': order.stripe_session },
     body: JSON.stringify(order),
   });
   if (!res.ok) throw new Error(`Stardist svarade ${res.status}: ${await res.text()}`);
