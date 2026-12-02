@@ -38,5 +38,11 @@
   "max_antal_per_order": 20,
   "lander": [
     "SE"
-  ]
+  ],
+  "stripe": {
+    "api_version": "2026-11-18.endive",
+    "integration_identifier": "kulturkanon-bestall-QKTRMBWE",
+    "tax_code_bok": "txcd_35010000",
+    "tax_code_frakt": "txcd_92010001"
+  }
 }
