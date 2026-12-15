@@ -5,15 +5,9 @@
   "produkter": {
     "std": {
       "namn": "Svenska Kulturkanon",
-      "beskrivning": "Inbunden, 272 sidor, 240 × 300 mm. Skickas i december 2026.",
+      "beskrivning": "Inbunden, 272 sidor, 240 × 300 mm. Skickas från 21 december 2026.",
       "pris": 599,
       "artikelnr": "9789199219103"
-    },
-    "gift": {
-      "namn": "Svenska Kulturkanon – presentförpackning",
-      "beskrivning": "Inslagen i silkespapper med tryckt gåvokort och din hälsning. Skickas i december 2026.",
-      "pris": 649,
-      "artikelnr": "9789199219103-P"
     }
   },
   "frakt": {
