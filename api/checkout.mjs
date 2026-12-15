@@ -35,7 +35,7 @@ export async function POST(request) {
   p.set('phone_number_collection[enabled]', 'true');
   p.set('billing_address_collection', 'auto');
   butik.lander.forEach((l, i) => p.set(`shipping_address_collection[allowed_countries][${i}]`, l));
-  p.set('custom_text[submit][message]', 'Första upplagan skickas i december 2026. Du får en orderbekräftelse via e-post.');
+  p.set('custom_text[submit][message]', 'Boken skickas från den 21 december 2026 och levereras inom 1–3 arbetsdagar. Du får en orderbekräftelse via e-post.');
   items.forEach(([id, q], i) => {
     const pr = butik.produkter[id];
     p.set(`line_items[${i}][quantity]`, String(q));
