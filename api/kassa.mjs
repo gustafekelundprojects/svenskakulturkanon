@@ -3,7 +3,10 @@
 //   KASSA_PIN – PIN-kod för att använda kassan (minst 6 siffror).
 //   KV_REST_API_URL + KV_REST_API_TOKEN – sätts automatiskt när Upstash Redis kopplas till projektet
 //   (Vercel → Storage → Upstash for Redis). UPSTASH_REDIS_REST_URL/TOKEN fungerar också.
-const json = (data, status = 200) => new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
+// CORS öppet så att orderlistan på Mac minin (lokal fil) kan läsa kvittona. Allt kräver ändå PIN-koden.
+const CORS = { 'access-control-allow-origin': '*', 'access-control-allow-headers': 'content-type, x-kassa-pin', 'access-control-allow-methods': 'GET, POST, OPTIONS', 'access-control-max-age': '86400' };
+const json = (data, status = 200) => new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store', ...CORS } });
+export function OPTIONS() { return new Response(null, { status: 204, headers: CORS }); }
 const URL_ = () => process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
 const TOKEN = () => process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
 const SALJARE = { G: 'Gustaf Ekelund', A: 'Agneta Norlin' };
