@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kvitto – Svenska Kulturkanon</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+:root{--ink:#1d2a24;--olive:#4f5d3a;--paper:#f7f4ec;--line:#d8d2c2;--red:#9b2c22}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.45 Georgia,"Times New Roman",serif;color:var(--ink);background:var(--paper)}
+main{max-width:980px;margin:0 auto;padding:24px 18px 60px}
+h1{font-size:1.6rem;margin:0 0 4px}h2{font-size:1.15rem;margin:0 0 12px}
+.sub{margin:0 0 20px;opacity:.75}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:18px}
+label{display:block;font-size:.85rem;margin:10px 0 4px;opacity:.8;font-family:system-ui,sans-serif}
+input,select{width:100%;font:inherit;padding:9px 10px;border:1px solid var(--line);border-radius:5px;background:#fff;color:inherit}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg{display:flex;gap:6px}.seg button{flex:1}
+button{font:600 .95rem system-ui,sans-serif;padding:10px 14px;border-radius:5px;border:1px solid var(--olive);background:#fff;color:var(--olive);cursor:pointer}
+button.on,button.primary{background:var(--olive);color:#fff}
+button:disabled{opacity:.4;cursor:default}
+.row{display:flex;justify-content:space-between;gap:10px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+#qr{display:flex;justify-content:center;margin:14px 0}
+#qr img,#qr canvas{width:200px;height:200px}
+.big{font-size:1.4rem;font-weight:700}
+.muted{opacity:.7;font-size:.85rem;font-family:system-ui,sans-serif}
+.warn{color:var(--red)}
+table{width:100%;border-collapse:collapse;font:.88rem system-ui,sans-serif}
+th,td{text-align:left;padding:6px 4px;border-bottom:1px solid var(--line)}td.n{text-align:right}
+tr.mak td{text-decoration:line-through;opacity:.5}
+/* kvittot */
+#kvitto{font:15px/1.4 Georgia,serif;max-width:420px;margin:0 auto}
+#kvitto h3{margin:0;font-size:1.25rem}
+#kvitto .hr{border-top:1px solid var(--ink);margin:10px 0}
+#kvitto table{font:inherit}#kvitto td{border:0;padding:2px 0}
+.stamp{display:inline-block;border:2px solid var(--olive);color:var(--olive);padding:2px 10px;border-radius:4px;font:700 .8rem system-ui,sans-serif;letter-spacing:.08em}
+details summary{cursor:pointer;font-family:system-ui,sans-serif;font-size:.9rem}
+@media print{
+  body{background:#fff}main>*{display:none!important}main>#utskrift{display:block!important}
+  #kvitto{max-width:none}
+}
+#utskrift{display:none}
+</style>
+</head>
+<body>
+<main>
+  <h1>Kvitto vid direktförsäljning</h1>
+  <p class="sub">För böcker som säljs och lämnas över direkt, betalt med Swish eller kontant. Webbköp får kvitto från Stripe automatiskt.</p>
+
+  <div class="grid">
+    <section class="card">
+      <h2>1. Försäljning</h2>
+      <label>Säljare</label>
+      <div class="seg"><button type="button" data-s="G">Gustaf</button><button type="button" data-s="A">Agneta</button></div>
+      <div class="two">
+        <div><label for="antal">Antal böcker</label><input id="antal" type="number" min="1" value="1"></div>
+        <div><label for="pris">Pris per bok (kr, inkl. moms)</label><input id="pris" type="number" min="0" value="450"></div>
+      </div>
+      <label for="namn">Köparens namn (valfritt)</label><input id="namn" autocomplete="off">
+      <div class="two">
+        <div><label for="epost">E-post för kvitto</label><input id="epost" type="email" autocomplete="off"></div>
+        <div><label for="mobil">Mobil för kvitto (sms)</label><input id="mobil" type="tel" autocomplete="off"></div>
+      </div>
+      <label for="betalsatt">Betalsätt</label>
+      <select id="betalsatt"><option>Swish</option><option>Kontant</option></select>
+      <p class="row big" style="margin:16px 0 0"><span>Att betala</span><span id="summa">450 kr</span></p>
+      <p class="muted" id="momsrad">varav moms 6 %: 25,47 kr</p>
+    </section>
+
+    <section class="card">
+      <h2>2. Betalning</h2>
+      <div id="swishdel">
+        <p class="muted" style="margin:0">Köparen skannar koden i Swish-appen. Belopp och kvittonummer är ifyllda, så betalningen är lätt att stämma av.</p>
+        <div id="qr"></div>
+        <p class="muted warn" id="qrmiss" hidden>Ange Swish-numret under Inställningar för att visa QR-koden.</p>
+        <p class="row"><span>Meddelande i Swish</span><b id="swmsg">–</b></p>
+      </div>
+      <label for="ref">Swish-referens eller tid (valfritt, för avstämning)</label><input id="ref" autocomplete="off">
+      <div class="actions"><button class="primary" id="betalt" type="button">Betalt – skapa kvitto</button></div>
+      <p class="muted">Kvittonumret tilldelas först när du klickar Betalt, så numren blir i obruten följd.</p>
+    </section>
+  </div>
+
+  <section class="card" id="klart" style="margin-top:20px" hidden>
+    <h2>3. Kvitto <span class="stamp">BETALT</span></h2>
+    <div id="kvittovy"></div>
+    <div class="actions">
+      <button class="primary" id="skriv" type="button">Skriv ut / spara PDF</button>
+      <button id="mejla" type="button">Mejla kvitto</button>
+      <button id="sms" type="button">Sms:a kvitto</button>
+      <button id="kopiera" type="button">Kopiera text</button>
+      <button id="ny" type="button">Ny försäljning</button>
+    </div>
+  </section>
+
+  <section class="card" style="margin-top:20px">
+    <div class="row"><h2>Utfärdade kvitton</h2><span class="muted" id="tot"></span></div>
+    <table><thead><tr><th>Nr</th><th>Datum</th><th>Köpare</th><th>Betalsätt</th><th class="n">Antal</th><th class="n">Belopp</th><th></th></tr></thead><tbody id="lista"></tbody></table>
+    <div class="actions"><button id="csv" type="button">Exportera för bokföring (CSV)</button></div>
+    <p class="muted">Listan sparas i den här webbläsaren. Exportera regelbundet och skicka filen till bokföringen. Ett felaktigt kvitto makuleras, det tas aldrig bort, så att nummerserien hålls obruten.</p>
+  </section>
+
+  <details class="card" id="instbox" style="margin-top:20px">
+    <summary>Inställningar</summary>
+    <label for="swnr">Swish-nummer som tar emot betalningen</label><input id="swnr" placeholder="123 456 78 90" inputmode="numeric">
+    <p class="muted">Använd bolagets Swish Företag-nummer när det är klart. Om betalningen går till ett privat Swish-nummer måste pengarna föras över till bolagskontot och redovisas som bolagets intäkt.</p>
+    <label for="bolag">Säljare på kvittot</label><input id="bolag">
+    <label for="orgnr">Org.nr</label><input id="orgnr">
+    <label for="momsnr">Momsregistreringsnummer</label><input id="momsnr">
+    <label for="adress">Adress</label><input id="adress">
+    <label for="kontakt">Kontakt</label><input id="kontakt">
+  </details>
+
+  <div id="utskrift"></div>
+</main>
+<script>
+(function(){
+var LS={get:function(k,d){try{var v=localStorage.getItem('kk_kvitto_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},
+        set:function(k,v){try{localStorage.setItem('kk_kvitto_'+k,JSON.stringify(v))}catch(e){}}};
+var $=function(id){return document.getElementById(id)};
+var STD={bolag:'Kaffeförlaget AB',orgnr:'559584-4852',momsnr:'SE559584485201',adress:'Saltsjövägen 37 B, 181 62 Lidingö',kontakt:'info@svenskakulturkanon.se · svenskakulturkanon.se',swnr:''};
+var inst=Object.assign({},STD,LS.get('inst',{}));
+['bolag','orgnr','momsnr','adress','kontakt','swnr'].forEach(function(k){$(k).value=inst[k];$(k).addEventListener('input',function(){inst[k]=this.value;LS.set('inst',inst);rita()})});
+if(!inst.swnr)$('instbox').open=true;
+var saljare=LS.get('saljare','G');
+var kvitton=LS.get('lista',[]);
+var aktuellt=null;
+var NAMN={G:'Gustaf Ekelund',A:'Agneta Norlin'};
+function kr(n){return n.toLocaleString('sv-SE',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})+' kr'}
+function kr2(n){return n.toLocaleString('sv-SE',{minimumFractionDigits:2,maximumFractionDigits:2})+' kr'}
+function moms(t){return Math.round(t*6/106*100)/100}
+function nastaNr(){var yy=String(new Date().getFullYear()).slice(2),pre=saljare+'-'+yy+'-',max=0;
+  kvitton.forEach(function(k){if(k.nr.indexOf(pre)===0)max=Math.max(max,+k.nr.slice(pre.length))});
+  return pre+String(max+1).padStart(3,'0')}
+function belopp(){var a=Math.max(1,Math.floor(+$('antal').value||1)),p=Math.max(0,+$('pris').value||0);return{a:a,p:p,t:a*p}}
+function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+document.querySelectorAll('[data-s]').forEach(function(b){b.addEventListener('click',function(){saljare=b.dataset.s;LS.set('saljare',saljare);rita()})});
+['antal','pris','betalsatt'].forEach(function(id){$(id).addEventListener('input',rita)});
+var qr=null;
+function rita(){
+  document.querySelectorAll('[data-s]').forEach(function(b){b.classList.toggle('on',b.dataset.s===saljare)});
+  var b=belopp();$('summa').textContent=kr(b.t);$('momsrad').textContent='varav moms 6 %: '+kr2(moms(b.t));
+  var nr=nastaNr(),msg='Kulturkanon '+nr;$('swmsg').textContent=msg;
+  var sw=($('swnr').value||'').replace(/\D/g,''),swish=$('betalsatt').value==='Swish';
+  $('swishdel').hidden=!swish;$('qrmiss').hidden=!!sw;$('qr').innerHTML='';
+  if(swish&&sw&&window.QRCode){
+    var url='https://app.swish.nu/1/p/sw/?sw='+sw+'&amt='+b.t.toFixed(2)+'&cur=SEK&msg='+encodeURIComponent(msg)+'&src=qr';
+    new QRCode($('qr'),{text:url,width:400,height:400,correctLevel:QRCode.CorrectLevel.M});
+  }
+  lista();
+}
+function kvittoHTML(k){
+  return '<div id="kvitto"><h3>'+esc(inst.bolag)+'</h3><div class="muted">Org.nr '+esc(inst.orgnr)+' · Momsreg.nr '+esc(inst.momsnr)+'<br>'+esc(inst.adress)+'<br>'+esc(inst.kontakt)+'</div>'+
+  '<div class="hr"></div><table style="width:100%"><tr><td>Kvitto nr</td><td style="text-align:right"><b>'+esc(k.nr)+'</b></td></tr>'+
+  '<tr><td>Datum</td><td style="text-align:right">'+esc(k.datum)+'</td></tr>'+
+  (k.namn?'<tr><td>Köpare</td><td style="text-align:right">'+esc(k.namn)+'</td></tr>':'')+
+  '<tr><td>Säljare</td><td style="text-align:right">'+esc(k.saljare)+'</td></tr></table><div class="hr"></div>'+
+  '<table style="width:100%"><tr><td>'+k.antal+' × Svenska Kulturkanon – 100 verk som skapade Sverige<br><span class="muted">ISBN 9789199219103 · à '+kr(k.pris)+'</span></td><td style="text-align:right;vertical-align:top">'+kr(k.total)+'</td></tr></table>'+
+  '<div class="hr"></div><table style="width:100%"><tr><td><b>Totalt</b></td><td style="text-align:right"><b>'+kr2(k.total)+'</b></td></tr>'+
+  '<tr><td>Varav moms 6 %</td><td style="text-align:right">'+kr2(k.moms)+'</td></tr>'+
+  '<tr><td>Belopp exkl. moms</td><td style="text-align:right">'+kr2(k.total-k.moms)+'</td></tr>'+
+  '<tr><td>Betalt med</td><td style="text-align:right">'+esc(k.betalsatt)+(k.ref?' ('+esc(k.ref)+')':'')+'</td></tr></table>'+
+  '<div class="hr"></div><p class="muted" style="margin:0">Boken lämnad vid köpet. Tack för att du köpte Svenska Kulturkanon!</p></div>';
+}
+function kvittoText(k){
+  return inst.bolag+'\nOrg.nr '+inst.orgnr+', momsreg.nr '+inst.momsnr+'\n'+inst.adress+'\n\nKVITTO '+k.nr+'\nDatum: '+k.datum+(k.namn?'\nKöpare: '+k.namn:'')+
+  '\n\n'+k.antal+' × Svenska Kulturkanon – 100 verk som skapade Sverige (ISBN 9789199219103), à '+kr(k.pris)+
+  '\nTotalt: '+kr2(k.total)+'\nVarav moms 6 %: '+kr2(k.moms)+'\nBetalt med: '+k.betalsatt+(k.ref?' ('+k.ref+')':'')+
+  '\n\nTack för att du köpte Svenska Kulturkanon!\n'+inst.kontakt;
+}
+$('betalt').addEventListener('click',function(){
+  var b=belopp();if(!b.t){alert('Ange ett belopp.');return}
+  var d=new Date(),pad=function(n){return String(n).padStart(2,'0')};
+  aktuellt={nr:nastaNr(),datum:d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+' '+pad(d.getHours())+':'+pad(d.getMinutes()),
+    saljare:NAMN[saljare],namn:$('namn').value.trim(),epost:$('epost').value.trim(),mobil:$('mobil').value.trim(),
+    antal:b.a,pris:b.p,total:b.t,moms:moms(b.t),betalsatt:$('betalsatt').value,ref:$('ref').value.trim(),makulerad:false};
+  kvitton.push(aktuellt);LS.set('lista',kvitton);visa(aktuellt);rita();
+});
+function visa(k){aktuellt=k;$('kvittovy').innerHTML=kvittoHTML(k);$('klart').hidden=false;$('mejla').disabled=!k.epost;$('sms').disabled=!k.mobil;$('klart').scrollIntoView({behavior:'smooth'})}
+$('skriv').addEventListener('click',function(){$('utskrift').innerHTML=kvittoHTML(aktuellt);window.print()});
+$('mejla').addEventListener('click',function(){location.href='mailto:'+encodeURIComponent(aktuellt.epost)+'?subject='+encodeURIComponent('Kvitto '+aktuellt.nr+' – Svenska Kulturkanon')+'&body='+encodeURIComponent(kvittoText(aktuellt))});
+$('sms').addEventListener('click',function(){location.href='sms:'+aktuellt.mobil.replace(/[^\d+]/g,'')+'&body='+encodeURIComponent(kvittoText(aktuellt))});
+$('kopiera').addEventListener('click',function(){var b=this;navigator.clipboard.writeText(kvittoText(aktuellt)).then(function(){b.textContent='Kopierat';setTimeout(function(){b.textContent='Kopiera text'},1500)})});
+$('ny').addEventListener('click',function(){['namn','epost','mobil','ref'].forEach(function(id){$(id).value=''});$('antal').value=1;$('klart').hidden=true;aktuellt=null;rita();window.scrollTo({top:0,behavior:'smooth'})});
+function lista(){
+  var t=0,n=0;$('lista').innerHTML=kvitton.slice().reverse().map(function(k,i){var idx=kvitton.length-1-i;if(!k.makulerad){t+=k.total;n+=k.antal}
+    return '<tr class="'+(k.makulerad?'mak':'')+'"><td>'+esc(k.nr)+'</td><td>'+esc(k.datum.slice(0,10))+'</td><td>'+esc(k.namn||'–')+'</td><td>'+esc(k.betalsatt)+'</td><td class="n">'+k.antal+'</td><td class="n">'+kr(k.total)+'</td><td><button type="button" data-v="'+idx+'" style="padding:3px 8px">Visa</button> '+(k.makulerad?'':'<button type="button" data-m="'+idx+'" style="padding:3px 8px">Makulera</button>')+'</td></tr>'}).join('')||'<tr><td colspan="7" class="muted">Inga kvitton än.</td></tr>';
+  $('tot').textContent=n+' böcker · '+kr(t);
+}
+$('lista').addEventListener('click',function(e){var v=e.target.dataset.v,m=e.target.dataset.m;
+  if(v!==undefined)visa(kvitton[+v]);
+  if(m!==undefined&&confirm('Makulera kvitto '+kvitton[+m].nr+'? Det ligger kvar i listan som makulerat.')){kvitton[+m].makulerad=true;LS.set('lista',kvitton);lista()}});
+$('csv').addEventListener('click',function(){
+  var rows=[['Kvittonr','Datum','Säljare','Köpare','E-post','Antal','Pris per bok','Totalt inkl moms','Moms 6%','Exkl moms','Betalsätt','Referens','Makulerad']];
+  kvitton.forEach(function(k){rows.push([k.nr,k.datum,k.saljare,k.namn,k.epost,k.antal,k.pris,k.total.toFixed(2).replace('.',','),k.moms.toFixed(2).replace('.',','),(k.total-k.moms).toFixed(2).replace('.',','),k.betalsatt,k.ref,k.makulerad?'Ja':''])});
+  var csv='\ufeff'+rows.map(function(r){return r.map(function(c){c=String(c==null?'':c);return /[;"\n]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c}).join(';')}).join('\n');
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='kvitton-kulturkanon-'+new Date().toISOString().slice(0,10)+'.csv';a.click();
+});
+rita();
+})();
+</script>
+</body>
+</html>
