@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kassa – Svenska Kulturkanon</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#4f5d3a">
+<meta name="apple-mobile-web-app-title" content="Kassa">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f1e8,#16190f);--card:light-dark(#fff,#20251a);--ink:light-dark(#1d2a24,#ecebe2);--olive:light-dark(#4f5d3a,#a9bb86);--on:light-dark(#fff,#16190f);--line:light-dark(#dcd6c6,#3a4130);--red:light-dark(#9b2c22,#e58a7f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Georgia,"Times New Roman",serif;overflow-x:clip;padding-bottom:96px}
+button,input,select{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--olive);color:var(--on);padding:18px 16px 16px}
+header h1{margin:0;font-size:1.5rem;line-height:1.1}
+header p{margin:4px 0 0;font:14px system-ui,sans-serif;opacity:.9}
+main{max-width:620px;margin:0 auto;padding:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0}
+h2{font-size:1.1rem;margin:0 0 10px}
+label{display:block;font:14px system-ui,sans-serif;margin:12px 0 5px;opacity:.85}
+input,select{width:100%;min-height:48px;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--olive);outline-offset:2px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btn{min-height:48px;border-radius:8px;border:1.5px solid var(--olive);background:transparent;color:var(--olive);font:600 16px system-ui,sans-serif;padding:10px 14px;cursor:pointer}
+.btn.on,.btn.pri{background:var(--olive);color:var(--on)}
+.btn:disabled{opacity:.4}
+.step{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:8px;align-items:center}
+.step output{text-align:center;font-size:1.6rem;font-weight:700}
+.step .btn{font-size:1.4rem;padding:0}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.sum{display:flex;justify-content:space-between;align-items:baseline;margin-top:16px}
+.sum b{font-size:2rem}
+.muted{font:14px system-ui,sans-serif;opacity:.75}
+.warn{color:var(--red)}
+</style>
+<style>
+#lås{position:fixed;inset:0;background:var(--bg);z-index:10;display:flex;align-items:center;justify-content:center;padding:20px}
+#lås[hidden]{display:none}
+#lås form{width:100%;max-width:340px;text-align:center}
+#lås input{text-align:center;font-size:24px;letter-spacing:.3em;margin:14px 0}
+#lås .btn{width:100%}
+</style>
+<div id="lås"><form id="pinform"><h1 style="margin:0;font-size:1.6rem">Kassa</h1><p class="muted">Svenska Kulturkanon · Kaffeförlaget AB</p>
+<input id="pin" type="password" inputmode="numeric" autocomplete="current-password" aria-label="PIN-kod" placeholder="PIN-kod" required>
+<button class="btn pri" type="submit" id="pinbtn">Öppna kassan</button><p class="muted warn" id="pinfel" style="margin-top:12px"></p></form></div>
+<header><h1>Kvitto vid direktförsäljning</h1><p>Svenska Kulturkanon · Kaffeförlaget AB</p></header>
+<main>
+  <p class="muted warn" id="dbstatus" hidden></p>
+  <section class="card">
+    <h2>Försäljning</h2>
+    <label>Säljare</label>
+    <div class="seg"><button class="btn" type="button" data-s="G">Gustaf</button><button class="btn" type="button" data-s="A">Agneta</button></div>
+    <label>Antal böcker</label>
+    <div class="step"><button class="btn" type="button" id="minus" aria-label="Färre">−</button><output id="antalv">1</output><button class="btn" type="button" id="plus" aria-label="Fler">+</button></div>
+    <div class="grid2">
+      <div><label for="pris">Pris per bok, kr</label><input id="pris" type="number" inputmode="numeric" min="0" value="450"></div>
+      <div><label for="betalsatt">Betalsätt</label><select id="betalsatt"><option>Swish</option><option>Kontant</option></select></div>
+    </div>
+    <div class="sum"><span>Att betala</span><b id="summa">450 kr</b></div>
+    <p class="muted" id="momsrad" style="margin:2px 0 0">varav moms 6 %: 25,47 kr</p>
+  </section>
+
+<style>
+#qr{display:flex;justify-content:center;padding:12px;background:#fff;border-radius:10px;margin:8px auto 0;width:fit-content}
+#qr img,#qr canvas{width:min(64vw,240px)!important;height:auto!important;display:block}
+.msg{text-align:center;font:600 15px system-ui,sans-serif;margin:10px 0 0}
+</style>
+  <section class="card" id="swishdel">
+    <h2>Köparen skannar med Swish</h2>
+    <p class="muted" style="margin:0">Belopp och kvittonummer fylls i automatiskt.</p>
+    <div id="qr"></div>
+    <p class="msg" id="swmsg"></p>
+    <p class="muted warn" id="qrmiss" hidden>QR-koden kunde inte visas. Ange numret manuellt: <b id="swnrtext"></b></p>
+  </section>
+
+  <section class="card">
+    <h2>Köpare (valfritt)</h2>
+    <label for="namn">Namn</label><input id="namn" autocomplete="off">
+    <label for="epost">E-post</label><input id="epost" type="email" inputmode="email" autocomplete="off">
+    <label for="mobil">Mobil</label><input id="mobil" type="tel" inputmode="tel" autocomplete="off">
+    <label for="ref">Swish-referens (valfritt)</label><input id="ref" autocomplete="off">
+  </section>
+
+<style>
+#kvitto{font:15px/1.45 Georgia,serif}
+#kvitto .hr{border-top:1px solid var(--line);margin:10px 0}
+#kvitto .r{display:flex;justify-content:space-between;gap:10px}
+#kvitto .r span:last-child{text-align:right;white-space:nowrap}
+.stamp{display:inline-block;border:2px solid var(--olive);color:var(--olive);padding:1px 8px;border-radius:4px;font:700 12px system-ui,sans-serif;margin-left:6px;vertical-align:middle}
+.acts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:14px}
+.acts .wide{grid-column:1/-1}
+.acts a.btn{display:flex;align-items:center;justify-content:center;text-decoration:none}
+</style>
+  <section class="card" id="klart" hidden>
+    <h2>Kvitto <span class="stamp" id="stamp">BETALT</span></h2>
+    <div id="kvitto"></div>
+    <div class="acts">
+      <button class="btn pri wide" type="button" id="pdf">Ladda ner PDF</button>
+      <a class="btn" id="mejla" href="#">Mejla</a>
+      <a class="btn" id="sms" href="#">Sms</a>
+      <button class="btn wide" type="button" id="kopiera">Kopiera kvittotext</button>
+      <button class="btn wide" type="button" id="ny">Ny försäljning</button>
+    </div>
+    <p class="muted" id="actmsg" style="margin:8px 0 0"></p>
+  </section>
+
+<style>
+.lrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:10px 0;border-bottom:1px solid var(--line);font:15px system-ui,sans-serif}
+.lrow .sub{grid-column:1;font-size:13px;opacity:.7}
+.lrow .k{display:flex;gap:6px;grid-row:span 2;align-items:center}
+.lrow .k button{min-height:40px;padding:6px 10px;font-size:14px}
+.lrow.mak{opacity:.5}.lrow.mak b{text-decoration:line-through}
+.tot{display:flex;justify-content:space-between;font:600 15px system-ui,sans-serif}
+</style>
+  <section class="card">
+    <h2>Utfärdade kvitton</h2>
+    <div class="tot"><span id="totn">0 böcker</span><span id="totk">0 kr</span></div>
+    <div id="lista"><p class="muted">Inga kvitton än.</p></div>
+    <button class="btn" type="button" id="csv" style="width:100%;margin-top:12px">Exportera för bokföring (CSV)</button>
+    <p class="muted"><button class="btn" type="button" id="lasa" style="width:100%;margin-bottom:10px">Lås kassan på den här enheten</button>Gustaf och Agneta delar listan. Felaktiga kvitton makuleras men tas inte bort, så att nummerserien hålls obruten.</p>
+  </section>
+
+  <details class="card">
+    <summary style="min-height:32px;cursor:pointer;font:600 15px system-ui,sans-serif">Inställningar</summary>
+    <label for="swnr">Swish-nummer (Swish Företag)</label><input id="swnr" inputmode="numeric">
+    <label for="bolag">Säljare på kvittot</label><input id="bolag">
+    <label for="orgnr">Org.nr</label><input id="orgnr">
+    <label for="momsnr">Momsreg.nr</label><input id="momsnr">
+    <label for="adress">Adress</label><input id="adress">
+    <label for="kontakt">Kontakt</label><input id="kontakt">
+    <button class="btn" type="button" id="sparainst" style="width:100%;margin-top:12px">Spara inställningar</button>
+  </details>
+</main>
+
+<style>
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+.bar div{max-width:620px;margin:0 auto;display:flex;gap:10px;align-items:center}
+.bar b{font:700 18px system-ui,sans-serif;white-space:nowrap}
+.bar .btn{flex:1}
+.dlg{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;padding:12px}
+.dlg[hidden]{display:none}
+.dlg div{background:var(--card);border-radius:14px;padding:18px;max-width:520px;width:100%}
+.dlg .acts{margin-top:16px}
+</style>
+<div class="bar" id="bar"><div><b id="barsum">450 kr</b><button class="btn pri" type="button" id="betalt">Betalt – skapa kvitto</button></div></div>
+<div class="dlg" id="dlg" hidden><div><p id="dlgtext" style="margin:0"></p><div class="acts"><button class="btn" type="button" id="dlgnej">Avbryt</button><button class="btn pri" type="button" id="dlgja">Makulera</button></div></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const LS={get(k,d){try{const v=localStorage.getItem('kk_kvitto_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('kk_kvitto_'+k,JSON.stringify(v))}catch(e){}}};
+const STD={bolag:'Kaffeförlaget AB',orgnr:'559584-4852',momsnr:'SE559584485201',adress:'Saltsjövägen 37 B, 181 62 Lidingö',kontakt:'info@svenskakulturkanon.se · svenskakulturkanon.se',swnr:'123 720 92 24'};
+const KEYS=Object.keys(STD);
+const NAMN={G:'Gustaf Ekelund',A:'Agneta Norlin'};
+let inst={...STD},saljare=LS.get('saljare','G'),antal=1,kvitton=[],aktuellt=null,pin=LS.get('pin','');
+async function api(method,body){
+  const r=await fetch('/api/kassa',{method,headers:{'content-type':'application/json','x-kassa-pin':pin},body:body?JSON.stringify(body):undefined,cache:'no-store'});
+  let d={};try{d=await r.json()}catch(e){}
+  if(r.status===401){lås(d.error||'Fel PIN-kod.');throw new Error('pin')}
+  if(!r.ok)throw new Error(d.error||'Kassan svarar inte just nu.');return d}
+function lås(fel){pin='';LS.set('pin','');$('lås').hidden=false;$('pinfel').textContent=fel||'';$('pin').value='';$('pin').focus()}
+
+const kr=n=>n.toLocaleString('sv-SE',{maximumFractionDigits:2})+' kr';
+const kr2=n=>n.toLocaleString('sv-SE',{minimumFractionDigits:2,maximumFractionDigits:2})+' kr';
+const moms=t=>Math.round(t*6/106*100)/100;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+
+function visaInst(){KEYS.forEach(k=>{$(k).value=inst[k]})}
+function nastaNr(){const pre=saljare+'-'+String(new Date().getFullYear()).slice(2)+'-';let max=0;
+  kvitton.forEach(k=>{if(k.nr.startsWith(pre))max=Math.max(max,+k.nr.slice(pre.length)||0)});return pre+String(max+1).padStart(3,'0')}
+function belopp(){const p=Math.max(0,+$('pris').value||0);return{a:antal,p,t:antal*p}}
+
+let qrKey='';
+function rita(){
+  document.querySelectorAll('[data-s]').forEach(b=>b.classList.toggle('on',b.dataset.s===saljare));
+  const b=belopp();$('antalv').textContent=antal;$('summa').textContent=kr(b.t);$('barsum').textContent=kr(b.t);
+  $('momsrad').textContent='varav moms 6 %: '+kr2(moms(b.t));
+  const nr=nastaNr(),msg='Kulturkanon '+nr,sw=(inst.swnr||'').replace(/\D/g,''),swish=$('betalsatt').value==='Swish';
+  $('swmsg').textContent='Meddelande: '+msg;$('swishdel').hidden=!swish;$('swnrtext').textContent=inst.swnr;
+  const key=sw+'|'+b.t+'|'+msg;
+  if(swish&&key!==qrKey){qrKey=key;$('qr').textContent='';
+    if(sw&&window.QRCode){new QRCode($('qr'),{text:'https://app.swish.nu/1/p/sw/?sw='+sw+'&amt='+b.t.toFixed(2)+'&cur=SEK&msg='+encodeURIComponent(msg)+'&src=qr',width:480,height:480,correctLevel:QRCode.CorrectLevel.M});$('qrmiss').hidden=true}
+    else $('qrmiss').hidden=false}
+  $('betalt').disabled=!b.t;
+  lista();
+}
+
+function kvittoHTML(k){
+  const r=(a,b)=>'<div class="r"><span>'+a+'</span><span>'+b+'</span></div>';
+  return '<b>'+esc(inst.bolag)+'</b><div class="muted">Org.nr '+esc(inst.orgnr)+' · Momsreg.nr '+esc(inst.momsnr)+'<br>'+esc(inst.adress)+'</div><div class="hr"></div>'+
+    r('Kvitto nr','<b>'+esc(k.nr)+'</b>')+r('Datum',esc(k.datum))+(k.namn?r('Köpare',esc(k.namn)):'')+r('Säljare',esc(k.saljare))+'<div class="hr"></div>'+
+    r(k.antal+' × Svenska Kulturkanon – 100 verk som skapade Sverige<br><span class="muted">ISBN 9789199219103 · à '+kr(k.pris)+'</span>',kr(k.total))+'<div class="hr"></div>'+
+    r('<b>Totalt</b>','<b>'+kr2(k.total)+'</b>')+r('Varav moms 6 %',kr2(k.moms))+r('Exkl. moms',kr2(k.total-k.moms))+r('Betalt med',esc(k.betalsatt)+(k.ref?' ('+esc(k.ref)+')':''))+
+    (k.makulerad?'<p class="warn"><b>MAKULERAT</b></p>':'');
+}
+function kvittoText(k){
+  return inst.bolag+'\nOrg.nr '+inst.orgnr+', momsreg.nr '+inst.momsnr+'\n'+inst.adress+'\n\nKVITTO '+k.nr+'\nDatum: '+k.datum+(k.namn?'\nKöpare: '+k.namn:'')+
+  '\n\n'+k.antal+' × Svenska Kulturkanon – 100 verk som skapade Sverige (ISBN 9789199219103), à '+kr(k.pris)+
+  '\nTotalt: '+kr2(k.total)+'\nVarav moms 6 %: '+kr2(k.moms)+'\nBetalt med: '+k.betalsatt+(k.ref?' ('+k.ref+')':'')+'\n\nTack för att du köpte Svenska Kulturkanon!\n'+inst.kontakt;
+}
+function visa(k){
+  aktuellt=k;$('kvitto').innerHTML=kvittoHTML(k);$('stamp').hidden=!!k.makulerad;$('klart').hidden=false;$('actmsg').textContent='';
+  $('mejla').href=k.epost?'mailto:'+encodeURIComponent(k.epost)+'?subject='+encodeURIComponent('Kvitto '+k.nr+' – Svenska Kulturkanon')+'&body='+encodeURIComponent(kvittoText(k)):'#';
+  $('sms').href=k.mobil?'sms:'+k.mobil.replace(/[^\d+]/g,'')+'?&body='+encodeURIComponent(kvittoText(k)):'#';
+  $('mejla').style.opacity=k.epost?1:.4;$('sms').style.opacity=k.mobil?1:.4;
+  $('klart').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+$('betalt').addEventListener('click',async()=>{
+  const b=belopp();if(!b.t)return;$('betalt').disabled=true;
+  try{
+    const d=await api('POST',{action:'skapa',saljare,antal:b.a,pris:b.p,betalsatt:$('betalsatt').value,
+      namn:$('namn').value,epost:$('epost').value,mobil:$('mobil').value,ref:$('ref').value});
+    kvitton.push(d.kvitto);$('dbstatus').hidden=true;visa(d.kvitto);rita();
+  }catch(e){if(e.message!=='pin')alertMsg('Kvittot kunde inte sparas: '+e.message+' Försök igen.')}
+  $('betalt').disabled=false;
+});
+function alertMsg(t){$('dbstatus').hidden=false;$('dbstatus').textContent=t;window.scrollTo({top:0,behavior:'smooth'})}
+
+$('minus').addEventListener('click',()=>{antal=Math.max(1,antal-1);rita()});
+$('plus').addEventListener('click',()=>{antal=Math.min(50,antal+1);rita()});
+document.querySelectorAll('[data-s]').forEach(b=>b.addEventListener('click',()=>{saljare=b.dataset.s;LS.set('saljare',saljare);rita()}));
+['pris','betalsatt'].forEach(id=>$(id).addEventListener('input',rita));
+$('ny').addEventListener('click',()=>{['namn','epost','mobil','ref'].forEach(id=>$(id).value='');antal=1;$('klart').hidden=true;aktuellt=null;rita();window.scrollTo({top:0,behavior:'smooth'})});
+$('kopiera').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(kvittoText(aktuellt));$('actmsg').textContent='Kvittotexten är kopierad. Klistra in den i ett sms eller mejl.'}catch(e){$('actmsg').textContent='Kopieringen nekades av webbläsaren.'}});
+['mejla','sms'].forEach(id=>$(id).addEventListener('click',e=>{if($(id).getAttribute('href')==='#'){e.preventDefault();$('actmsg').textContent=id==='mejla'?'Ange köparens e-post först.':'Ange köparens mobilnummer först.'}}));
+
+function ladda(filename,data,mime){
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:mime}));a.download=filename;document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);return true}
+$('pdf').addEventListener('click',async()=>{
+  if(!window.jspdf){$('actmsg').textContent='PDF-verktyget har inte laddats. Försök igen om en stund.';return}
+  const k=aktuellt,doc=new window.jspdf.jsPDF({unit:'mm',format:'a5'});let y=18;const L=14,R=134;
+  const line=(a,b,bold)=>{doc.setFont('helvetica',bold?'bold':'normal');doc.text(a,L,y);if(b)doc.text(b,R,y,{align:'right'});y+=6.5};
+  doc.setFontSize(15);line(inst.bolag,'',true);doc.setFontSize(9);line('Org.nr '+inst.orgnr+'  ·  Momsreg.nr '+inst.momsnr);line(inst.adress);line(inst.kontakt.replace('·','-'));
+  y+=2;doc.line(L,y,R,y);y+=8;doc.setFontSize(11);
+  line('KVITTO '+k.nr,'',true);line('Datum',k.datum);if(k.namn)line('Köpare',k.namn);line('Säljare',k.saljare);
+  y+=2;doc.line(L,y,R,y);y+=8;
+  line(k.antal+' x Svenska Kulturkanon – 100 verk som skapade Sverige','');doc.setFontSize(9);line('ISBN 9789199219103, à '+kr(k.pris),kr(k.total));doc.setFontSize(11);
+  y+=2;doc.line(L,y,R,y);y+=8;
+  line('Totalt',kr2(k.total),true);line('Varav moms 6 %',kr2(k.moms));line('Belopp exkl. moms',kr2(k.total-k.moms));line('Betalt med',k.betalsatt+(k.ref?' ('+k.ref+')':''));
+  if(k.makulerad){y+=4;doc.setTextColor(155,44,34);line('MAKULERAT','',true);doc.setTextColor(0)}
+  y+=6;doc.setFontSize(10);line('Tack för att du köpte Svenska Kulturkanon!');
+  if(ladda('Kvitto-'+k.nr+'.pdf',doc.output('arraybuffer'),'application/pdf'))$('actmsg').textContent='PDF sparad: Kvitto-'+k.nr+'.pdf';
+});
+$('csv').addEventListener('click',async()=>{
+  const rows=[['Kvittonr','Datum','Säljare','Köpare','E-post','Antal','Pris per bok','Totalt inkl moms','Moms 6%','Exkl moms','Betalsätt','Referens','Makulerad']];
+  const c=n=>n.toFixed(2).replace('.',',');
+  sorterade().slice().reverse().forEach(k=>rows.push([k.nr,k.datum,k.saljare,k.namn,k.epost,k.antal,k.pris,c(k.total),c(k.moms),c(k.total-k.moms),k.betalsatt,k.ref,k.makulerad?'Ja':'']));
+  const csv='\ufeff'+rows.map(r=>r.map(v=>{v=String(v??'');return /[;"\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(';')).join('\n');
+  const d=new Date();ladda('kvitton-kulturkanon-'+d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'.csv',csv,'text/csv');
+});
+
+const sorterade=()=>kvitton.slice().sort((a,b)=>(b.ts||0)-(a.ts||0));
+function lista(){
+  let t=0,n=0;const s=sorterade();
+  s.forEach(k=>{if(!k.makulerad){t+=k.total;n+=k.antal}});
+  $('totn').textContent=n+(n===1?' bok':' böcker');$('totk').textContent=kr(t);
+  $('lista').innerHTML=s.length?s.map(k=>'<div class="lrow'+(k.makulerad?' mak':'')+'"><b>'+esc(k.nr)+' · '+kr(k.total)+'</b><span class="k"><button class="btn" type="button" data-v="'+esc(k.nr)+'">Visa</button>'+(k.makulerad?'':'<button class="btn" type="button" data-m="'+esc(k.nr)+'">Makulera</button>')+'</span><span class="sub">'+esc(k.datum)+' · '+esc(k.namn||'Ingen köpare angiven')+' · '+esc(k.betalsatt)+(k.makulerad?' · makulerat':'')+'</span></div>').join(''):'<p class="muted">Inga kvitton än.</p>';
+}
+let attMak=null;
+$('lista').addEventListener('click',e=>{const v=e.target.dataset.v,m=e.target.dataset.m;
+  if(v)visa(kvitton.find(k=>k.nr===v));
+  if(m){attMak=m;$('dlgtext').textContent='Makulera kvitto '+m+'? Det ligger kvar i listan som makulerat.';$('dlg').hidden=false}});
+$('dlgnej').addEventListener('click',()=>{$('dlg').hidden=true;attMak=null});
+$('dlgja').addEventListener('click',async()=>{const k=kvitton.find(x=>x.nr===attMak);$('dlg').hidden=true;if(!k)return;
+  try{const d=await api('POST',{action:'makulera',nr:k.nr});Object.assign(k,d.kvitto);lista();if(aktuellt&&aktuellt.nr===k.nr)visa(k)}catch(e){if(e.message!=='pin')alertMsg('Makuleringen kunde inte sparas.')}});
+
+$('sparainst').addEventListener('click',async()=>{KEYS.forEach(k=>inst[k]=$(k).value.trim()||STD[k]);qrKey='';rita();
+  try{await api('POST',{action:'inst',inst});$('sparainst').textContent='Sparat'}catch(e){$('sparainst').textContent='Kunde inte spara'}
+  setTimeout(()=>{$('sparainst').textContent='Spara inställningar'},1500)});
+
+async function laddaIn(){
+  try{const d=await api('GET');kvitton=d.kvitton||[];if(d.inst)inst={...STD,...d.inst};visaInst();qrKey='';rita();$('lås').hidden=true;$('dbstatus').hidden=true;return true}
+  catch(e){if(e.message!=='pin'){$('lås').hidden=true;alertMsg(e.message)}return false}
+}
+$('pinform').addEventListener('submit',async e=>{e.preventDefault();pin=$('pin').value.trim();$('pinbtn').disabled=true;$('pinfel').textContent='';
+  if(await laddaIn())LS.set('pin',pin);$('pinbtn').disabled=false});
+$('lasa').addEventListener('click',()=>lås(''));
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&pin)laddaIn()});
+visaInst();rita();
+if(pin)laddaIn();else lås('');
+}
+</script>
+</body>
+</html>
