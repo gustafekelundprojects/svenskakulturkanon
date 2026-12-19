@@ -37,12 +37,15 @@ export async function POST(request) {
     leveransadress: adr.address,
     frakt: s.metadata?.frakt,
     frakt_belopp: (s.shipping_cost?.amount_total || 0) / 100,
+    kod: s.metadata?.kod,
+    hamtning: s.metadata?.hamtning,
     rader: s.line_items.data.map(l => ({ artikelnr: l.price.product.metadata?.artikelnr, namn: l.description, antal: l.quantity, pris_inkl_moms: l.amount_total / 100 })),
     totalt_inkl_moms: s.amount_total / 100,
     varav_moms: (s.total_details?.amount_tax || 0) / 100,
     valuta: s.currency,
   };
   console.log('Ny order', JSON.stringify(order));
+  if (s.metadata?.hamtning) { console.log(`Hämtas hos ${s.metadata.hamtning} – skickas inte till Stardist`, order.ordernummer); return new Response('ok – hämtning'); }
   try { await tillStardist(order); }
   catch (e) { console.error('Kunde inte skicka till Stardist', e); return new Response('Stardist-fel', { status: 500 }); } // Stripe försöker igen
   return new Response('ok');
