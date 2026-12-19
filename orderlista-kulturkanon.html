@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orderlista · Svenska Kulturkanon</title>
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--ink:#1d2433;--muted:#6b7080;--line:#e2ddd3;--navy:#1e3566;--copper:#b48d6b;--ok:#2f7a4f;--warn:#a5521b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,system-ui,sans-serif}
+header{background:var(--navy);color:#fff;padding:18px 24px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+header h1{font:600 18px/1 Georgia,serif;letter-spacing:.06em;margin:0;flex:1}
+button,.btn{font:inherit;border:1px solid var(--line);background:#fff;color:var(--ink);padding:7px 12px;border-radius:6px;cursor:pointer}
+header button{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.tab{border-radius:20px}.tab.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.sum{margin-left:auto;color:var(--muted)}
+.order{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:10px 0;display:grid;grid-template-columns:1fr auto;gap:8px 16px}
+.order.done{opacity:.55}
+.top{display:flex;gap:10px;flex-wrap:wrap;align-items:baseline}
+.nr{font:600 15px ui-monospace,Menlo,monospace}.date{color:var(--muted)}
+.tag{font-size:12px;padding:2px 8px;border-radius:10px;background:#eef0f5;color:var(--navy)}
+.tag.swish{background:#efe9f7;color:#5a3d8a}.tag.mak{background:#f6e3e1;color:#9b2c22}.order.mak .nr{text-decoration:line-through}
+.tag.ok{background:#e5f3ea;color:var(--ok)}.tag.warn{background:#fbeee4;color:var(--warn)}
+.adr{white-space:pre-line}.rows{color:var(--muted)}
+.actions{display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+label.chk{display:flex;gap:6px;align-items:center;cursor:pointer;white-space:nowrap}
+.empty,.msg{background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:24px;text-align:center;color:var(--muted)}
+.msg.err{color:var(--warn);border-color:var(--warn)}
+dialog{border:none;border-radius:12px;max-width:560px;width:92vw;padding:22px}
+dialog input{width:100%;font:14px ui-monospace,Menlo,monospace;padding:9px;border:1px solid var(--line);border-radius:6px;margin:8px 0}
+dialog ol{padding-left:20px;color:var(--muted)}
+@media(max-width:640px){.order{grid-template-columns:1fr}.actions{align-items:flex-start;flex-direction:row;flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<header>
+  <h1>SVENSKA KULTURKANON · ORDERLISTA</h1>
+  <button id="reload">↻ Uppdatera</button>
+  <button id="csv">Exportera CSV</button>
+  <button id="keybtn">Nycklar</button>
+</header>
+<main>
+  <div class="bar">
+    <button class="tab on" data-f="todo">Att hantera</button>
+    <button class="tab" data-f="done">Hanterade</button>
+    <button class="tab" data-f="kassa">Direktförsäljning</button>
+    <button class="tab" data-f="all">Alla</button>
+    <span class="sum" id="sum"></span>
+  </div>
+  <div id="warn"></div>
+  <div id="list"><div class="msg">Laddar…</div></div>
+</main>
+
+<dialog id="dlg">
+  <h3 style="margin-top:0">Nycklar för orderlistan</h3>
+  <p>Nycklarna sparas bara i den här webbläsaren på den här datorn.</p>
+  <h4 style="margin-bottom:0">Stripe (webbordrar)</h4>
+  <ol>
+    <li>Stripe → Developers → API keys → <b>Create restricted key</b> → <b>Custom permissions</b></li>
+    <li>Namn: <i>Orderlista Mac mini</i>. Sätt bara <b>Checkout Sessions → Read</b>. Allt annat: None.</li>
+    <li>Klistra in nyckeln (rk_live_…) här:</li>
+  </ol>
+  <input id="keyin" placeholder="rk_live_…" autocomplete="off" spellcheck="false">
+  <h4 style="margin-bottom:0">Kassan (Swish och kontant)</h4>
+  <p style="margin:4px 0;color:var(--muted)">Samma PIN-kod som på svenskakulturkanon.se/kassa.</p>
+  <input id="pinin" type="password" inputmode="numeric" placeholder="PIN-kod" autocomplete="off">
+  <div style="display:flex;gap:8px;justify-content:flex-end">
+    <button id="keyclear">Ta bort nycklar</button>
+    <button id="keysave" style="background:var(--navy);color:#fff;border-color:var(--navy)">Spara</button>
+  </div>
+</dialog>
+
+<script>
+const API='https://api.stripe.com/v1', VERSION='2026-11-18.endive', KASSA='https://svenskakulturkanon.se/api/kassa';
+const LS={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let key=LS.get('kk_key',''), pin=LS.get('kk_kassapin',''), done=LS.get('kk_done',{}), filter='todo', orders=[];
+const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const kr=n=>(n/100).toLocaleString('sv-SE',{maximumFractionDigits:2})+' kr';
+const nr=id=>id.slice(-12).toUpperCase(); // samma ordernummer som kassan och Stardist får
+
+async function stripe(path){
+  const r=await fetch(API+path,{headers:{authorization:'Bearer '+key,'stripe-version':VERSION}});
+  const j=await r.json(); if(!r.ok) throw new Error(j.error?.message||('Stripe svarade '+r.status)); return j;
+}
+function adr(s){
+  const d=s.collected_information?.shipping_details||s.shipping_details||{}, a=d.address||{};
+  return {namn:d.name||s.customer_details?.name||'', rad1:a.line1||'', rad2:a.line2||'', post:a.postal_code||'', ort:a.city||'', land:a.country||''};
+}
+// Gemensam form för webbordrar och kassakvitton
+function franStripe(s){
+  const a=adr(s),c=s.customer_details||{},m=s.metadata||{},rows=s._rows||[];
+  return {id:s.id,src:'webb',nr:nr(s.id),ts:s.created*1000,namn:a.namn,adr:[a.rad1,a.rad2,(a.post+' '+a.ort).trim(),a.land&&a.land!=='SE'?a.land:''].filter(Boolean),
+    epost:c.email||'',tel:c.phone||'',antal:rows.reduce((m,r)=>m+r.quantity,0),rader:rows.map(r=>r.quantity+' × '+r.description).join(', '),belopp:s.amount_total,
+    frakt:m.frakt==='hamtning'?'Hämtas hos '+(m.hamtning||''):(m.frakt==='hem'?'Hemleverans · Stardist':'Ombud · Stardist'),hamt:m.frakt==='hamtning',kod:m.kod||'',
+    lank:'https://dashboard.stripe.com/payments/'+s.payment_intent,mak:false};
+}
+function franKassa(k){
+  return {id:'kassa:'+k.nr,src:'kassa',nr:k.nr,ts:k.ts,namn:k.namn||'Ingen köpare angiven',adr:[],epost:k.epost||'',tel:k.mobil||'',antal:k.antal,
+    rader:k.antal+' × Svenska Kulturkanon à '+k.pris+' kr',belopp:Math.round(k.total*100),frakt:'Överlämnad direkt · '+k.saljare,betalsatt:k.betalsatt,ref:k.ref||'',
+    lank:'https://svenskakulturkanon.se/kassa',mak:!!k.makulerad};
+}
+async function laddaStripe(){
+  let all=[],after='';
+  for(let i=0;i<20;i++){
+    const p=await stripe('/checkout/sessions?status=complete&limit=100'+(after?'&starting_after='+after:''));
+    all=all.concat(p.data); if(!p.has_more) break; after=p.data[p.data.length-1].id;
+  }
+  all=all.filter(s=>s.payment_status==='paid');
+  for(const s of all){ try{ s._rows=(await stripe('/checkout/sessions/'+s.id+'/line_items?limit=20')).data }catch(e){ s._rows=[] } }
+  return all.map(franStripe);
+}
+async function laddaKassa(){
+  const r=await fetch(KASSA,{headers:{'x-kassa-pin':pin},cache:'no-store'});
+  const j=await r.json().catch(()=>({})); if(!r.ok) throw new Error(j.error||('Kassan svarade '+r.status));
+  return (j.kvitton||[]).map(franKassa);
+}
+async function load(){
+  if(!key&&!pin){$('#list').innerHTML='<div class="msg">Lägg in Stripe-nyckeln och kassans PIN-kod. Klicka på <b>Nycklar</b> uppe till höger.</div>';$('#dlg').showModal();return}
+  $('#list').innerHTML='<div class="msg">Hämtar ordrar…</div>';$('#warn').innerHTML='';
+  const [w,k]=await Promise.allSettled([key?laddaStripe():Promise.resolve(null),pin?laddaKassa():Promise.resolve(null)]);
+  const fel=[];
+  if(!key)fel.push('Ingen Stripe-nyckel: webbordrar visas inte.');else if(w.status==='rejected')fel.push('Stripe: '+w.reason.message);
+  if(!pin)fel.push('Ingen kassa-PIN: Swish- och kontantförsäljning visas inte.');else if(k.status==='rejected')fel.push('Kassan: '+k.reason.message);
+  $('#warn').innerHTML=fel.map(f=>'<div class="msg err" style="margin-bottom:10px;padding:10px">'+esc(f)+'</div>').join('');
+  orders=[...(w.value||[]),...(k.value||[])].sort((a,b)=>b.ts-a.ts); render();
+}
+const hanterad=o=>o.src==='kassa'?'vid köpet':done[o.id];
+function render(){
+  const list=orders.filter(o=>filter==='all'||(filter==='kassa'?o.src==='kassa':filter==='done'?!!hanterad(o):!hanterad(o)));
+  const giltiga=orders.filter(o=>!o.mak), webb=giltiga.filter(o=>o.src==='webb'), dir=giltiga.filter(o=>o.src==='kassa');
+  const sum=a=>a.reduce((n,o)=>n+o.belopp,0), bok=a=>{const n=a.reduce((n,o)=>n+o.antal,0);return n+(n===1?' bok':' böcker')};
+  $('#sum').textContent=`${orders.filter(o=>!hanterad(o)).length} att hantera · webb ${bok(webb)}, ${kr(sum(webb))} · direkt ${bok(dir)}, ${kr(sum(dir))} · totalt ${bok(giltiga)}, ${kr(sum(giltiga))}`;
+  if(!list.length){$('#list').innerHTML='<div class="empty">Inga ordrar här.</div>';return}
+  $('#list').innerHTML=list.map(o=>{
+    const h=hanterad(o),d=new Date(o.ts),kassa=o.src==='kassa';
+    const tags=kassa
+      ?`<span class="tag swish">${esc(o.betalsatt)}${o.ref?' · '+esc(o.ref):''}</span><span class="tag">${esc(o.frakt)}</span>${o.mak?'<span class="tag mak">Makulerat</span>':'<span class="tag ok">Klar</span>'}`
+      :`<span class="tag ${o.hamt?'warn':''}">${esc(o.frakt)}</span>${o.kod?'<span class="tag">Kod: '+esc(o.kod)+'</span>':''}<span class="tag ${h?'ok':'warn'}">${h?'Hanterad '+esc(h):'Att hantera'}</span>`;
+    return `<div class="order ${h&&!kassa?'done':''} ${o.mak?'mak done':''}">
+      <div>
+        <div class="top"><span class="nr">${esc(o.nr)}</span><span class="date">${d.toLocaleString('sv-SE',{dateStyle:'medium',timeStyle:'short'})}</span>${tags}</div>
+        <div class="adr"><b>${esc(o.namn)}</b>${o.adr.length?'\n'+o.adr.map(esc).join('\n'):''}</div>
+        <div class="rows">${esc(o.rader)||'–'} · ${kr(o.belopp)}${o.epost?' · '+esc(o.epost):''}${o.tel?' · '+esc(o.tel):''}</div>
+      </div>
+      <div class="actions">
+        ${kassa?'':`<label class="chk"><input type="checkbox" data-id="${esc(o.id)}" ${h?'checked':''}> Hanterad</label><button data-copy="${esc(o.id)}">Kopiera adress</button>`}
+        <a class="btn" href="${esc(o.lank)}" target="_blank" rel="noopener">${kassa?'Öppna kassan':'Öppna i Stripe'}</a>
+      </div></div>`}).join('');
+}
+document.addEventListener('change',e=>{const id=e.target.dataset.id;if(!id)return;
+  if(e.target.checked) done[id]=new Date().toLocaleDateString('sv-SE'); else delete done[id]; LS.set('kk_done',done); render()});
+document.addEventListener('click',async e=>{
+  const t=e.target;
+  if(t.dataset.copy){const o=orders.find(x=>x.id===t.dataset.copy);
+    const txt=[o.namn,...o.adr,o.tel,o.epost,'Ordernr: '+o.nr].filter(Boolean).join('\n');
+    try{await navigator.clipboard.writeText(txt);t.textContent='Kopierad ✓'}catch(_){prompt('Kopiera:',txt)}}
+  if(t.classList.contains('tab')){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b===t));filter=t.dataset.f;render()}
+});
+$('#reload').onclick=load;
+$('#keybtn').onclick=()=>{$('#keyin').value=key;$('#pinin').value=pin;$('#dlg').showModal()};
+$('#keysave').onclick=()=>{key=$('#keyin').value.trim();pin=$('#pinin').value.trim();LS.set('kk_key',key);LS.set('kk_kassapin',pin);$('#dlg').close();load()};
+$('#keyclear').onclick=()=>{key='';pin='';LS.set('kk_key','');LS.set('kk_kassapin','');$('#keyin').value='';$('#pinin').value='';$('#dlg').close();load()};
+$('#csv').onclick=()=>{
+  const head=['Ordernr','Källa','Datum','Namn','Adress','E-post','Telefon','Leverans','Betalsätt','Rader','Antal','Belopp','Status'];
+  const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+  const lines=orders.map(o=>[o.nr,o.src==='kassa'?'Direktförsäljning':'Webb',new Date(o.ts).toLocaleString('sv-SE').slice(0,16),o.namn,o.adr.join(', '),o.epost,o.tel,o.frakt,o.src==='kassa'?o.betalsatt:'Stripe',o.rader,o.antal,(o.belopp/100).toFixed(2).replace('.',','),o.mak?'Makulerat':(hanterad(o)||'Att hantera')].map(q).join(';'));
+  const blob=new Blob(['\ufeff'+[head.map(q).join(';')].concat(lines).join('\n')],{type:'text/csv'});
+  const u=URL.createObjectURL(blob),l=document.createElement('a');l.href=u;l.download='ordrar-'+new Date().toISOString().slice(0,10)+'.csv';l.click();URL.revokeObjectURL(u)};
+load();
+</script>
+</body>
+</html>
