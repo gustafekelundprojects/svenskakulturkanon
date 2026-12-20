@@ -153,6 +153,19 @@ p{margin:.5em 0}
 .podium .p1{height:150px;background:var(--guld)}.podium .p2{height:115px}.podium .p3{height:90px;background:var(--blek)}
 .joker{display:flex;align-items:center;gap:10px;justify-content:center;min-height:48px;border-radius:12px;border:1.5px dashed var(--guld);background:transparent;color:var(--guld);font:700 15px var(--ui);width:100%}
 .joker.pa{background:var(--guld);color:var(--ink);border-style:solid}
+.bomb{display:grid;place-items:center;margin:18px 0}.bomb svg{width:120px;height:120px}
+.bomb.tickar svg{animation:skaka .25s infinite}
+@keyframes skaka{25%{transform:rotate(-6deg) scale(1.04)}75%{transform:rotate(6deg) scale(1.04)}}
+.boom{animation:pang .5s}@keyframes pang{0%{transform:scale(.4)}60%{transform:scale(1.12)}}
+.panna{position:fixed;inset:0;z-index:4;background:var(--rod);color:var(--gradde);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
+.panna.ok{background:#2f7a52}.panna.pass{background:#6b6355}
+.panna .pord{font:600 clamp(40px,11vw,96px)/1.02 var(--serif);max-width:92vw;overflow-wrap:break-word;hyphens:auto}
+.panna .ptal{font:700 120px var(--ui)}
+.panna .ptid{position:absolute!important;top:calc(14px + env(safe-area-inset-top));right:20px;font:700 30px var(--ui)}
+.panna .pzon{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;z-index:1}
+.panna .pord,.panna .ptid{pointer-events:none;position:relative;z-index:2}
+.panna .pav{position:absolute;top:calc(12px + env(safe-area-inset-top));left:14px;z-index:3;border:0;border-radius:12px;background:rgba(0,0,0,.25);color:var(--gradde);min-height:44px;padding:0 14px;font:600 15px var(--ui)}
+.panna .pzon button{border:0;background:transparent;color:transparent;font-size:1px}
 .fot{margin-top:auto;padding-top:22px;text-align:center}
 .fot a{color:var(--guld)}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--gradde);color:var(--ink);font:700 16px var(--ui);padding:12px 18px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.4);z-index:5;animation:in .25s}
@@ -212,9 +225,17 @@ const SPEL=[
  {id:'tid',n:'Tidslinjen',d:'Lägg fem verk i rätt ordning, från äldst till nyast.'},
  {id:'charad',n:'Charader',d:'Mima, förklara eller rita verket. 60 sekunder.'},
  {id:'musik',n:'Nynna & gissa',d:'Nynna melodin – laget gissar titel och upphovsperson.'},
- {id:'fraga',n:'Kanonfrågan',d:'Kluriga frågor ur boken. Fel svar? Andra lag kan stjäla.'}
+ {id:'fraga',n:'Kanonfrågan',d:'Kluriga frågor ur boken. Fel svar? Andra lag kan stjäla.'},
+ {id:'bomb',n:'Julbomben',d:'Säg ett verk i kategorin och skicka telefonen vidare – innan bomben smäller.',alla:true},
+ {id:'ar',n:'Närmast året',d:'Vilket år kom verket till? Närmast vinner, exakt rätt ger bonus.',alla:true},
+ {id:'bluff',n:'Bluffen',d:'Hitta på ett falskt svar som lurar de andra – och genomskåda deras.',alla:true},
+ {id:'panna',n:'Pannlappen',d:'Telefonen i pannan. Laget beskriver, du gissar. Luta ner för rätt, upp för pass.'}
 ];
 const IKON={
+ bomb:'<svg viewBox="0 0 32 32" fill="none" stroke="#d9b56b" stroke-width="2"><circle cx="14" cy="19" r="9"/><path d="M20 12l3-3M23 9c1-2 3-3 5-2M27 4l1-2M29 7h2"/></svg>',
+ ar:'<svg viewBox="0 0 32 32" fill="none" stroke="#d9b56b" stroke-width="2"><rect x="5" y="7" width="22" height="20" rx="3"/><path d="M5 13h22M11 4v6M21 4v6"/><path d="M11 20h10"/></svg>',
+ bluff:'<svg viewBox="0 0 32 32" fill="none" stroke="#d9b56b" stroke-width="2"><path d="M4 16c4-6 8-8 12-8s8 2 12 8c-4 6-8 8-12 8s-8-2-12-8z"/><circle cx="16" cy="16" r="3"/><path d="M6 6l20 20"/></svg>',
+ panna:'<svg viewBox="0 0 32 32" fill="none" stroke="#d9b56b" stroke-width="2"><circle cx="16" cy="20" r="8"/><rect x="9" y="3" width="14" height="9" rx="2"/></svg>',
  spar:'<svg viewBox="0 0 32 32" fill="none" stroke="#d9b56b" stroke-width="2"><rect x="6" y="5" width="20" height="16" rx="4"/><path d="M6 14h20M11 26l-3 3M21 26l3 3"/><circle cx="11" cy="18" r="1.5" fill="#d9b56b"/><circle cx="21" cy="18" r="1.5" fill="#d9b56b"/><path d="M9 21h14v5H9z"/></svg>',
  tid:'<svg viewBox="0 0 32 32" fill="none" stroke="#d9b56b" stroke-width="2"><path d="M4 16h24"/><circle cx="8" cy="16" r="3" fill="#0e3328"/><circle cx="16" cy="16" r="3" fill="#0e3328"/><circle cx="24" cy="16" r="3" fill="#0e3328"/><path d="M8 9v4M16 19v4M24 9v4"/></svg>',
  charad:'<svg viewBox="0 0 32 32" fill="none" stroke="#d9b56b" stroke-width="2"><circle cx="16" cy="8" r="4"/><path d="M16 12v10M16 22l-5 7M16 22l5 7M16 15l-8-5M16 15l8-5"/></svg>',
@@ -234,6 +255,7 @@ const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const blanda=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const lag=()=>S.lag[S.tur%S.lag.length];
 function dra(typ,lista){ // drar ett kort som inte använts, börjar om när leken är slut
+  S.anv[typ]=S.anv[typ]||[];
   let kvar=lista.map((_,i)=>i).filter(i=>!S.anv[typ].includes(i));
   if(!kvar.length){S.anv[typ]=[];kvar=lista.map((_,i)=>i)}
   const i=kvar[Math.floor(Math.random()*kvar.length)];S.anv[typ].push(i);spara();return lista[i];
@@ -256,7 +278,7 @@ function topp(titel){return '<div class="topp"><button class="tillbaka" data-g="
 function jokerKnapp(){const l=lag();if(l.joker===2)return '';return '<button class="joker'+(l.joker===1?' pa':'')+'" data-joker>'+(l.joker===1?'★ Jokern är aktiv – dubbla poäng nu':'☆ Använd julklappsjokern (dubbla poäng, en gång)')+'</button>'}
 function vemsTur(){const l=lag();return '<p class="lead" style="text-align:center;margin:0 0 10px"><span class="prick" style="display:inline-block;background:'+l.f+';vertical-align:middle;margin-right:6px"></span><b>'+esc(l.namn)+'</b> har turen</p>'}
 let timerId=null;function stoppaTimer(){clearInterval(timerId);timerId=null}
-function rita(html){stoppaTimer();$('#app').innerHTML=html;window.scrollTo(0,0)}
+function rita(html){stoppaTimer();clearTimeout(bombT);if(typeof pa!=='undefined'&&pa&&pa.lage==='spel'&&!html.includes('Tiden är ute')){pa.lage='avbruten';window.removeEventListener('devicemotion',pannaRorelse)}$('#app').innerHTML=html;window.scrollTo(0,0)}
 
 // ---------- skärmar ----------
 function start(){
@@ -277,7 +299,7 @@ function meny(){
   SPEL.map(s=>'<button class="spelknapp" data-spel="'+s.id+'"><span class="ikon">'+IKON[s.id]+'</span><span><b>'+s.n+'</b><span>'+s.d+(s.alla?' Alla lag spelar samtidigt.':'')+'</span></span></button>').join('')+
   '</div><div class="stack" style="margin-top:16px"><button class="knapp ljus" data-g="tavla">Ställning och vinnare</button><button class="knapp ljus" data-g="lagen">Ändra lagen</button></div>'+fot());
 }
-function spela(id){S.sack=false;spara();({spar,tid,charad,musik,fraga})[id]()}
+function spela(id){S.sack=false;spara();SPELF[id]()}
 function sack(){S.sack=true;spara();const id=blanda(SPEL.map(s=>s.id))[0];
   rita(topp('Tomtens säck')+'<div class="kort rod stack" style="text-align:center;margin-top:20px"><span class="tag" style="background:var(--guld);color:var(--ink)">Tomten har valt</span><h2 style="color:var(--gradde);font-size:44px">'+SPEL.find(s=>s.id===id).n+'</h2><p>'+SPEL.find(s=>s.id===id).d+'</p></div><div class="stack" style="margin-top:16px"><button class="knapp" data-kor="'+id+'">Kör!</button><button class="knapp ljus" data-sack>Skaka säcken igen</button></div>')}
 function vidare(){return S.sack?'<button class="knapp" data-sack>Nästa ur Tomtens säck</button>':''}
@@ -384,6 +406,144 @@ function fragaSvar(i){
   }else{fragaVy(true);nastaTur()}
 }
 
+
+// --- Julbomben ---
+const KATNAMN={'Litteratur – prosa':'prosa (romaner och berättelser)','Litteratur – dikter':'dikter','Bild & form':'bild och form','Musik':'musik','Film & scenkonst':'film och scenkonst','Lärdom & sakprosa':'lärdom och sakprosa','Lag & rätt':'lag och rätt','Religion':'religion','Offentlighet':'offentligheten','Ekonomi':'ekonomi','Uppfinningar':'uppfinningar'};
+const PERSONER=['Astrid Lindgren','August Strindberg','Selma Lagerlöf','Vilhelm Moberg','Karin Boye','Evert Taube','Carl Michael Bellman','Ingmar Bergman','Carl von Linné','Alfred Nobel','Ingvar Kamprad','Elsa Beskow','Carl Larsson','Hilma af Klint','Heliga Birgitta','Drottning Christina','Ellen Key','Dag Hammarskjöld','Per Albin Hansson','Alice Tegnér','Hugo Alfvén','Emanuel Swedenborg','Nils Ferlin','Edith Södergran','Tomas Tranströmer','Olaus Magnus','Viktor Rydberg','Carl Grimberg','Katarina Taikon','Gustav III','Baltzar von Platen','Jan Johansson','Pär Lagerkvist','Sonja Åkesson','Victor Sjöström','Birgit Cullberg','Gunnar Ekelöf','Anna Maria Lenngren'];
+function bombKategorier(){
+  const k=[];const v=DATA.verk;
+  for(const kat in KATNAMN){const ex=v.filter(x=>x.kat===kat).map(x=>x.t);if(ex.length>=4)k.push({t:'Ett verk inom '+KATNAMN[kat],ex})}
+  for(const sek of [1500,1600,1700,1800,1900]){const ex=v.filter(x=>x.ar>=sek&&x.ar<sek+100).map(x=>x.t);if(ex.length>=6)k.push({t:'Ett verk från '+sek+'-talet',ex})}
+  const fore=v.filter(x=>x.ar&&x.ar<1500).map(x=>x.t);if(fore.length>=4)k.push({t:'Ett verk från medeltiden',ex:fore});
+  k.push({t:'En person bakom ett verk i kanon',ex:PERSONER});
+  k.push({t:'Något i kanon som har med Stockholm att göra',ex:['Kungliga slottet','Stockholms stadshus','Riksdagshuset','Radiohuset','Riksbanken','Drottningholms slottsteater','Drottningholmsmusiken']});
+  return k;
+}
+const BOMBK=bombKategorier();
+let bo=null;
+function bomb(){bo={k:dra('bomb',BOMBK),igang:false,ex:false};bombVy()}
+function bombVy(){
+  rita(topp('Julbomben')+'<div class="kort stack" style="text-align:center"><span class="tag">Kategori</span><div class="ordet">'+esc(bo.k.t)+'</div><p class="vem">Säg ett verk som passar och skicka telefonen till nästa person. Inga upprepningar! När bomben smäller förlorar den som håller i telefonen – alla andra lag får 1 poäng.</p></div>'+
+  '<div class="bomb'+(bo.igang?' tickar':'')+'" aria-hidden="true">'+IKON.bomb.replace('stroke="#d9b56b"','stroke="'+(bo.igang?'#ff6b6b':'#d9b56b')+'"')+'</div>'+
+  '<div class="stack">'+(bo.igang?'<p class="lead" style="text-align:center">Stubinen brinner … skicka vidare!</p>':'<button class="knapp rod" data-bombgo>Tänd stubinen</button><button class="knapp ljus" data-bomby>Ny kategori</button>')+
+  '<button class="knapp ljus" data-bombex>'+(bo.ex?'Dölj exempel':'Visa exempel (för domaren)')+'</button>'+(bo.ex?'<div class="kort sma" style="color:var(--ink)">'+bo.k.ex.map(esc).join(' · ')+'</div>':'')+'</div>');
+}
+let bombT=null;
+function tandBomb(){
+  bo.igang=true;bombVy();const slut=Date.now()+25000+Math.random()*45000;
+  const tick=()=>{const kvar=slut-Date.now();if(kvar<=0){small();return}
+    try{const a=ljud(),o=a.createOscillator(),g=a.createGain();o.frequency.value=1200;o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(.08,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+.05);o.start();o.stop(a.currentTime+.05)}catch(e){}
+    bombT=setTimeout(tick,Math.max(140,Math.min(900,kvar/20)))};
+  tick();
+}
+function small(){
+  bombT=null;try{navigator.vibrate?.([400,100,400])}catch(e){}
+  try{const a=ljud(),n=a.createBufferSource(),buf=a.createBuffer(1,a.sampleRate*1.2,a.sampleRate),d=buf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,2);n.buffer=buf;const g=a.createGain();g.gain.value=.6;n.connect(g);g.connect(a.destination);n.start()}catch(e){}
+  rita(topp('Julbomben')+'<div class="kort rod stack boom" style="text-align:center"><h2 style="color:var(--gradde);font-size:64px">PANG!</h2><p>Vem höll i telefonen? Det laget förlorar rundan – alla andra får 1 poäng.</p></div><div class="stack" style="margin-top:14px">'+
+  S.lag.map((l,i)=>'<button class="stopp" data-bombfor="'+i+'"><span class="prick" style="background:'+l.f+'"></span>'+esc(l.namn)+'<small>höll bomben</small></button>').join('')+'</div>');
+}
+let ac=null;function ljud(){ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();return ac}
+
+// --- Närmast året ---
+let na=null;
+function ar(){na={v:dra('ar',DATA.verk.filter(v=>v.ar)),gissn:{}};arVy()}
+function arVy(){
+  rita(topp('Närmast året')+'<div class="kort stack" style="text-align:center"><span class="tag">Vilket år?</span><div class="ordet">'+esc(na.v.t)+'</div><div class="vem">'+esc(na.v.c||na.v.kat)+'</div></div>'+
+  '<p class="pil">Varje lag skriver sin gissning på en lapp. Fyll sedan i dem här.</p><div class="stack">'+
+  S.lag.map((l,i)=>'<label class="ratt"><span class="prick" style="background:'+l.f+'"></span>'+esc(l.namn)+'<input class="arin" type="number" inputmode="numeric" min="0" max="2030" id="ar'+i+'" placeholder="år" style="margin-left:auto;width:110px;height:44px;border-radius:10px;border:0;padding:0 10px;font:700 18px var(--ui)"></label>').join('')+
+  '</div><div class="stack" style="margin-top:14px"><button class="knapp" data-arklar>Visa rätt år</button></div>');
+}
+function arSvar(){
+  const g=S.lag.map((l,i)=>{const v=parseInt($('#ar'+i).value,10);return isNaN(v)?null:v});
+  const diff=g.map(v=>v===null?Infinity:Math.abs(v-na.v.ar)),min=Math.min(...diff);
+  const rad=S.lag.map((l,i)=>{let p=0;if(diff[i]!==Infinity&&diff[i]===min)p=diff[i]===0?5:3;const f=p?ge(i,p):0;
+    return '<div class="ratt"><span class="prick" style="background:'+l.f+'"></span>'+esc(l.namn)+'<small>'+(g[i]===null?'ingen gissning':g[i]+' ('+(diff[i]===0?'exakt!':diff[i]+' år fel')+')')+(f?' · +'+f+' p':'')+'</small></div>'}).join('');
+  rita(topp('Närmast året')+'<div class="kort rod stack" style="text-align:center"><div class="sma" style="color:var(--blek)">'+esc(na.v.t)+'</div><div class="svar" style="color:var(--gradde);font-size:64px">'+na.v.ar+'</div><p class="sma" style="color:var(--blek)">Närmast får 3 poäng, exakt rätt år ger 5.</p></div><div class="stack" style="margin-top:12px">'+rad+'</div><div class="stack" style="margin-top:14px"><button class="knapp" data-spel="ar">Nästa verk</button>'+vidare()+'<button class="knapp ljus" data-g="meny">Meny</button></div>');
+}
+
+// --- Bluffen ---
+let bl=null;
+function bluff(){
+  if(S.lag.length<2){toast('Bluffen behöver minst två lag');return}
+  const q=dra('bluff',DATA.quiz);bl={q,ratt:q[1][q[2]],i:0,bluffar:{},svar:[],rost:{},ri:0};bluffLamna();
+}
+function bluffLamna(){
+  const l=S.lag[bl.i];
+  rita(topp('Bluffen')+'<div class="kort stack"><span class="tag">Frågan</span><p class="fraga">'+esc(bl.q[0])+'</p></div>'+
+  '<div class="kort rod stack" style="margin-top:12px;text-align:center"><p style="margin:0">Lämna telefonen till</p><h2 style="color:var(--gradde)">'+esc(l.namn)+'</h2><p class="sma" style="color:var(--blek)">Hitta på ett falskt men trovärdigt svar. Ingen annan får se!</p></div><div class="stack" style="margin-top:14px"><button class="knapp" data-bluffskriv>Vi har telefonen</button></div>');
+}
+function bluffSkriv(){
+  const l=S.lag[bl.i];
+  rita(topp('Bluffen')+'<div class="kort stack"><span class="tag">'+esc(l.namn)+' bluffar</span><p class="fraga">'+esc(bl.q[0])+'</p><input id="bluffin" maxlength="80" autocomplete="off" placeholder="Ert falska svar" style="width:100%;min-height:52px;border-radius:12px;border:1.5px solid #cbbf9f;padding:0 14px;font:600 18px var(--ui)"><p class="sma" style="color:#5b5247;margin:0">Vet ni det rätta svaret? Skriv det – då får ni 2 poäng direkt, men kan inte lura någon.</p></div><div class="stack" style="margin-top:14px"><button class="knapp" data-bluffspara>Spara och lämna vidare</button></div>');
+  setTimeout(()=>$('#bluffin')?.focus(),50);
+}
+const norm=t=>String(t).toLowerCase().replace(/[^a-zåäö0-9]/g,'');
+function bluffSpara(){
+  const t=($('#bluffin').value||'').trim();if(!t){toast('Skriv ett svar först');return}
+  if(norm(t)===norm(bl.ratt)){toast(S.lag[bl.i].namn+' visste svaret: +'+ge(bl.i,2))}else bl.bluffar[bl.i]=t;
+  bl.i++;if(bl.i<S.lag.length){bluffLamna();return}
+  const sett=new Set([norm(bl.ratt)]);bl.svar=[{t:bl.ratt,av:-1}];
+  for(const i in bl.bluffar){const n=norm(bl.bluffar[i]);const f=bl.svar.find(x=>norm(x.t)===n&&x.av>=0);if(f){f.av2=(f.av2||[]).concat(+i)}else if(!sett.has(n)){sett.add(n);bl.svar.push({t:bl.bluffar[i],av:+i})}}
+  bl.svar=blanda(bl.svar);bl.ri=0;bluffRosta();
+}
+function bluffRosta(){
+  while(bl.ri<S.lag.length&&!(bl.ri in bl.bluffar))bl.ri++; // lag som visste svaret röstar inte
+  if(bl.ri>=S.lag.length){bluffFacit();return}
+  const l=S.lag[bl.ri];
+  rita(topp('Bluffen')+'<div class="kort stack"><span class="tag">Vilket är rätt?</span><p class="fraga">'+esc(bl.q[0])+'</p></div><p class="lead" style="text-align:center;margin:12px 0 8px">Läs upp alla svar. Hur röstar <b>'+esc(l.namn)+'</b>?</p><div class="alt">'+
+  bl.svar.map((x,k)=>{const eget=x.av===bl.ri||(x.av2||[]).includes(bl.ri);return '<button data-rost="'+k+'"'+(eget?' disabled style="opacity:.35"':'')+'>'+esc(x.t)+(eget?' (ert eget)':'')+'</button>'}).join('')+'</div>');
+}
+function bluffFacit(){
+  const txt=[];
+  S.lag.forEach((l,i)=>{const k=bl.rost[i];if(k===undefined)return;const x=bl.svar[k];
+    if(x.av===-1)txt.push(l.namn+' valde rätt: +'+ge(i,2));
+    else[x.av,...(x.av2||[])].forEach(a=>txt.push(S.lag[a].namn+' lurade '+l.namn+': +'+ge(a,1)))});
+  rita(topp('Bluffen')+'<div class="kort rod stack" style="text-align:center"><span class="tag" style="background:var(--guld);color:var(--ink)">Rätt svar</span><div class="svar" style="color:var(--gradde)">'+esc(bl.ratt)+'</div><p class="sma" style="color:var(--blek)">'+esc(bl.q[3])+'</p></div><div class="stack" style="margin-top:12px">'+
+  bl.svar.filter(x=>x.av>=0).map(x=>{const lurade=S.lag.filter((l,i)=>bl.svar[bl.rost[i]]===x).map(l=>l.namn);return '<div class="ratt" style="display:block"><b>'+esc(x.t)+'</b><br><small style="margin:0">Bluff av '+esc([x.av,...(x.av2||[])].map(a=>S.lag[a].namn).join(' & '))+(lurade.length?' – lurade '+esc(lurade.join(', ')):' – lurade ingen')+'</small></div>'}).join('')+
+  '<div class="kort" style="color:var(--ink)"><p style="margin:0">'+(txt.length?esc(txt.join(' · ')):'Inga poäng den här gången.')+'</p></div></div><div class="stack" style="margin-top:14px"><button class="knapp" data-spel="bluff">Ny bluff</button>'+vidare()+'<button class="knapp ljus" data-g="meny">Meny</button></div>');
+}
+
+// --- Pannlappen ---
+const PANNA=CHARAD.map(c=>c[0]).concat(PERSONER);
+let pa=null;
+function panna(){pa={pts:0,tid:60,ord:null,lage:'start',las:false,sensor:false,lista:[]};pannaStart()}
+function pannaStart(){
+  rita(topp('Pannlappen')+vemsTur()+'<div class="kort stack" style="text-align:center"><span class="tag">Så spelar ni</span><p>En i laget håller telefonen <b>liggande mot pannan</b> med skärmen utåt. Laget beskriver verket eller personen utan att säga namnet.</p><p><b>Luta ner</b> (skärmen mot golvet) = rätt.<br><b>Luta upp</b> (skärmen mot taket) = pass.</p><p class="vem">Funkar inte lutningen? Tryck på höger halva för rätt och vänster för pass.</p></div><div class="stack" style="margin-top:14px">'+jokerKnapp()+'<button class="knapp" data-pannago>Starta – 60 sekunder</button></div>');
+}
+async function pannaGo(){
+  try{if(typeof DeviceMotionEvent!=='undefined'&&DeviceMotionEvent.requestPermission){pa.ios=true;await DeviceMotionEvent.requestPermission()}}catch(e){}
+  vaken();pa.lage='nedrakning';let n=3;
+  const vy=t=>{$('#app').innerHTML='<div class="panna">'+t+'</div>'};
+  stoppaTimer();vy('<div class="pord">Håll mot pannan</div><div class="ptal">'+n+'</div>');
+  timerId=setInterval(()=>{n--;if(n>0){vy('<div class="pord">Håll mot pannan</div><div class="ptal">'+n+'</div>');return}
+    stoppaTimer();pa.lage='spel';pa.ord=dra('panna',PANNA);pannaVy();
+    timerId=setInterval(()=>{pa.tid--;const t=$('#ptid');if(t)t.textContent=pa.tid;if(pa.tid<=0){stoppaTimer();pannaSlut()}},1000)},1000);
+  window.addEventListener('devicemotion',pannaRorelse);
+}
+function pannaVy(flash){
+  $('#app').innerHTML='<div class="panna'+(flash?' '+flash:'')+'"><div class="ptid" id="ptid">'+pa.tid+'</div><div class="pord">'+esc(flash==='ok'?'Rätt!':flash==='pass'?'Pass':pa.ord)+'</div><button class="pav" data-pannaav>Avbryt</button><div class="pzon"><button data-pz="pass" aria-label="Pass">Pass</button><button data-pz="ok" aria-label="Rätt">Rätt</button></div></div>';
+}
+function pannaSvar(ok){
+  if(pa.lage!=='spel'||pa.las)return;pa.las=true;if(ok)pa.pts++;pa.lista.push([pa.ord,ok]);
+  try{navigator.vibrate?.(ok?60:[30,40,30])}catch(e){}
+  pannaVy(ok?'ok':'pass');
+  setTimeout(()=>{if(pa.lage!=='spel')return;pa.ord=dra('panna',PANNA);pannaVy();pa.las=false;pa.neutral=false},700);
+}
+function pannaRorelse(e){
+  const g=e.accelerationIncludingGravity;if(!g||g.z===null||pa.lage!=='spel')return;
+  const z=(pa.ios?-1:1)*g.z; // positivt = skärmen mot taket
+  if(Math.abs(z)<4){pa.neutral=true;return}
+  if(!pa.neutral||pa.las)return;
+  if(z<-7)pannaSvar(true);else if(z>7)pannaSvar(false);
+}
+function pannaSlut(){
+  pa.lage='slut';window.removeEventListener('devicemotion',pannaRorelse);surr();
+  const l=lag(),fick=ge(S.tur%S.lag.length,pa.pts);
+  rita(topp('Pannlappen')+'<div class="kort rod stack" style="text-align:center"><span class="tag" style="background:var(--guld);color:var(--ink)">Tiden är ute</span><h2 style="color:var(--gradde);font-size:46px">'+fick+' poäng</h2><p>till '+esc(l.namn)+'</p></div><div class="kort sma" style="margin-top:12px;color:var(--ink)">'+pa.lista.map(([o,ok])=>(ok?'✓ ':'– ')+esc(o)).join('<br>')+'</div><div class="stack" style="margin-top:14px"><button class="knapp" data-nastalag="panna">Nästa lag</button>'+vidare()+'</div>');
+  nastaTur();
+}
+const SPELF={spar,tid,charad,musik,fraga,bomb,ar,bluff,panna};
+
 // --- Ställning ---
 function tavla(slut,tyst){
   const ord=S.lag.map((l,i)=>({...l,i})).sort((a,b)=>b.p-a.p);
@@ -408,7 +568,7 @@ document.addEventListener('click',e=>{
   if('borja' in d){S.igang=true;spara();vaken();meny();return}
   if(d.spel){spela(d.spel);return}
   if('sack' in d){sack();return}
-  if(d.kor){({spar,tid,charad,musik,fraga})[d.kor]();return}
+  if(d.kor){SPELF[d.kor]();return}
   if('joker' in d){const l=lag();l.joker=l.joker===1?0:1;spara();b.outerHTML=jokerKnapp();return}
   // På spåret
   if(d.stopp!==undefined){sp.stopp[d.stopp]=[5,4,3,2,1][sp.steg-1];if(Object.keys(sp.stopp).length===S.lag.length){sparSvar()}else sparVy();return}
@@ -435,7 +595,23 @@ document.addEventListener('click',e=>{
   // Kanonfrågan
   if(d.alt!==undefined){fragaSvar(+d.alt);return}
   if(d.stjal!==undefined){const i=+d.stjal;if(i<0){fragaVy(true);nastaTur()}else{fr.stjal=i;fragaVy()}return}
-  if(d.nastalag){if(S.sack)sack();else({spar,tid,charad,musik,fraga})[d.nastalag]();return}
+  if(d.nastalag){if(S.sack)sack();elseSPELF[d.nastalag]();return}
+  // Julbomben
+  if('bombgo' in d){ljud();tandBomb();return}
+  if('bomby' in d){bomb();return}
+  if('bombex' in d){bo.ex=!bo.ex;if(bo.igang){const ex=document.querySelector('[data-bombex]');ex.textContent=bo.ex?'Dölj exempel':'Visa exempel (för domaren)';let box=ex.nextElementSibling;if(bo.ex&&!box){ex.insertAdjacentHTML('afterend','<div class="kort sma" style="color:var(--ink)">'+bo.k.ex.map(esc).join(' · ')+'</div>')}else if(!bo.ex&&box)box.remove()}else bombVy();return}
+  if(d.bombfor!==undefined){const f=+d.bombfor;const t=S.lag.map((l,i)=>i===f?null:l.namn+' +'+ge(i,1)).filter(Boolean).join(', ');
+    rita(topp('Julbomben')+'<div class="kort rod stack" style="text-align:center"><h2 style="color:var(--gradde)">'+esc(S.lag[f].namn)+' sprängdes</h2><p>'+esc(t)+'</p></div><div class="stack" style="margin-top:14px"><button class="knapp" data-spel="bomb">Ny bomb</button>'+vidare()+'<button class="knapp ljus" data-g="meny">Meny</button></div>');return}
+  // Närmast året
+  if('arklar' in d){arSvar();return}
+  // Bluffen
+  if('bluffskriv' in d){bluffSkriv();return}
+  if('bluffspara' in d){bluffSpara();return}
+  if(d.rost!==undefined){bl.rost[bl.ri]=+d.rost;bl.ri++;bluffRosta();return}
+  // Pannlappen
+  if('pannago' in d){pannaGo();return}
+  if(d.pz){pannaSvar(d.pz==='ok');return}
+  if('pannaav' in d){stoppaTimer();pa.lage='avbruten';window.removeEventListener('devicemotion',pannaRorelse);meny();return}
   // Ställning
   if(d.just!==undefined){S.lag[+d.just].p=Math.max(0,S.lag[+d.just].p+(+d.d));spara();tavla(!!document.querySelector('.podium'),true);return}
   if('vinnare' in d){tavla(true);return}
