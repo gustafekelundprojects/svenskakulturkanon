@@ -915,6 +915,9 @@ function bildSida(nyckel) {
 67-A	77cJan_van_Eyck_-_Diptych_-_Crop.jpg
 `);
 
+// Rättelser efter kontroll mot Wikidata 20 december: [nyckel, fält (0 konstnär, 2 datering och ägare), nytt värde]
+[["1-3",2,"1612, Galleria Doria Pamphilj, Rom"],["1-3",3,"IT"],["5-2",2,"ca 1568, Boijmans Van Beuningen"],["27-3",2,"1880, Musée d'Orsay, deponerad i Musée Bonnat-Helleu, Bayonne"],["34-3",2,"1685, RISD Museum, Providence"],["35-1",2,"1892, Museum of Fine Arts, Boston (version av frisen i Boston Public Library)"]].forEach(function (r) { var k = r[0].split("-"); S[k[0] - 1][7][k[1] - 1][r[1]] = r[2]; });
+
 (function(){
   "use strict";
   var NAMN={A1:["A1 Oxblod","Saklig ton i Kulturkanons form"],A2:["A2 Skog","Saklig ton, djupgrönt och mässing"],A3:["A3 Rubrik","Saklig ton, röda rubriker och ram"],

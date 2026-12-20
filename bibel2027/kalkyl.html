@@ -918,7 +918,7 @@ var CITAT = [
 [30,"Vid Babels floder, där sutto vi och gräto, när vi tänkte på Sion.","Ps 137:1"],
 [31,"»Du människobarn, kunna väl dessa ben åter bliva levande?»","Hes 37:3"],
 [32,"Mene mene tekel u-farsin.","Dan 5:25"],
-[33,"Och jag skulle icke ömka mig över Nineve, den stora staden?","Jona 4:11"],
+[33,"Och jag skulle icke ömka mig över Nineve, den stora staden …","Jona 4:11"],
 [34,"Vem vet om du icke just för en sådan tid som denna har kommit till konungslig värdighet?","Est 4:14"],
 [35,"Men må rätten flöda fram såsom vatten, och rättfärdigheten lik en bäck som aldrig sinar.","Amos 5:24"],
 [38,"»Se, jag är Herrens tjänarinna; ske mig såsom du har sagt.»","Luk 1:38"],
@@ -981,7 +981,7 @@ var ALT = {
 60:["Diego Velázquez","Måltiden i Emmaus","1622–23, Metropolitan Museum"],
 62:["Tintoretto","Pauli omvändelse","ca 1544, National Gallery of Art"],
 65:["Lorenzo Monaco","Kristus ger nycklarna till Petrus","ca 1395–1400, National Gallery of Art"],
-67:["Jan van Eyck","Korsfästelsen och Yttersta domen","ca 1440–41, Metropolitan Museum"]
+67:["Jan van Eyck","Korsfästelsen och Yttersta domen","ca 1437, Metropolitan Museum"]
 };
 
 // Se även: förslag till hänvisning till det andra testamentet. nr: [nr, skäl]
@@ -1049,6 +1049,9 @@ SPRAK.forEach(function (r, i) { if (EX_BAS[i]) r[4] = EX_BAS[i]; });
 65-A	003Lorenzo_Monaco,_Christ_Giving_the_Keys_to_Saint_Peter,_c._1395-1400,_NGA_45750.jpg
 67-A	77cJan_van_Eyck_-_Diptych_-_Crop.jpg
 `);
+
+// Rättelser efter kontroll mot Wikidata 20 december: [nyckel, fält (0 konstnär, 2 datering och ägare), nytt värde]
+[["1-3",2,"1612, Galleria Doria Pamphilj, Rom"],["1-3",3,"IT"],["5-2",2,"ca 1568, Boijmans Van Beuningen"],["27-3",2,"1880, Musée d'Orsay, deponerad i Musée Bonnat-Helleu, Bayonne"],["34-3",2,"1685, RISD Museum, Providence"],["35-1",2,"1892, Museum of Fine Arts, Boston (version av frisen i Boston Public Library)"]].forEach(function (r) { var k = r[0].split("-"); S[k[0] - 1][7][k[1] - 1][r[1]] = r[2]; });
 
 (function () {
   "use strict";
