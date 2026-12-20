@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kanonkalaset – julspel med Svenska Kulturkanon</title>
+<meta name="description" content="Ett julspel för hela familjen i lag: På spåret, tidslinjen, charader, nynna och gissa och kluriga frågor om 100+ verk som skapade Sverige.">
+<meta name="theme-color" content="#0e3328">
+<meta property="og:title" content="Kanonkalaset – julspel med Svenska Kulturkanon">
+<meta property="og:description" content="Spela i lag på julafton: På spåret, tidslinjen, charader och nynna-rundan om verken som skapade Sverige.">
+<meta property="og:image" content="https://svenskakulturkanon.se/miljo-jul-dela.jpg">
+<style>
+@font-face{font-family:"Cormorant Garamond";src:url(font-cg-600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Cormorant Garamond";src:url(font-cg-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"EB Garamond";src:url(font-eb-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"EB Garamond";src:url(font-eb-400-i.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"EB Garamond";src:url(font-eb-600.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{--gran:#0e3328;--gran2:#164a3a;--rod:#a8212d;--rod2:#7c1620;--guld:#d9b56b;--gradde:#f8f1e3;--blek:#e9dfc9;--ink:#1d1a16;
+--serif:"Cormorant Garamond",Georgia,serif;--text:"EB Garamond",Georgia,serif;--ui:system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:radial-gradient(120% 80% at 50% 0%,#1b5643 0%,var(--gran) 55%,#08211a 100%) fixed;color:var(--gradde);font:18px/1.45 var(--text);-webkit-tap-highlight-color:transparent;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#sno{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+#sno i{position:absolute;top:-10px;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.7;animation:fall linear infinite}
+@keyframes fall{to{transform:translate3d(var(--dx),105vh,0)}}
+#app{position:relative;z-index:1;max-width:560px;margin:0 auto;min-height:100%;padding:calc(10px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.05;margin:0}
+h1{font-size:clamp(44px,13vw,64px);color:var(--guld);letter-spacing:.01em}
+h2{font-size:clamp(30px,8.5vw,40px);color:var(--guld)}
+h3{font-size:24px}
+p{margin:.5em 0}
+.lead{font-size:20px;color:var(--blek)}
+.sma{font:14px/1.4 var(--ui);color:var(--blek);opacity:.85}
+.kort{background:var(--gradde);color:var(--ink);border-radius:18px;padding:20px;box-shadow:0 12px 30px rgba(0,0,0,.35);position:relative}
+.kort.rod{background:linear-gradient(160deg,var(--rod),var(--rod2));color:var(--gradde)}
+.kort h3{color:inherit}
+.band{height:10px;background:repeating-linear-gradient(135deg,var(--rod) 0 14px,var(--gradde) 14px 28px);border-radius:6px;margin:14px 0}
+.knapp{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:56px;border:0;border-radius:14px;background:var(--guld);color:var(--ink);font:700 18px var(--ui);padding:12px 18px;box-shadow:0 4px 0 #a5843f;transition:transform .08s}
+.knapp:active{transform:translateY(3px);box-shadow:0 1px 0 #a5843f}
+.knapp.rod{background:var(--rod);color:var(--gradde);box-shadow:0 4px 0 var(--rod2)}
+.knapp.gron{background:#2f7a52;color:#fff;box-shadow:0 4px 0 #1d5238}
+.knapp.ljus{background:transparent;color:var(--gradde);border:1.5px solid rgba(248,241,227,.5);box-shadow:none}
+.knapp:disabled{opacity:.4}
+.rad{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.stack>*+*{margin-top:12px}
+:focus-visible{outline:3px solid var(--guld);outline-offset:3px}
+.topp{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.topp .tillbaka{border:0;background:rgba(255,255,255,.1);border-radius:12px;min-height:44px;padding:0 14px;font:600 15px var(--ui)}
+.topp .titel{flex:1;font:600 15px var(--ui);color:var(--blek);text-align:right}
+.poang{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:12px;scrollbar-width:none}
+.poang::-webkit-scrollbar{display:none}
+.chip{flex:none;display:flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:rgba(0,0,0,.25);font:600 14px var(--ui);border:2px solid transparent}
+.chip.tur{border-color:var(--guld);background:rgba(217,181,107,.18)}
+.chip b{font-size:16px}
+.prick{width:12px;height:12px;border-radius:50%;flex:none}
+.tag{display:inline-block;font:700 12px var(--ui);letter-spacing:.04em;text-transform:uppercase;padding:4px 9px;border-radius:999px;background:var(--rod);color:var(--gradde)}
+.kort .tag.guld{background:var(--guld);color:var(--ink)}
+</style>
+<div id="sno" aria-hidden="true"></div>
+<main id="app"></main>
+
+<style>
+.hero{text-align:center;padding-top:6vh}
+.hero .krans{font:600 15px var(--ui);letter-spacing:.18em;text-transform:uppercase;color:var(--blek)}
+.spel{display:grid;gap:10px}
+.spelknapp{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:center;text-align:left;border:0;border-radius:16px;padding:14px;background:var(--gradde);color:var(--ink);box-shadow:0 6px 0 rgba(0,0,0,.25)}
+.spelknapp:active{transform:translateY(3px)}
+.spelknapp .ikon{width:52px;height:52px;border-radius:12px;background:var(--gran2);display:grid;place-items:center}
+.spelknapp .ikon svg{width:30px;height:30px}
+.spelknapp b{font:600 25px/1 var(--serif);display:block}
+.spelknapp span{font:14px/1.35 var(--ui);color:#4d463c}
+.spelknapp.sack{background:linear-gradient(160deg,var(--rod),var(--rod2));color:var(--gradde)}
+.spelknapp.sack span{color:var(--blek)}
+.spelknapp.sack .ikon{background:rgba(0,0,0,.2)}
+.lag{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:8px;align-items:center}
+.lag input{width:100%;min-height:48px;border-radius:12px;border:0;padding:0 14px;font:600 17px var(--ui);background:var(--gradde);color:var(--ink)}
+.lag .farg{width:44px;height:44px;border-radius:50%;border:3px solid var(--gradde)}
+.lag .bort{width:44px;height:44px;border-radius:12px;border:0;background:rgba(255,255,255,.12);font:700 20px var(--ui)}
+</style>
+
+<style>
+.ledtrad{font:500 23px/1.3 var(--serif);margin:0}
+.ledtradar{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.ledtradar li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:10px;align-items:start}
+.ledtradar li.ny{animation:in .35s ease-out}
+.ledtradar .p{width:48px;height:48px;border-radius:50%;background:var(--rod);color:var(--gradde);display:grid;place-items:center;font:700 20px var(--ui)}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.tag-tag{display:flex;gap:8px;flex-wrap:wrap}
+.stopp{display:flex;align-items:center;gap:10px;min-height:52px;border-radius:12px;border:0;padding:8px 12px;font:700 16px var(--ui);background:rgba(255,255,255,.12);color:var(--gradde);text-align:left}
+.stopp.last{background:var(--gradde);color:var(--ink)}
+.stopp small{margin-left:auto;font-weight:600;opacity:.8}
+.svar{font:600 34px/1.05 var(--serif);color:var(--guld);text-align:center;margin:6px 0}
+.ratt{display:flex;align-items:center;gap:10px;min-height:52px;padding:6px 12px;border-radius:12px;background:rgba(255,255,255,.1);font:600 16px var(--ui)}
+.ratt input{width:26px;height:26px;accent-color:#2f7a52}
+.ratt small{margin-left:auto}
+</style>
+
+<style>
+.tl{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.tl li{display:grid;grid-template-columns:minmax(0,1fr) 48px 48px;gap:6px;align-items:center;background:var(--gradde);color:var(--ink);border-radius:14px;padding:8px 8px 8px 14px;transition:transform .2s}
+.tl li b{font:600 21px/1.1 var(--serif);display:block}
+.tl li span{font:13px/1.3 var(--ui);color:#5b5247}
+.tl li button{width:48px;height:48px;border-radius:12px;border:0;background:var(--blek);font:700 20px var(--ui);color:var(--ink)}
+.tl li button:disabled{opacity:.25}
+.tl li.ok{background:#d9ecd9}.tl li.fel{background:#f3d6d3}
+.tl li .ar{font:700 20px var(--ui);text-align:right;grid-column:2/4}
+.pil{text-align:center;font:600 14px var(--ui);color:var(--blek);margin:6px 0}
+</style>
+
+<style>
+.timer{position:relative;width:132px;height:132px;margin:0 auto}
+.timer svg{width:100%;height:100%;transform:rotate(-90deg)}
+.timer circle{fill:none;stroke-width:10}
+.timer .bak{stroke:rgba(255,255,255,.15)}
+.timer .fram{stroke:var(--guld);stroke-linecap:round;transition:stroke-dashoffset 1s linear}
+.timer .tal{position:absolute;inset:0;display:grid;place-items:center;font:700 44px var(--ui)}
+.timer.bradska .fram{stroke:#ff6b6b}
+.ordet{font:600 clamp(30px,9vw,44px)/1.05 var(--serif);text-align:center;margin:6px 0;overflow-wrap:break-word;hyphens:auto}
+.svar,.fraga,h2{overflow-wrap:break-word;hyphens:auto}
+.vem{text-align:center;font:15px var(--ui);color:#5b5247}
+.stil{display:inline-flex;align-items:center;gap:8px;font:700 15px var(--ui);text-transform:uppercase;letter-spacing:.06em}
+.dold{filter:blur(14px);user-select:none}
+</style>
+
+<style>
+.alt{display:grid;gap:8px}
+.alt button{min-height:56px;border-radius:12px;border:0;background:var(--gradde);color:var(--ink);font:600 17px/1.25 var(--ui);text-align:left;padding:10px 14px}
+.alt button.ok{background:#3c8a5f;color:#fff}
+.alt button.fel{background:#b2343e;color:#fff}
+.alt button:disabled{opacity:1}
+.fraga{font:600 26px/1.15 var(--serif)}
+</style>
+
+<style>
+.tavla{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.tavla li{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:10px;align-items:center;background:rgba(0,0,0,.22);border-radius:14px;padding:10px 12px}
+.tavla .plats{font:600 28px var(--serif);color:var(--guld);text-align:center}
+.tavla .namn{font:600 18px var(--ui);display:flex;align-items:center;gap:8px}
+.tavla .namn small{font-weight:500;opacity:.7}
+.tavla .ctl{display:flex;align-items:center;gap:6px}
+.tavla .ctl button{width:40px;height:40px;border-radius:10px;border:0;background:rgba(255,255,255,.14);font:700 18px var(--ui)}
+.tavla .ctl b{min-width:34px;text-align:center;font:700 22px var(--ui)}
+.podium{display:flex;align-items:flex-end;justify-content:center;gap:8px;margin:18px 0 6px}
+.podium div{flex:1;max-width:120px;text-align:center;border-radius:12px 12px 0 0;background:var(--gradde);color:var(--ink);padding:10px 6px}
+.podium div b{display:block;font:600 22px/1.05 var(--serif)}
+.podium div span{font:700 14px var(--ui)}
+.podium .p1{height:150px;background:var(--guld)}.podium .p2{height:115px}.podium .p3{height:90px;background:var(--blek)}
+.joker{display:flex;align-items:center;gap:10px;justify-content:center;min-height:48px;border-radius:12px;border:1.5px dashed var(--guld);background:transparent;color:var(--guld);font:700 15px var(--ui);width:100%}
+.joker.pa{background:var(--guld);color:var(--ink);border-style:solid}
+.fot{margin-top:auto;padding-top:22px;text-align:center}
+.fot a{color:var(--guld)}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--gradde);color:var(--ink);font:700 16px var(--ui);padding:12px 18px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.4);z-index:5;animation:in .25s}
+</style>
+
+<script>
+const DATA={"verk":[{"t":"Det går an","c":"C.J.L. Almqvist","kat":"Litteratur – prosa","ar":1839},{"t":"Giftas I–II","c":"August Strindberg","kat":"Litteratur – prosa","ar":1884},{"t":"Gösta Berlings saga","c":"Selma Lagerlöf","kat":"Litteratur – prosa","ar":1891},{"t":"Muittalus sámid birra","c":"Johan Turi","kat":"Litteratur – prosa","ar":1910},{"t":"Kallocain","c":"Karin Boye","kat":"Litteratur – prosa","ar":1940},{"t":"Pippi Långstrump","c":"Astrid Lindgren","kat":"Litteratur – prosa","ar":1945},{"t":"Utvandrarna","c":"Vilhelm Moberg","kat":"Litteratur – prosa","ar":1949},{"t":"Katitzi","c":"Katarina Taikon","kat":"Litteratur – prosa","ar":1969},{"t":"Den vedervärdige mannen från Säffle","c":"Sjöwall & Wahlöö","kat":"Litteratur – prosa","ar":1971},{"t":"Skulle jag sörja då vore jag tokot","c":"Lucidor","kat":"Litteratur – dikter","ar":1688},{"t":"Fredmans epistel nr 30","c":"Carl Michael Bellman","kat":"Litteratur – dikter","ar":1790},{"t":"Några ord till min kära dotter","c":"Anna Maria Lenngren","kat":"Litteratur – dikter","ar":1798},{"t":"Vän! I förödelsens stund","c":"E.J. Stagnelius","kat":"Litteratur – dikter","ar":1826},{"t":"Triumf att finnas till","c":"Edith Södergran","kat":"Litteratur – dikter","ar":1918},{"t":"Det är vackrast när det skymmer","c":"Pär Lagerkvist","kat":"Litteratur – dikter","ar":1919},{"t":"Stjärnorna kvittar det lika","c":"Nils Ferlin","kat":"Litteratur – dikter","ar":1930},{"t":"Eufori","c":"Gunnar Ekelöf","kat":"Litteratur – dikter","ar":1941},{"t":"Den halvfärdiga himlen","c":"Tomas Tranströmer","kat":"Litteratur – dikter","ar":1962},{"t":"Äktenskapsfrågan I–II","c":"Sonja Åkesson","kat":"Litteratur – dikter","ar":1963},{"t":"Kalkmåleri i Härkeberga kyrka","c":"Albertus Pictor","kat":"Bild & form","ar":1480},{"t":"Gripsholms slott, porträttsamlingen","c":"","kat":"Bild & form","ar":1537},{"t":"Självporträtt med allegorier","c":"D.K. Ehrenstrahl","kat":"Bild & form","ar":1691},{"t":"Kungliga slottet","c":"Tessin d.y., Hårleman","kat":"Bild & form","ar":1697},{"t":"Nordisk sommarkväll","c":"Richard Bergh","kat":"Bild & form","ar":1899},{"t":"Lilla Hyttnäs, Sundborn","c":"Karin & Carl Larsson","kat":"Bild & form","ar":1889},{"t":"Målningarna till templet","c":"Hilma af Klint","kat":"Bild & form","ar":1906},{"t":"Tomtebobarnen","c":"Elsa Beskow","kat":"Bild & form","ar":1910},{"t":"Stockholms stadshus","c":"Ragnar Östberg","kat":"Bild & form","ar":1911},{"t":"Sitting… Six months later","c":"Öyvind Fahlström","kat":"Bild & form","ar":1962},{"t":"Drottningholmsmusiken","c":"J.H. Roman","kat":"Musik","ar":1744},{"t":"Sjung med oss, mamma","c":"Alice Tegnér","kat":"Musik","ar":1892},{"t":"Midsommarvaka, op. 19","c":"Hugo Alfvén","kat":"Musik","ar":1903},{"t":"Tre inspelade låtar","c":"Hjort Anders Olsson","kat":"Musik","ar":1900},{"t":"Flyttningssång / Till kåtan och hemmet","c":"L. Sikku, F. Johansson","kat":"Musik","ar":1914},{"t":"Calle Schewens vals / Möte i monsunen","c":"Evert Taube","kat":"Musik","ar":1931},{"t":"Förklädd gud, op. 24","c":"Lars-Erik Larsson","kat":"Musik","ar":1940},{"t":"Aniara","c":"Karl-Birger Blomdahl","kat":"Musik","ar":1959},{"t":"Jazz på svenska","c":"Jan Johansson","kat":"Musik","ar":1964},{"t":"Symfoni nr 7","c":"Allan Pettersson","kat":"Musik","ar":1968},{"t":"Drottningholms slottsteater","c":"C.F. Adelcrantz","kat":"Film & scenkonst","ar":1766},{"t":"Lejonets unge","c":"Frida Stéenhoff","kat":"Film & scenkonst","ar":1897},{"t":"Ett drömspel","c":"August Strindberg","kat":"Film & scenkonst","ar":1901},{"t":"Körkarlen","c":"Victor Sjöström","kat":"Film & scenkonst","ar":1921},{"t":"Gullregn / Den ökända hästen från Troja","c":"Karl Gerhard","kat":"Film & scenkonst","ar":1940},{"t":"Fröken Julie","c":"Birgit Cullberg","kat":"Film & scenkonst","ar":1950},{"t":"Det sjunde inseglet","c":"Ingmar Bergman","kat":"Film & scenkonst","ar":1957},{"t":"Dom kallar oss mods","c":"Jarl & Lindqvist","kat":"Film & scenkonst","ar":1968},{"t":"Fars lille påg","c":"Arnold, Bach, Poppe","kat":"Film & scenkonst","ar":1975},{"t":"Medeas barn","c":"Unga Klara","kat":"Film & scenkonst","ar":1975},{"t":"Heliga Birgittas uppenbarelser","c":"","kat":"Lärdom & sakprosa","ar":1370},{"t":"Historia om de nordiska folken","c":"Olaus Magnus","kat":"Lärdom & sakprosa","ar":1555},{"t":"Christinas självbiografi","c":"Drottning Christina","kat":"Lärdom & sakprosa","ar":1681},{"t":"Lappländsk resa","c":"Carl von Linné","kat":"Lärdom & sakprosa","ar":1732},{"t":"Drömbok","c":"Emanuel Swedenborg","kat":"Lärdom & sakprosa","ar":1743},{"t":"Fädernas gudasaga","c":"Viktor Rydberg","kat":"Lärdom & sakprosa","ar":1887},{"t":"Svenska folkets underbara öden","c":"Carl Grimberg","kat":"Lärdom & sakprosa","ar":1913},{"t":"Barnets århundrade","c":"Ellen Key","kat":"Lärdom & sakprosa","ar":1900},{"t":"Kris i befolkningsfrågan","c":"Alva & Gunnar Myrdal","kat":"Lärdom & sakprosa","ar":1934},{"t":"Vägmärken","c":"Dag Hammarskjöld","kat":"Lärdom & sakprosa","ar":1963},{"t":"Magnus Erikssons landslag","c":"","kat":"Lag & rätt","ar":1350},{"t":"1734 års lag","c":"","kat":"Lag & rätt","ar":1734},{"t":"1766 års tryckfrihetsförordning","c":"","kat":"Lag & rätt","ar":1766},{"t":"Offentlighetsprincipen","c":"","kat":"Lag & rätt","ar":1766},{"t":"1809 års regeringsform","c":"","kat":"Lag & rätt","ar":1809},{"t":"Rättegångsbalken","c":"","kat":"Lag & rätt","ar":1948},{"t":"Europakonventionen","c":"","kat":"Lag & rätt","ar":1950},{"t":"Brottsbalken","c":"","kat":"Lag & rätt","ar":1965},{"t":"1974 års regeringsform","c":"","kat":"Lag & rätt","ar":1974},{"t":"Allemansrätten","c":"","kat":"Lag & rätt","ar":null},{"t":"Husaby kyrka","c":"","kat":"Religion","ar":1000},{"t":"Vadstena kloster","c":"Heliga Birgitta","kat":"Religion","ar":1384},{"t":"Horologium Mirabile Lundense","c":"","kat":"Religion","ar":1423},{"t":"Malmöpsalmboken","c":"Christiern Pedersen","kat":"Religion","ar":1533},{"t":"Gustav Vasas bibel","c":"","kat":"Religion","ar":1541},{"t":"Konventikelplakatet","c":"","kat":"Religion","ar":1726},{"t":"Marstrands synagoga","c":"","kat":"Religion","ar":1782},{"t":"O store Gud","c":"Carl Boberg","kat":"Religion","ar":1885},{"t":"Prästämbetet öppnas för kvinnor","c":"","kat":"Religion","ar":1958},{"t":"Nattvardsgästerna","c":"Ingmar Bergman","kat":"Religion","ar":1963},{"t":"Gustavianum i Uppsala","c":"Olof Rudbeck d.ä.","kat":"Offentlighet","ar":1622},{"t":"1634 års regeringsform","c":"Axel Oxenstierna","kat":"Offentlighet","ar":1634},{"t":"Lappkodicillen","c":"","kat":"Offentlighet","ar":1751},{"t":"Svenska Akademiens ordbok","c":"Gustav III","kat":"Offentlighet","ar":1786},{"t":"Läsebok för folkskolan","c":"Norstedts & F.F. Carlson","kat":"Offentlighet","ar":1868},{"t":"Riksdagshuset","c":"Zettervall, Johansson","kat":"Offentlighet","ar":1905},{"t":"Brunnsviks folkhögskola","c":"K-E Forsslund","kat":"Offentlighet","ar":1906},{"t":"Vasaloppet","c":"Anders Pers & IFK Mora","kat":"Offentlighet","ar":1922},{"t":"Folkhemstalet","c":"Per Albin Hansson","kat":"Offentlighet","ar":1928},{"t":"Radiohuset","c":"Ahnborg & Lindström","kat":"Offentlighet","ar":1962},{"t":"Falu koppargruva","c":"","kat":"Ekonomi","ar":1288},{"t":"Riksbanken","c":"","kat":"Ekonomi","ar":1668},{"t":"Storskiftet","c":"","kat":"Ekonomi","ar":1749},{"t":"Näringsfrihetsförordningen","c":"J.A. Gripenstedt","kat":"Ekonomi","ar":1864},{"t":"Industrilandskapet i Norrköping","c":"","kat":"Ekonomi","ar":1850},{"t":"Harsprånget i Lule älv","c":"","kat":"Ekonomi","ar":1952},{"t":"Folkpensionsreformen","c":"","kat":"Ekonomi","ar":1913},{"t":"Saltsjöbadsavtalet","c":"LO & SAF","kat":"Ekonomi","ar":1938},{"t":"IKEA Älmhult","c":"Ingvar Kamprad","kat":"Ekonomi","ar":1958},{"t":"Särbeskattning av makar","c":"","kat":"Ekonomi","ar":1971},{"t":"Luft- och eldmaskin","c":"Mårten Triewald","kat":"Uppfinningar","ar":1728},{"t":"Systema Naturae","c":"Carl von Linné","kat":"Uppfinningar","ar":1735},{"t":"Tabellkommissionen","c":"Pehr Wargentin","kat":"Uppfinningar","ar":1756},{"t":"Kakelugnen","c":"Wrede & Cronstedt","kat":"Uppfinningar","ar":1767},{"t":"Justitieombudsmannen","c":"Järta & bondeståndet","kat":"Uppfinningar","ar":1809},{"t":"Göta kanal","c":"Baltzar von Platen","kat":"Uppfinningar","ar":1832},{"t":"Nobelpriset","c":"Alfred Nobel","kat":"Uppfinningar","ar":1901},{"t":"Det sfäriska kullagret","c":"Sven Wingquist","kat":"Uppfinningar","ar":1907},{"t":"Viggen","c":"Saab","kat":"Uppfinningar","ar":1967},{"t":"Pappaledigheten","c":"","kat":"Uppfinningar","ar":1974}],"quiz":[["På vilket språk skrev Johan Turi Muittalus sámid birra (1910)?",["Lulesamiska","Sydsamiska","Nordsamiska","Enaresamiska"],2,"Boken var den första som skrevs på nordsamiska av en same."],["Vilken del i serien Roman om ett brott är Den vedervärdige mannen från Säffle?",["Femte","Sjunde","Åttonde","Tionde"],1,"Den är den sjunde av Sjöwall & Wahlöös tio romaner (1965–1975)."],["Ur vilken diktsamling kommer Edith Södergrans \"Triumf att finnas till\"?",["Landet som icke är","Septemberlyran","Rosenaltaret","Framtidens skugga"],1,"Dikten ingår i Septemberlyran från 1918."],["Ur vilken samling kommer Gunnar Ekelöfs \"Eufori\"?",["Sent på jorden","Färjesång","Non serviam","Strountes"],1,"Eufori ingår i Färjesång från 1941."],["Vem skrev texten till Lars-Erik Larssons Förklädd gud?",["Erik Lindegren","Hjalmar Gullberg","Bo Bergman","Anders Österling"],1,"Lyrisk svit från 1940 till text av Hjalmar Gullberg."],["Vems diktepos bygger Karl-Birger Blomdahls opera Aniara på?",["Erik Lindegren","Gunnar Ekelöf","Harry Martinson","Pär Lagerkvist"],2,"Harry Martinsons Aniara (1956). Operan hade premiär på Kungliga Operan 1959."],["Vem spelade kontrabas på Jan Johanssons Jazz på svenska?",["Red Mitchell","Georg Riedel","Palle Danielsson","Arne Domnérus"],1,"Skivan spelades in med Georg Riedel på bas och gavs ut 1964."],["Vem dirigerade uruppförandet av Allan Petterssons Symfoni nr 7 1968?",["Sixten Ehrling","Herbert Blomstedt","Antal Doráti","Stig Westerberg"],2,"Antal Doráti och Stockholms Filharmoniker uruppförde symfonin 1968."],["Vilken undertitel har Hugo Alfvéns Midsommarvaka?",["Svensk rapsodi nr 1","Dalarapsodi","Uppenbarelsekantat","Skärgårdssägen"],0,"Midsommarvaka, op. 19, är Svensk rapsodi nr 1 från 1903."],["Vilket kungligt bröllop var Johan Helmich Romans Drottningholmsmusiken skriven till?",["Gustav III och Sofia Magdalena","Adolf Fredrik och Lovisa Ulrika","Fredrik I och Ulrika Eleonora","Karl XIII och Hedvig Elisabet Charlotta"],1,"Musiken skrevs till bröllopet 1744 mellan kronprins Adolf Fredrik och Lovisa Ulrika."],["Vem ritade Drottningholms slottsteater, invigd 1766?",["Nicodemus Tessin d.y.","Carl Hårleman","Carl Fredrik Adelcrantz","Louis Jean Desprez"],2,"Carl Fredrik Adelcrantz ritade teatern efter att den tidigare brunnit."],["Vems roman bygger Victor Sjöströms Körkarlen (1921) på?",["Hjalmar Bergman","Selma Lagerlöf","Sigfrid Siwertz","Gustaf af Geijerstam"],1,"Körkarlen bygger på Selma Lagerlöfs roman från 1912."],["I vilken stad uruppfördes Birgit Cullbergs balett Fröken Julie 1950?",["Stockholm","Göteborg","Västerås","Malmö"],2,"Baletten uruppfördes i Västerås 1950 innan den kom till Kungliga Operan."],["Vilket år hade Det sjunde inseglet premiär?",["1953","1955","1957","1960"],2,"Ingmar Bergmans film hade premiär 1957."],["Vilka gjorde dokumentärfilmen Dom kallar oss mods (1968)?",["Stefan Jarl och Jan Lindqvist","Roy Andersson och Bo Widerberg","Jan Troell och Bengt Forslund","Vilgot Sjöman och Lasse Forsberg"],0,"Stefan Jarl och Jan Lindqvist. Filmen blev början på Jarls modstrilogi."],["Vilken teater satte upp Medeas barn 1975?",["Stadsteatern","Unga Klara","Fria Proteatern","Dramaten"],1,"Unga Klara, i regi av Suzanne Osten och med text av Per Lysander och Osten."],["Vilket år invigdes Stockholms stadshus?",["1911","1917","1923","1930"],2,"Ragnar Östbergs stadshus invigdes på midsommarafton 1923."],["Vilket år adlades Carl von Linné?",["1747","1753","1757","1762"],2,"Linné adlades 1757 och tog namnet von Linné 1762."],["I vilken stad trycktes första upplagan av Systema Naturae 1735?",["Uppsala","Amsterdam","Leiden","Haag"],2,"Första upplagan trycktes i Leiden och omfattade bara elva sidor."],["I vilken stad gavs Olaus Magnus Historia om de nordiska folken ut 1555?",["Danzig","Rom","Venedig","Lübeck"],1,"Verket trycktes i Rom, där Olaus Magnus levde i exil."],["Vilken riksdagsman var drivande bakom 1766 års tryckfrihetsförordning?",["Anders Chydenius","Peter Forsskål","Carl Fredrik Scheffer","Anders Nordencrantz"],0,"Anders Chydenius från Gamlakarleby drev frågan i riksdagen."],["Hur länge gällde 1809 års regeringsform?",["Till 1866","Till 1921","Till 1974","Den gäller fortfarande"],2,"Den ersattes av 1974 års regeringsform och gällde alltså i 165 år."],["Vilket år inrättades Riksbanken, världens äldsta centralbank?",["1610","1668","1694","1715"],1,"Riksbanken grundades 1668. Bank of England kom 1694."],["Vilket år slöts Saltsjöbadsavtalet mellan LO och SAF?",["1928","1932","1938","1945"],2,"Huvudavtalet slöts i december 1938."],["Vilket företag grundades 1907 kring Sven Wingquists sfäriska kullager?",["ASEA","SKF","Atlas","Alfa Laval"],1,"SKF, Svenska Kullagerfabriken, i Göteborg."],["Vilken typbeteckning har Saab Viggen?",["Saab 29","Saab 35","Saab 37","Saab 39"],2,"Viggen är Saab 37 och gjorde sin första flygning 1967."],["Vilket år delades det första Nobelpriset ut?",["1896","1899","1901","1905"],2,"De första prisen delades ut 1901, fem år efter Alfred Nobels död."],["Vilket år blev Sverige först i världen med föräldraförsäkring för båda föräldrarna?",["1964","1974","1980","1995"],1,"Föräldraförsäkringen 1974 gav pappor samma rätt som mammor."],["Vem vann det första Vasaloppet 1922?",["Ernst Alm","Per-Erik Hedlund","Sixten Jernberg","Nils \"Mora-Nisse\" Karlsson"],0,"Ernst Alm från Norbergs IK vann på 7 timmar och 32 minuter."],["Vem anses ha grundat Brunnsviks folkhögskola 1906?",["Karl-Erik Forsslund","Ellen Key","Rickard Sandler","Oscar Olsson"],0,"Karl-Erik Forsslund grundade skolan i Ludvika."],["Vilket år trycktes Gustav Vasas bibel?",["1526","1533","1541","1555"],2,"Den första fullständiga bibelöversättningen till svenska trycktes i Uppsala 1541."],["Vad hette poeten Lucidor egentligen?",["Lars Wivallius","Lars Johansson","Samuel Columbus","Georg Stiernhielm"],1,"Lucidor var pseudonym för Lars Johansson, stormaktstidens bohemiske skald som dog efter ett slagsmål 1674."],["Vem skrev förordet till Bellmans Fredmans epistlar 1790?",["Thomas Thorild","Carl Gustaf af Leopold","Johan Henric Kellgren","Anna Maria Lenngren"],2,"Kellgren skrev förordet och gav Bellmans epistlar litterär status."],["Vem stod till slut modell för mannen på verandan i Richard Berghs Nordisk sommarkväll?",["Per Hallström","Prins Eugen","Nils Kreuger","Karl Nordström"],1,"Författaren Per Hallström stod modell först men ersattes av Berghs vän prins Eugen."],["Vem var Sveriges förste justitieombudsman?",["Hans Järta","Georg Adlersparre","Lars Augustin Mannerheim","Carl Johan Adlercreutz"],2,"Lars Augustin Mannerheim valdes till den förste JO 1810."],["Vilken brittisk ingenjör knöts till bygget av Göta kanal?",["Thomas Telford","John Rennie","Isambard Kingdom Brunel","James Watt"],0,"Baltzar von Platen anlitade Thomas Telford, som stod bakom Caledonian Canal i Skottland."],["Vilken av dessa var en av de tre första kvinnor som prästvigdes i Svenska kyrkan 1960?",["Elin Wägner","Kerstin Hesselgren","Margit Sahlin","Emilia Fogelklou"],2,"Margit Sahlin prästvigdes 1960 tillsammans med Elisabeth Djurle och Ingrid Persson."],["Vilket yrke hade Tomas Tranströmer vid sidan av poesin?",["Läkare","Psykolog","Präst","Bibliotekarie"],1,"Tranströmer arbetade som psykolog, bland annat på en ungdomsanstalt och vid Arbetsmarknadsinstitutet i Västerås."],["Vem stiger ned till jorden för att se hur människorna har det i Strindbergs Ett drömspel?",["Indras dotter","Advokaten","Officeren","Diktaren"],0,"Guden Indras dotter stiger ned och konstaterar: ”Det är synd om människorna.”"],["Vad heter huvudpersonen i Det går an?",["Sara Videbeck","Kristina Nilsson","Elisabeth Dohna","Marianne Sinclaire"],0,"Glasmästardottern Sara Videbeck vill leva med en man utan att gifta sig – därav skandalen 1839."],["Vad heter Pippi Långstrumps häst?",["Herr Nilsson","Lilla Gubben","Villekulla","Prickiga Pärla"],1,"Hästen heter Lilla Gubben. Herr Nilsson är apan."],["Vilken av dessa sånger har Alice Tegnér tonsatt?",["Imse vimse spindel","Bä, bä, vita lamm","Små grodorna","Nu tändas tusen juleljus"],1,"Bä, bä, vita lamm finns med i Sjung med oss, mamma. Nu tändas tusen juleljus är Emmy Köhlers."],["Vilken av dessa dikter skrev också Viktor Rydberg?",["Tomten","Hemlängtan","Sverige","Tomtarnas julnatt"],0,"Rydbergs Tomten (1881) – ”Midvinternattens köld är hård” – hör till de mest lästa svenska dikterna."],["Var tillkom Richard Berghs Nordisk sommarkväll?",["I Varberg","På Ekholmsnäs gård på Lidingö","I Skagen","På Tyresö slott"],1,"Motivet hämtades från Ekholmsnäs på Lidingö, där Bergh målade 1899–1900."],["I vilket landskap ligger Härkeberga kyrka med Albertus Pictors målningar?",["Södermanland","Västmanland","Uppland","Gotland"],2,"Härkeberga ligger i Enköpings kommun i Uppland."],["Vid vilket berg ligger Husaby kyrka?",["Omberg","Kinnekulle","Billingen","Hunneberg"],1,"Husaby kyrka ligger vid Kinnekulle i Västergötland, där Olof Skötkonung enligt traditionen döptes."],["Var invigdes Göta kanal 1832?",["Sjötorp","Motala","Mem","Berg"],2,"Karl XIV Johan invigde kanalen i Mem vid Slätbaken, kanalens östra ände."],["Vid vilket vattendrag växte industrilandskapet i Norrköping fram?",["Nyköpingsån","Motala ström","Svartån","Dalälven"],1,"Forsarna i Motala ström drev textilfabrikerna mitt i staden."],["På vilken ö i Stockholm ligger Riksdagshuset?",["Riddarholmen","Skeppsholmen","Helgeandsholmen","Stadsholmen"],2,"Riksdagshuset, ritat av Aron Johansson efter Zettervalls förslag, ligger på Helgeandsholmen."],["Mellan vilka orter går Vasaloppet?",["Mora–Sälen","Sälen–Mora","Idre–Mora","Sälen–Rättvik"],1,"Loppet går från Berga by i Sälen till Mora, 90 kilometer."],["Var bodde Edith Södergran större delen av sitt liv?",["Helsingfors","Åbo","Raivola på Karelska näset","Mariehamn"],2,"Södergran levde i Raivola, i dag i Ryssland, där hon dog 1923."],["Var föddes Erik Johan Stagnelius?",["Kalmar","Öland","Gotland","Visby"],1,"Stagnelius föddes på Öland som son till en prost och dog i Stockholm 1823."],["Från vilken by kom spelmannen Hjort Anders Olsson?",["Bingsjö","Malung","Orsa","Delsbo"],0,"Hjort Anders Olsson från Bingsjö i Dalarna är en av de mest inflytelserika spelmännen i svensk folkmusik."],["Från vilken socken utvandrar Karl Oskar och Kristina i Mobergs Utvandrarna?",["Moheda","Ljuder","Älmhult","Långasjö"],1,"De kommer från Ljuder socken i Småland."],["I vilken stad ligger domstolen som prövar Europakonventionen?",["Bryssel","Haag","Luxemburg","Strasbourg"],3,"Europadomstolen ligger i Strasbourg. Haag är FN-domstolen, Luxemburg EU-domstolen."],["I vilken stad har Svenska Akademiens ordbok sin redaktion?",["Stockholm","Uppsala","Lund","Göteborg"],2,"SAOB har redigerats i Lund sedan 1890-talet."],["Var omkom Dag Hammarskjöld 1961?",["Nära Ndola i nuvarande Zambia","I Léopoldville, Kongo","Vid Suezkanalen","I New York"],0,"Hammarskjölds plan störtade nära Ndola under ett fredsuppdrag i Kongokrisen."],["Vilket land tillhörde Malmö när Malmöpsalmboken gavs ut 1533?",["Sverige","Danmark","Hansan","Norge"],1,"Skåne var danskt fram till freden i Roskilde 1658."],["Mellan vilka riken slöts Lappkodicillen 1751?",["Sverige och Ryssland","Sverige och Danmark-Norge","Sverige och Finland","Danmark och Ryssland"],1,"Tillägget till gränstraktaten tryggade samernas rätt att flytta med renarna över gränsen."],["Vad är kallocain i Karin Boyes roman?",["Ett sanningsserum","En statlig myndighet","Ett gift","En hemlig rörelse"],0,"Kallocain är en drog som tvingar människor att avslöja sina innersta tankar."],["Vad ledde Strindbergs Giftas till 1884?",["Ett åtal för hädelse","Ett Nobelpris","Ett förbud mot boken i hela Norden","Hans inval i Svenska Akademien"],0,"Strindberg åtalades för hädelse för en passage om nattvarden men friades."],["Vad önskade Hilma af Klint för sina abstrakta målningar?",["Att de skulle brännas","Att de inte visades förrän tjugo år efter hennes död","Att de bara visades i kyrkor","Att de såldes till förmån för teosoferna"],1,"Hon bestämde att verken skulle vänta minst tjugo år efter hennes död, som inträffade 1944."],["Vad var syftet med storskiftet?",["Att samla böndernas utspridda tegar till större skiften","Att dela upp kronans skogar","Att avskaffa byarna","Att införa allmän skolplikt"],0,"Storskiftet från 1749 minskade antalet tegar och gjorde jordbruket effektivare."],["Vad innebar särbeskattningen av makar?",["Att makar beskattades var för sig för sina arbetsinkomster","Att gifta betalade lägre skatt","Att bara mannen deklarerade","Att förmögenhetsskatten avskaffades"],0,"Reformen gjorde det lönsamt för båda makarna att förvärvsarbeta."],["Vad var nytt med folkpensionen 1913?",["Den gällde bara industriarbetare","Den omfattade hela befolkningen","Den betalades av kyrkan","Den gällde bara män"],1,"Sverige blev ett av de första länderna med en allmän pension för alla medborgare."],["Vilket problem stod i centrum för Kris i befolkningsfrågan?",["Utvandringen till Amerika","Sjunkande födelsetal","Bostadsbristen i städerna","Arbetslösheten bland unga"],1,"Makarna Myrdal menade att barnafödandet sjönk och föreslog sociala reformer för familjer."],["Vad förbjöd konventikelplakatet?",["Religiösa sammankomster utan präst","Katolsk mässa","Psalmer på svenska","Bibelläsning i hemmen"],0,"Plakatet från 1726 förbjöd andaktsmöten i hemmen utan präst."],["Vad var Tabellkommissionens uppgift?",["Att föra Sveriges befolkningsstatistik","Att fastställa tullsatser","Att ta fram sjökort","Att mäta jordens form"],0,"Kommissionen gjorde Sverige till pionjär inom befolkningsstatistik."],["Vad var det nya med Cronstedts och Wredes kakelugn?",["Den eldades med kol","Långa rökgångar som lagrade värmen i murverket","Den hade inbyggd spis","Den var gjord av järn"],1,"Rökgångarna tog till vara värmen och minskade vedåtgången kraftigt."],["Vad var Saab 37 Viggen särskilt konstruerad för?",["Hangarfartyg","Korta start- och landningssträckor, även på vägbaser","Överljudsflyg med passagerare","Spaning i rymden"],1,"Viggen kunde operera från vanliga vägar, en del av det svenska bassystemet."],["Vad innehåller kupolen på Gustavianum i Uppsala?",["Ett observatorium","En anatomisk teater","Universitetets bibliotek","En kyrka"],1,"Olof Rudbeck d.ä. lät bygga den anatomiska teatern för offentliga dissektioner."],["Vad är Horologium Mirabile Lundense?",["Ett astronomiskt ur i Lunds domkyrka","En handskrift om stjärnorna","En orgel","En kalender i sten"],0,"Uret från 1400-talet visar tid, datum och himlakropparnas rörelser."],["Vilket slott brann 1697 och ersattes av Kungliga slottet?",["Tre Kronor","Uppsala slott","Kalmar slott","Svartsjö"],0,"Tessin d.y. hade redan börjat bygga om Tre Kronor när slottet brann."],["Vad hette Riksbankens föregångare?",["Stockholms Banco","Kungliga Myntet","Riksgäldskontoret","Handelsbanken"],0,"Johan Palmstruchs Stockholms Banco gav ut Europas första sedlar men kraschade."],["Vad kallas det stora raset i Falu koppargruva 1687?",["Gruvfallet","Stora stöten","Kopparraset","Bergsbrottet"],1,"Stora stöten skapade den väldiga öppningen i gruvan, som i dag är världsarv."],["Vad står bokstäverna i IKEA för?",["Ingvar Kamprad, Elmtaryd, Agunnaryd","Ingvar Kamprad Eget Aktiebolag","Ingvar Kamprad, Europa, Amerika","Industri Kamprad Export AB"],0,"Initialerna, gården Elmtaryd och byn Agunnaryd i Småland."],["Vilken lag ersattes av brottsbalken 1965?",["1734 års lag","Strafflagen från 1864","Rättegångsbalken","Missgärningsbalken"],1,"Brottsbalken ersatte 1864 års strafflag och lade större vikt vid vård än straff."],["Hur inleds 1974 års regeringsform?",["Sverige är ett konungarike","All offentlig makt i Sverige utgår från folket","Med lag skall land byggas","Riksdagen är folkets främsta företrädare"],1,"Första paragrafen slår fast folksuveräniteten."],["Vad kallas huvudavdelningarna i 1734 års lag?",["Flockar","Balkar","Kapitel","Böcker"],1,"Lagen var indelad i balkar, som Giftermålsbalken och Ärvdabalken. Flockar användes i landskapslagarna."],["Vad innebar Magnus Erikssons landslag?",["En gemensam lag för hela rikets landsbygd","Den första stadslagen","Ett förbud mot träldom","Den första grundlagen"],0,"Landslagen ersatte de olika landskapslagarna omkring 1350."],["Vilket land syftade Karl Gerhards Den ökända hästen från Troja på?",["Sovjetunionen","Nazityskland","Storbritannien","Italien"],1,"Kupletten 1940 varnade för tysk infiltration och stoppades av censuren."],["Vilken film från 1976 bygger på Den vedervärdige mannen från Säffle?",["Mannen på taket","Mannen från Mallorca","Brandbilen som försvann","Polis, polis, potatismos"],0,"Bo Widerbergs Mannen på taket är en av de mest kända svenska polisfilmerna."],["Vilken sommarteater förknippas med Nils Poppe och Fars lille påg?",["Fredriksdalsteatern i Helsingborg","Vallarnas friluftsteater","Parkteatern","Sommarteatern i Kolmården"],0,"Poppe ledde Fredriksdalsteatern i Helsingborg i många år."],["På vilket språk spreds Heliga Birgittas uppenbarelser i Europa?",["Fornsvenska","Latin","Italienska","Tyska"],1,"Birgitta dikterade på svenska, men biktfäderna översatte till latin, som spreds över Europa."],["I vilken stad dog drottning Kristina?",["Antwerpen","Paris","Rom","Innsbruck"],2,"Kristina dog i Rom 1689 och är begravd i Peterskyrkan."],["Vilket ämbete hade Emanuel Swedenborg i Bergskollegium?",["President","Assessor","Kamrer","Bergmästare"],1,"Swedenborg var assessor i Bergskollegium innan han ägnade sig helt åt andliga frågor."],["Ur vilken samling kommer Pär Lagerkvists Det är vackrast när det skymmer?",["Ångest","Kaos","Hjärtats sånger","Aftonland"],1,"Dikten ingår i Kaos från 1919."],["Ur vilken samling kommer Nils Ferlins Stjärnorna kvittar det lika?",["En döddansares visor","Goggles","Barfotabarn","Med många kulörta lyktor"],0,"Debutsamlingen En döddansares visor kom 1930."],["Ur vilken samling kommer Sonja Åkessons Äktenskapsfrågan?",["Husfrid","Leva livet","Glasvasen","Pris"],0,"Äktenskapsfrågan ingår i Husfrid från 1963."],["Var höll Per Albin Hansson folkhemstalet 1928?",["I riksdagens andra kammare","På LO-kongressen","I Folkets hus i Malmö","På Skansen"],0,"Talet hölls i andra kammarens remissdebatt den 18 januari 1928."],["Vem kallas ofta den svenska målarkonstens fader?",["David Klöcker Ehrenstrahl","Albertus Pictor","Alexander Roslin","Carl Larsson"],0,"Ehrenstrahl kom till Sverige som ung och blev hovmålare under stormaktstiden."]]};
+</script>
+<script>
+{
+// ---------- innehåll som är skrivet för spelet ----------
+const SPAR=[
+ {svar:'Pippi Långstrump',vem:'Astrid Lindgren, 1945',l:['Verket kom ut 1945, samma år som andra världskriget tog slut.','Ett tidigt manus refuserades av Bonniers – boken vann i stället en tävling hos ett annat förlag.','Huvudpersonen har en apa och en häst, och lyfter hästen utan problem.','Hon bor ensam i Villa Villekulla.','Världens starkaste flicka, med röda flätor.']},
+ {svar:'Utvandrarna',vem:'Vilhelm Moberg, 1949',l:['En berättelse om människor som lämnar fattigdomen bakom sig, utgiven 1949.','Författaren kom från Småland och skrev tre böcker till i samma svit.','Resan går över Atlanten mot Minnesota.','Huvudpersonerna heter Karl Oskar och Kristina.','Mobergs emigrantepos.']},
+ {svar:'Det sjunde inseglet',vem:'Ingmar Bergman, 1957',l:['Ett verk från 1957 som utspelar sig medan pesten härjar.','En riddare återvänder hem från korståg.','Titeln är hämtad ur Uppenbarelseboken.','Max von Sydow spelar huvudrollen.','Riddaren spelar schack med Döden.']},
+ {svar:'Vasaloppet',vem:'Anders Pers & IFK Mora, 1922',l:['Det startade 1922 och samlar i dag tiotusentals deltagare.','Idén kom från en tidningsman i Dalarna, Anders Pers.','Mottot är ”I fäders spår för framtids segrar”.','Sträckan går från Sälen till Mora, ungefär nio mil.','Ett skidlopp till minne av Gustav Vasas flykt.']},
+ {svar:'Göta kanal',vem:'Baltzar von Platen, 1832',l:['Bygget tog 22 år och sysselsatte tiotusentals soldater.','Initiativtagaren dog innan det stod klart och ligger begravd vid Motala.','Det kallas Sveriges blå band.','Det förbinder Vänern med Östersjön, via Vättern.','Baltzar von Platens kanal.']},
+ {svar:'Nobelpriset',vem:'Alfred Nobel, 1901',l:['Det delades ut första gången 1901.','Det bygger på ett testamente från 1895.','Utdelningen sker på grundarens dödsdag, den 10 december.','Ett av priserna delas ut i Oslo.','Instiftat av dynamitens uppfinnare.']},
+ {svar:'Kakelugnen',vem:'Wrede & Cronstedt, 1767',l:['Den kom till 1767 för att lösa en energikris – skogen höll på att ta slut.','Staten gav uppdraget till en militär och en arkitekt.','Röken leds i slingor genom kanaler så att värmen stannar kvar.','Man stänger spjället när brasan brunnit ut.','Den kakelklädda värmekällan i många svenska hem.']},
+ {svar:'Riksbanken',vem:'1668',l:['Grundad 1668 – äldst i världen i sitt slag.','Föregångaren Stockholms Banco gav ut Europas första sedlar.','I dag bestämmer den styrräntan.','Den ger ut svenska kronor.','Sveriges centralbank.']},
+ {svar:'IKEA',vem:'Ingvar Kamprad, Älmhult 1958',l:['Det första varuhuset öppnade 1958 på en liten ort i Småland.','Namnet bildas av grundarens initialer, gården och socknen.','Platta paket blev affärsidén.','Här köper man Billy och Klippan.','Ingvar Kamprads möbelvaruhus.']},
+ {svar:'Gösta Berlings saga',vem:'Selma Lagerlöf, 1891',l:['En debutroman från 1891 av en blivande nobelpristagare.','Handlingen utspelar sig i Värmland på 1820-talet.','Tolv kavaljerer bor på Ekeby.','Huvudpersonen är en avsatt präst.','Selma Lagerlöfs första roman.']},
+ {svar:'1766 års tryckfrihetsförordning',vem:'1766',l:['Den antogs under frihetstiden, 1766.','Prästen Anders Chydenius från Österbotten drev igenom den.','Den räknas som världens första i sitt slag.','Den gav medborgarna rätt att läsa myndigheternas handlingar.','Världens äldsta lag om tryckfrihet.']},
+ {svar:'Kungliga slottet',vem:'Tessin d.y., 1697',l:['Bygget tog fart efter en brand 1697.','Det dröjde över 50 år innan kungafamiljen kunde flytta in.','Arkitekten hette Nicodemus Tessin d.y.','Det har över 600 rum.','Kungens officiella residens i Stockholm.']},
+ {svar:'Ett drömspel',vem:'August Strindberg, 1901',l:['Ett drama från 1901 där tid och rum löses upp.','Guden Indras dotter stiger ner till jorden.','”Det är synd om människorna” återkommer gång på gång.','Ett slott växer upp ur marken.','Strindbergs drömpjäs.']},
+ {svar:'Allemansrätten',vem:'',l:['Den står inte i någon egen lag, men nämns i grundlagen sedan 1994.','Den gäller både svenskar och turister.','Inte störa – inte förstöra.','Du får tälta en natt på någon annans mark.','Rätten att vistas fritt i naturen.']},
+ {svar:'Systema Naturae',vem:'Carl von Linné, 1735',l:['Första upplagan var bara några få stora sidor, tryckta i Leiden 1735.','Författaren kallas Blomsterkungen.','Verket delade in växter, djur och mineral i ett system.','En senare upplaga gav människan namnet Homo sapiens.','Linnés naturens system.']}
+];
+const CHARAD=[
+ ['Pippi Långstrump','Astrid Lindgren'],['Utvandrarna','Vilhelm Moberg'],['Gösta Berlings saga','Selma Lagerlöf'],['Det sjunde inseglet','Ingmar Bergman'],
+ ['Körkarlen','Victor Sjöström'],['Fröken Julie','Birgit Cullberg'],['Ett drömspel','August Strindberg'],['Midsommarvaka','Hugo Alfvén'],
+ ['Calle Schewens vals','Evert Taube'],['Aniara','Karl-Birger Blomdahl'],['Drottningholmsmusiken','J.H. Roman'],['Tomtebobarnen','Elsa Beskow'],
+ ['Nordisk sommarkväll','Richard Bergh'],['Kungliga slottet','Tessin d.y.'],['Stockholms stadshus','Ragnar Östberg'],['Vasaloppet','IFK Mora'],
+ ['Göta kanal','Baltzar von Platen'],['Nobelpriset','Alfred Nobel'],['Kakelugnen','Wrede & Cronstedt'],['Riksbanken','1668'],
+ ['IKEA','Ingvar Kamprad'],['Viggen','Saab'],['Kullagret','Sven Wingquist'],['Pappaledigheten','1974'],['Allemansrätten','Sverige'],
+ ['Falu koppargruva','Dalarna'],['Folkhemstalet','Per Albin Hansson'],['Riksdagshuset','Stockholm'],['Gustav Vasas bibel','1541'],
+ ['Lappländsk resa','Carl von Linné'],['Drömbok','Emanuel Swedenborg'],['Barnets århundrade','Ellen Key'],['Kallocain','Karin Boye'],
+ ['Fars lille påg','Arnold, Bach, Poppe'],['Den vedervärdige mannen från Säffle','Sjöwall & Wahlöö'],['Stjärnorna kvittar det lika','Nils Ferlin'],
+ ['Triumf att finnas till','Edith Södergran'],['Det är vackrast när det skymmer','Pär Lagerkvist'],['Drottningholms slottsteater','Drottningholm'],
+ ['Harsprånget','Lule älv'],['Saltsjöbadsavtalet','LO & SAF'],['Vadstena kloster','Heliga Birgitta'],['Gripsholms slott','Mariefred'],['Radiohuset','Stockholm']
+];
+const STILAR=[
+ {n:'Mima',t:'Visa utan ett ljud. Inga ord, inga ljudeffekter.'},
+ {n:'Förklara',t:'Prata på – men säg inte något av orden i titeln.'},
+ {n:'Rita',t:'Rita på papper. Inga bokstäver eller siffror.'}
+];
+const MUSIK=[
+ {t:'Calle Schewens vals',v:'Evert Taube'},{t:'Möte i monsunen',v:'Evert Taube'},{t:'Midsommarvaka',v:'Hugo Alfvén'},
+ {t:'Drottningholmsmusiken',v:'Johan Helmich Roman'},{t:'Drick ur ditt glas (Fredmans epistel nr 30)',v:'Carl Michael Bellman'},
+ {t:'O store Gud',v:'Carl Boberg'},{t:'Visa från Utanmyra',v:'Jan Johansson (Jazz på svenska)'},
+ {t:'Ekorrn satt i granen',v:'Alice Tegnér (Sjung med oss, mamma)'},{t:'Bä, bä, vita lamm',v:'Alice Tegnér (Sjung med oss, mamma)'}
+];
+const FARGER=['#d94a4a','#3aa36b','#e0b84c','#4c8ed9','#a368c9','#e3843c'];
+const NAMN=['Tomtarna','Pepparkakorna','Glöggarna','Renarna','Lussekatterna','Grankottarna'];
+const SPEL=[
+ {id:'spar',n:'På spåret',d:'Fem ledtrådar – stoppa tåget när ni vet. Tidigt stopp ger mest poäng.',alla:true},
+ {id:'tid',n:'Tidslinjen',d:'Lägg fem verk i rätt ordning, från äldst till nyast.'},
+ {id:'charad',n:'Charader',d:'Mima, förklara eller rita verket. 60 sekunder.'},
+ {id:'musik',n:'Nynna & gissa',d:'Nynna melodin – laget gissar titel och upphovsperson.'},
+ {id:'fraga',n:'Kanonfrågan',d:'Kluriga frågor ur boken. Fel svar? Andra lag kan stjäla.'}
+];
+const IKON={
+ spar:'<svg viewBox="0 0 32 32" fill="none" stroke="#d9b56b" stroke-width="2"><rect x="6" y="5" width="20" height="16" rx="4"/><path d="M6 14h20M11 26l-3 3M21 26l3 3"/><circle cx="11" cy="18" r="1.5" fill="#d9b56b"/><circle cx="21" cy="18" r="1.5" fill="#d9b56b"/><path d="M9 21h14v5H9z"/></svg>',
+ tid:'<svg viewBox="0 0 32 32" fill="none" stroke="#d9b56b" stroke-width="2"><path d="M4 16h24"/><circle cx="8" cy="16" r="3" fill="#0e3328"/><circle cx="16" cy="16" r="3" fill="#0e3328"/><circle cx="24" cy="16" r="3" fill="#0e3328"/><path d="M8 9v4M16 19v4M24 9v4"/></svg>',
+ charad:'<svg viewBox="0 0 32 32" fill="none" stroke="#d9b56b" stroke-width="2"><circle cx="16" cy="8" r="4"/><path d="M16 12v10M16 22l-5 7M16 22l5 7M16 15l-8-5M16 15l8-5"/></svg>',
+ musik:'<svg viewBox="0 0 32 32" fill="none" stroke="#d9b56b" stroke-width="2"><path d="M12 24V7l14-3v17"/><circle cx="9" cy="24" r="3"/><circle cx="23" cy="21" r="3"/></svg>',
+ fraga:'<svg viewBox="0 0 32 32" fill="none" stroke="#d9b56b" stroke-width="2"><path d="M11 11a5 5 0 1 1 7 4.6c-1.3.6-2 1.6-2 3V20"/><circle cx="16" cy="25" r="1.4" fill="#d9b56b"/></svg>',
+ sack:'<svg viewBox="0 0 32 32" fill="none" stroke="#f8f1e3" stroke-width="2"><path d="M10 9c-3 4-5 9-5 13a6 6 0 0 0 6 6h10a6 6 0 0 0 6-6c0-4-2-9-5-13"/><path d="M10 9h12M12 9l-2-5M20 9l2-5M16 9V5"/></svg>'
+};
+
+// ---------- tillstånd ----------
+const NYCKEL='kanonkalaset-v1';
+let S=hamta()||nytt();
+function nytt(){return{lag:[0,1,2].map(i=>({namn:NAMN[i],f:FARGER[i],p:0,joker:0})),tur:0,anv:{spar:[],charad:[],musik:[],fraga:[]},sack:false,igang:false}}
+function hamta(){try{return JSON.parse(localStorage.getItem(NYCKEL))}catch(e){return null}}
+function spara(){try{localStorage.setItem(NYCKEL,JSON.stringify(S))}catch(e){}}
+const $=s=>document.querySelector(s);
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const blanda=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const lag=()=>S.lag[S.tur%S.lag.length];
+function dra(typ,lista){ // drar ett kort som inte använts, börjar om när leken är slut
+  let kvar=lista.map((_,i)=>i).filter(i=>!S.anv[typ].includes(i));
+  if(!kvar.length){S.anv[typ]=[];kvar=lista.map((_,i)=>i)}
+  const i=kvar[Math.floor(Math.random()*kvar.length)];S.anv[typ].push(i);spara();return lista[i];
+}
+function ge(i,p){ // poäng med julklappsjoker
+  const l=S.lag[i];let x=p;
+  if(l.joker===1&&p>0){x=p*2;l.joker=2;toast(l.namn+' använde jokern: dubbla poäng!')}
+  l.p+=x;spara();return x;
+}
+function nastaTur(){S.tur=(S.tur+1)%S.lag.length;spara()}
+let toastT;function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);clearTimeout(toastT);toastT=setTimeout(()=>d.remove(),2200)}
+function surr(){try{navigator.vibrate?.([200,80,200])}catch(e){}
+  try{const a=new (window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.type='triangle';o.frequency.value=880;o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(.25,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+.9);o.start();o.stop(a.currentTime+.9)}catch(e){}}
+let las=null;async function vaken(){try{las=await navigator.wakeLock?.request('screen')}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&S.igang)vaken()});
+
+// ---------- gemensamma delar ----------
+function poangrad(){return '<div class="poang" aria-label="Poängställning">'+S.lag.map((l,i)=>'<div class="chip'+(i===S.tur%S.lag.length?' tur':'')+'"><span class="prick" style="background:'+l.f+'"></span>'+esc(l.namn)+' <b>'+l.p+'</b>'+(l.joker===1?' ★':'')+'</div>').join('')+'</div>'}
+function topp(titel){return '<div class="topp"><button class="tillbaka" data-g="meny">‹ Meny</button><span class="titel">'+esc(titel)+'</span><button class="tillbaka" data-g="tavla">Ställning</button></div>'+poangrad()}
+function jokerKnapp(){const l=lag();if(l.joker===2)return '';return '<button class="joker'+(l.joker===1?' pa':'')+'" data-joker>'+(l.joker===1?'★ Jokern är aktiv – dubbla poäng nu':'☆ Använd julklappsjokern (dubbla poäng, en gång)')+'</button>'}
+function vemsTur(){const l=lag();return '<p class="lead" style="text-align:center;margin:0 0 10px"><span class="prick" style="display:inline-block;background:'+l.f+';vertical-align:middle;margin-right:6px"></span><b>'+esc(l.namn)+'</b> har turen</p>'}
+let timerId=null;function stoppaTimer(){clearInterval(timerId);timerId=null}
+function rita(html){stoppaTimer();$('#app').innerHTML=html;window.scrollTo(0,0)}
+
+// ---------- skärmar ----------
+function start(){
+  rita('<section class="hero stack"><div class="krans">Svenska Kulturkanon presenterar</div><h1>Kanon&shy;kalaset</h1><p class="lead">Julspelet om verken som skapade Sverige. Samla familjen i lag – en telefon räcker, den går runt.</p><div class="band"></div>'+
+  (S.igang?'<button class="knapp" data-g="meny">Fortsätt spelet</button><button class="knapp ljus" data-nytt>Starta nytt spel</button>':'<button class="knapp" data-g="lagen">Kom igång</button>')+
+  '<p class="sma">Tips: lägg telefonen mitt på bordet och höj volymen så att alla hör när tiden tar slut.</p></section>'+fot());
+}
+function fot(){return '<div class="fot sma">Alla frågor och verk kommer ur boken <a href="/bestall">Svenska Kulturkanon – 100+ verk som skapade Sverige</a>.</div>'}
+function lagen(){
+  rita('<div class="topp"><button class="tillbaka" data-g="start">‹ Tillbaka</button><span class="titel">Lagen</span></div><h2>Vilka spelar?</h2><p class="lead">Två till sex lag. Döp dem gärna om.</p><div class="stack" id="lagl">'+
+  S.lag.map((l,i)=>'<div class="lag"><span class="farg" style="background:'+l.f+'"></span><input value="'+esc(l.namn)+'" data-namn="'+i+'" aria-label="Lag '+(i+1)+'" maxlength="24"><button class="bort" data-bort="'+i+'" aria-label="Ta bort lag"'+(S.lag.length<3?' disabled':'')+'>×</button></div>').join('')+
+  '</div><div class="stack" style="margin-top:14px">'+(S.lag.length<6?'<button class="knapp ljus" data-lagtill>+ Lägg till lag</button>':'')+'<button class="knapp" data-borja>Till spelen</button></div>'+
+  '<p class="sma" style="margin-top:14px">Varje lag har en julklappsjoker: den dubblar poängen en gång under kvällen.</p>');
+}
+function meny(){
+  rita(topp('Välj spel')+'<h2>Vad spelar vi nu?</h2><div class="spel" style="margin-top:12px">'+
+  '<button class="spelknapp sack" data-sack><span class="ikon">'+IKON.sack+'</span><span><b>Tomtens säck</b><span>Tomten väljer en slumpad lek för varje tur. Perfekt om ni inte kan bestämma er.</span></span></button>'+
+  SPEL.map(s=>'<button class="spelknapp" data-spel="'+s.id+'"><span class="ikon">'+IKON[s.id]+'</span><span><b>'+s.n+'</b><span>'+s.d+(s.alla?' Alla lag spelar samtidigt.':'')+'</span></span></button>').join('')+
+  '</div><div class="stack" style="margin-top:16px"><button class="knapp ljus" data-g="tavla">Ställning och vinnare</button><button class="knapp ljus" data-g="lagen">Ändra lagen</button></div>'+fot());
+}
+function spela(id){S.sack=false;spara();({spar,tid,charad,musik,fraga})[id]()}
+function sack(){S.sack=true;spara();const id=blanda(SPEL.map(s=>s.id))[0];
+  rita(topp('Tomtens säck')+'<div class="kort rod stack" style="text-align:center;margin-top:20px"><span class="tag" style="background:var(--guld);color:var(--ink)">Tomten har valt</span><h2 style="color:var(--gradde);font-size:44px">'+SPEL.find(s=>s.id===id).n+'</h2><p>'+SPEL.find(s=>s.id===id).d+'</p></div><div class="stack" style="margin-top:16px"><button class="knapp" data-kor="'+id+'">Kör!</button><button class="knapp ljus" data-sack>Skaka säcken igen</button></div>')}
+function vidare(){return S.sack?'<button class="knapp" data-sack>Nästa ur Tomtens säck</button>':''}
+
+// --- På spåret ---
+let sp=null;
+function spar(){
+  const k=dra('spar',SPAR);sp={k,steg:1,stopp:{}};sparVy();
+}
+function sparVy(){
+  const p=[5,4,3,2,1];
+  rita(topp('På spåret')+'<div class="kort stack"><div class="tag-tag"><span class="tag">Vilket verk söker vi?</span><span class="tag guld">'+p[sp.steg-1]+' poäng nu</span></div><ol class="ledtradar">'+
+  sp.k.l.slice(0,sp.steg).map((t,i)=>'<li'+(i===sp.steg-1?' class="ny"':'')+'><span class="p">'+p[i]+'</span><p class="ledtrad">'+esc(t)+'</p></li>').join('')+'</ol></div>'+
+  '<p class="pil">Vet ni? Stoppa tåget – skriv ert svar på en lapp.</p><div class="stack">'+
+  S.lag.map((l,i)=>sp.stopp[i]?'<button class="stopp last" disabled><span class="prick" style="background:'+l.f+'"></span>'+esc(l.namn)+'<small>stoppade på '+sp.stopp[i]+' p</small></button>':'<button class="stopp" data-stopp="'+i+'"><span class="prick" style="background:'+l.f+'"></span>'+esc(l.namn)+'<small>Stoppa på '+p[sp.steg-1]+' p</small></button>').join('')+
+  '</div><div class="stack" style="margin-top:14px">'+(sp.steg<5&&Object.keys(sp.stopp).length<S.lag.length?'<button class="knapp rod" data-nastaled>Nästa ledtråd</button>':'')+'<button class="knapp'+(sp.steg<5?' ljus':'')+'" data-sparsvar>Visa svaret</button></div>');
+}
+function sparSvar(){
+  const vilka=Object.keys(sp.stopp);
+  rita(topp('På spåret')+'<div class="kort rod stack" style="text-align:center"><span class="tag" style="background:var(--guld);color:var(--ink)">Rätt svar</span><div class="svar" style="color:var(--gradde)">'+esc(sp.k.svar)+'</div><p class="sma" style="color:var(--blek)">'+esc(sp.k.vem)+'</p></div>'+
+  (vilka.length?'<p class="pil">Kryssa för lagen som skrev rätt</p><div class="stack">'+vilka.map(i=>{const l=S.lag[i];return '<label class="ratt"><input type="checkbox" data-sparratt="'+i+'"><span class="prick" style="background:'+l.f+'"></span>'+esc(l.namn)+'<small>'+sp.stopp[i]+' p</small></label>'}).join('')+'</div>':'<p class="lead" style="text-align:center">Inget lag stoppade tåget den här gången.</p>')+
+  '<div class="stack" style="margin-top:14px"><button class="knapp" data-sparklar>Dela ut poäng</button></div>');
+}
+
+// --- Tidslinjen ---
+let tl=null;
+function tid(){
+  const pool=blanda(DATA.verk.filter(v=>v.ar));const val=[];
+  for(const v of pool){if(val.every(x=>Math.abs(x.ar-v.ar)>=8))val.push(v);if(val.length===5)break}
+  tl={kort:blanda(val),klar:false};tidVy();
+}
+function tidVy(){
+  const rattOrd=tl.kort.slice().sort((a,b)=>a.ar-b.ar);
+  rita(topp('Tidslinjen')+vemsTur()+'<div class="kort rod" style="margin-bottom:10px"><b>Lägg verken i ordning</b> – äldst överst, nyast nederst. Flytta med pilarna.</div><p class="pil">Äldst</p><ol class="tl">'+
+  tl.kort.map((v,i)=>{const ok=tl.klar&&rattOrd[i]===v;return '<li class="'+(tl.klar?(ok?'ok':'fel'):'')+'"><span><b>'+esc(v.t)+'</b><span>'+esc(v.c||v.kat)+'</span></span>'+(tl.klar?'<span class="ar">'+v.ar+'</span>':'<button data-upp="'+i+'" aria-label="Flytta upp"'+(i===0?' disabled':'')+'>▲</button><button data-ner="'+i+'" aria-label="Flytta ner"'+(i===tl.kort.length-1?' disabled':'')+'>▼</button>')+'</li>'}).join('')+
+  '</ol><p class="pil">Nyast</p><div class="stack">'+(tl.klar?'':jokerKnapp()+'<button class="knapp" data-tidklar>Lås ordningen</button>')+'</div><div id="tidres"></div>');
+}
+
+// --- Charader ---
+let ch=null;
+function charad(){ch={stil:STILAR[Math.floor(Math.random()*3)],pts:0,kort:null,tid:60,igang:false,dold:true};charadStart()}
+function charadStart(){
+  rita(topp('Charader')+vemsTur()+'<div class="kort stack" style="text-align:center"><span class="tag">Tomten bestämmer</span><h2 style="color:var(--rod);font-size:48px">'+ch.stil.n+'</h2><p>'+ch.stil.t+'</p><p class="vem">En i laget håller telefonen och visar eller beskriver. Resten gissar. Klara så många verk ni hinner på 60 sekunder – varje rätt ger 1 poäng.</p></div><div class="stack" style="margin-top:14px">'+jokerKnapp()+'<button class="knapp" data-chgo>Starta klockan</button><button class="knapp ljus" data-chstil>Byt stil</button></div>');
+}
+function charadKort(){ch.kort=dra('charad',CHARAD);ch.dold=false;charadVy()}
+function charadVy(){
+  const omk=2*Math.PI*56,off=omk*(1-ch.tid/60);
+  rita(topp('Charader – '+ch.stil.n)+'<div class="timer'+(ch.tid<=10?' bradska':'')+'"><svg viewBox="0 0 132 132"><circle class="bak" cx="66" cy="66" r="56"/><circle class="fram" cx="66" cy="66" r="56" stroke-dasharray="'+omk+'" stroke-dashoffset="'+off+'"/></svg><div class="tal" id="tal">'+ch.tid+'</div></div>'+
+  '<div class="kort" style="margin:12px 0;text-align:center"><span class="stil">'+ch.stil.n+'</span><div class="ordet" id="chord">'+esc(ch.kort[0])+'</div><div class="vem" id="chvem">'+esc(ch.kort[1])+'</div></div>'+
+  '<p class="lead" style="text-align:center;margin:0 0 10px">Rätt hittills: <b id="chpts">'+ch.pts+'</b></p><div class="rad"><button class="knapp ljus" data-chpass>Pass</button><button class="knapp gron" data-chratt>Rätt!</button></div>');
+  if(!timerId)timerId=setInterval(tick,1000);
+}
+function tick(){
+  ch.tid--;const t=$('#tal');if(t)t.textContent=ch.tid;
+  const c=document.querySelector('.timer .fram');if(c){const omk=2*Math.PI*56;c.setAttribute('stroke-dashoffset',omk*(1-ch.tid/60))}
+  if(ch.tid<=10)document.querySelector('.timer')?.classList.add('bradska');
+  if(ch.tid<=0){stoppaTimer();surr();charadSlut()}
+}
+function charadSlut(){
+  const l=lag(),i=S.tur%S.lag.length,fick=ge(i,ch.pts);
+  rita(topp('Charader')+'<div class="kort rod stack" style="text-align:center"><span class="tag" style="background:var(--guld);color:var(--ink)">Tiden är ute</span><h2 style="color:var(--gradde);font-size:46px">'+fick+' poäng</h2><p>till '+esc(l.namn)+'</p></div><div class="stack" style="margin-top:14px"><button class="knapp" data-nastalag="charad">Nästa lag</button>'+vidare()+'</div>');
+  nastaTur();
+}
+
+// --- Nynna & gissa ---
+let mu=null;
+function musik(){mu={k:dra('musik',MUSIK),visad:false,tid:30};musikVy()}
+function musikVy(){
+  rita(topp('Nynna & gissa')+vemsTur()+'<div class="kort stack" style="text-align:center"><span class="tag">Bara nynnaren tittar</span>'+
+  (mu.visad?'<div class="ordet">'+esc(mu.k.t)+'</div><div class="vem">'+esc(mu.k.v)+'</div><p class="vem">Nynna eller vissla – inga ord. Laget har 30 sekunder.</p>':'<p class="lead" style="color:var(--ink)">Lämna telefonen till den som ska nynna. Vänd bort skärmen från de andra.</p>')+
+  '</div><div class="stack" style="margin-top:14px">'+(mu.visad?'<div class="timer" id="mtimer"><svg viewBox="0 0 132 132"><circle class="bak" cx="66" cy="66" r="56"/><circle class="fram" cx="66" cy="66" r="56" stroke-dasharray="351.86" stroke-dashoffset="0"/></svg><div class="tal" id="mtal">'+mu.tid+'</div></div><button class="knapp" data-mutimer>Starta 30 sekunder</button><p class="pil">Hur gick det?</p><div class="rad"><button class="knapp gron" data-mu="3">Titel + upphov (3 p)</button><button class="knapp gron" data-mu="2">Bara titeln (2 p)</button></div><div class="rad"><button class="knapp ljus" data-mu="1">Bara upphovet (1 p)</button><button class="knapp ljus" data-mu="0">Ingen aning</button></div>'+jokerKnapp():'<button class="knapp" data-muvisa>Visa melodin</button>')+'</div>');
+}
+function musikStjal(){
+  const tur=S.tur%S.lag.length,andra=S.lag.map((l,i)=>i).filter(i=>i!==tur);
+  rita(topp('Nynna & gissa')+'<div class="kort rod stack" style="text-align:center"><span class="tag" style="background:var(--guld);color:var(--ink)">Stöldläge</span><p>Kan något annat lag svaret? Rätt titel ger 1 poäng.</p><div class="svar" style="color:var(--gradde)">'+esc(mu.k.t)+'</div><p class="sma" style="color:var(--blek)">'+esc(mu.k.v)+'</p></div><div class="stack" style="margin-top:14px">'+
+  andra.map(i=>'<button class="stopp" data-mustjal="'+i+'"><span class="prick" style="background:'+S.lag[i].f+'"></span>'+esc(S.lag[i].namn)+'<small>stal +1</small></button>').join('')+'<button class="knapp ljus" data-mustjal="-1">Ingen visste</button></div>');
+}
+function musikKlar(text){
+  rita(topp('Nynna & gissa')+'<div class="kort rod stack" style="text-align:center"><div class="svar" style="color:var(--gradde)">'+esc(mu.k.t)+'</div><p>'+esc(text)+'</p></div><div class="stack" style="margin-top:14px"><button class="knapp" data-nastalag="musik">Nästa lag</button>'+vidare()+'</div>');
+  nastaTur();
+}
+
+// --- Kanonfrågan ---
+let fr=null;
+function fraga(){const q=dra('fraga',DATA.quiz);fr={q,ordning:blanda([0,1,2,3]),fel:[],stjal:null};fragaVy()}
+function fragaVy(slut){
+  const q=fr.q,tur=S.tur%S.lag.length;
+  rita(topp('Kanonfrågan')+(fr.stjal===null?vemsTur():'<p class="lead" style="text-align:center;margin:0 0 10px"><b>'+esc(S.lag[fr.stjal].namn)+'</b> försöker stjäla</p>')+
+  '<div class="kort stack"><span class="tag">Fråga ur boken</span><p class="fraga">'+esc(q[0])+'</p></div><div class="alt" style="margin-top:12px">'+
+  fr.ordning.map(i=>{let c='';if(slut){if(i===q[2])c='ok';else if(fr.fel.includes(i))c='fel'}else if(fr.fel.includes(i))c='fel';return '<button class="'+c+'" data-alt="'+i+'"'+(slut||fr.fel.includes(i)?' disabled':'')+'>'+esc(q[1][i])+'</button>'}).join('')+'</div>'+
+  (slut?'<div class="kort" style="margin-top:12px"><p style="margin:0">'+esc(q[3])+'</p></div><div class="stack" style="margin-top:14px"><button class="knapp" data-nastalag="fraga">Nästa lag</button>'+vidare()+'</div>':(fr.stjal===null?'<div style="margin-top:12px">'+jokerKnapp()+'</div>':'')));
+}
+function fragaSvar(i){
+  const q=fr.q,tur=S.tur%S.lag.length;
+  if(i===q[2]){
+    if(fr.stjal===null){const f=ge(tur,2);toast(S.lag[tur].namn+' +'+f)}else{const f=ge(fr.stjal,1);toast(S.lag[fr.stjal].namn+' stal '+f+' poäng')}
+    fragaVy(true);nastaTur();return;
+  }
+  fr.fel.push(i);
+  if(fr.stjal===null&&S.lag.length>1){
+    const andra=S.lag.map((l,k)=>k).filter(k=>k!==tur);
+    rita(topp('Kanonfrågan')+'<div class="kort rod stack" style="text-align:center"><span class="tag" style="background:var(--guld);color:var(--ink)">Fel!</span><p>Vill ett annat lag stjäla? Den som ropar först får svara – rätt ger 1 poäng.</p></div><div class="stack" style="margin-top:14px">'+
+    andra.map(k=>'<button class="stopp" data-stjal="'+k+'"><span class="prick" style="background:'+S.lag[k].f+'"></span>'+esc(S.lag[k].namn)+'<small>stjäl</small></button>').join('')+'<button class="knapp ljus" data-stjal="-1">Ingen vill – visa svaret</button></div>');
+  }else{fragaVy(true);nastaTur()}
+}
+
+// --- Ställning ---
+function tavla(slut,tyst){
+  const ord=S.lag.map((l,i)=>({...l,i})).sort((a,b)=>b.p-a.p);
+  const pod=ord.slice(0,3);
+  rita((slut?'<div class="topp"><button class="tillbaka" data-g="meny">‹ Meny</button><span class="titel">God jul!</span></div>':topp('Ställning'))+
+  (slut?'<h2 style="text-align:center">Vinnare: '+esc(ord[0].namn)+'</h2><div class="podium">'+[1,0,2].filter(k=>pod[k]).map(k=>'<div class="p'+(k+1)+'"><b>'+esc(pod[k].namn)+'</b><span>'+pod[k].p+' p</span></div>').join('')+'</div>':'<h2>Ställning</h2>')+
+  '<ol class="tavla" style="margin-top:12px">'+ord.map((l,n)=>'<li><span class="plats">'+(n+1)+'</span><span class="namn"><span class="prick" style="background:'+l.f+'"></span>'+esc(l.namn)+(l.joker===2?' <small>joker använd</small>':'')+'</span><span class="ctl"><button data-just="'+l.i+'" data-d="-1" aria-label="Minus en poäng">−</button><b>'+l.p+'</b><button data-just="'+l.i+'" data-d="1" aria-label="Plus en poäng">+</button></span></li>').join('')+'</ol>'+
+  '<p class="sma">Med plus och minus kan spelledaren rätta poängen.</p><div class="stack" style="margin-top:10px">'+(slut?'<button class="knapp" data-g="meny">Spela mer</button><button class="knapp ljus" data-nytt>Nytt spel från noll</button><a class="knapp rod" href="/bestall" style="text-decoration:none">Ge bort boken till nästa jul</a>':'<button class="knapp rod" data-vinnare>Kora vinnaren</button><button class="knapp ljus" data-g="meny">Tillbaka till spelen</button>')+'</div>'+fot());
+  if(slut&&!tyst)fira();
+}
+function fira(){const s=$('#sno');for(let k=0;k<60;k++){const i=document.createElement('i');const g=Math.random()<.5;i.style.cssText='left:'+Math.random()*100+'vw;width:'+(6+Math.random()*6)+'px;height:'+(10+Math.random()*8)+'px;border-radius:2px;background:'+(g?'#d9b56b':'#a8212d')+';opacity:.95;animation-duration:'+(3+Math.random()*3)+'s;animation-delay:'+Math.random()*1.5+'s;--dx:'+(Math.random()*60-30)+'px;animation-iteration-count:1';s.appendChild(i);setTimeout(()=>i.remove(),7000)}}
+
+// ---------- händelser ----------
+const VY={start,lagen,meny,tavla:()=>tavla(false)};
+document.addEventListener('input',e=>{const n=e.target.dataset.namn;if(n!==undefined){S.lag[n].namn=e.target.value.trim()||NAMN[n];spara()}});
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button,[data-g]');if(!b)return;const d=b.dataset;
+  if(d.g){VY[d.g]();return}
+  if('nytt' in d){if(confirm('Starta om från noll? Poängen nollställs.')){const namn=S.lag.map(l=>l.namn);S=nytt();S.lag=namn.map((n,i)=>({namn:n,f:FARGER[i],p:0,joker:0}));spara();lagen()}return}
+  if('lagtill' in d){const i=S.lag.length;S.lag.push({namn:NAMN[i],f:FARGER[i],p:0,joker:0});spara();lagen();return}
+  if(d.bort!==undefined){S.lag.splice(+d.bort,1);S.lag.forEach((l,i)=>l.f=FARGER[i]);S.tur=0;spara();lagen();return}
+  if('borja' in d){S.igang=true;spara();vaken();meny();return}
+  if(d.spel){spela(d.spel);return}
+  if('sack' in d){sack();return}
+  if(d.kor){({spar,tid,charad,musik,fraga})[d.kor]();return}
+  if('joker' in d){const l=lag();l.joker=l.joker===1?0:1;spara();b.outerHTML=jokerKnapp();return}
+  // På spåret
+  if(d.stopp!==undefined){sp.stopp[d.stopp]=[5,4,3,2,1][sp.steg-1];if(Object.keys(sp.stopp).length===S.lag.length){sparSvar()}else sparVy();return}
+  if('nastaled' in d){sp.steg++;sparVy();return}
+  if('sparsvar' in d){sparSvar();return}
+  if('sparklar' in d){const r=[...document.querySelectorAll('[data-sparratt]:checked')].map(x=>+x.dataset.sparratt);
+    const txt=r.map(i=>S.lag[i].namn+' +'+ge(i,sp.stopp[i])).join(', ');
+    rita(topp('På spåret')+'<div class="kort rod stack" style="text-align:center"><div class="svar" style="color:var(--gradde)">'+esc(sp.k.svar)+'</div><p>'+(txt?esc(txt):'Inga poäng den här gången.')+'</p></div><div class="stack" style="margin-top:14px"><button class="knapp" data-spel="spar">Nästa resa</button>'+vidare()+'<button class="knapp ljus" data-g="meny">Meny</button></div>');return}
+  // Tidslinjen
+  if(d.upp!==undefined){const i=+d.upp;[tl.kort[i-1],tl.kort[i]]=[tl.kort[i],tl.kort[i-1]];tidVy();return}
+  if(d.ner!==undefined){const i=+d.ner;[tl.kort[i+1],tl.kort[i]]=[tl.kort[i],tl.kort[i+1]];tidVy();return}
+  if('tidklar' in d){tl.klar=true;const r=tl.kort.slice().sort((a,b)=>a.ar-b.ar);let p=tl.kort.filter((v,i)=>r[i]===v).length;const alla=p===5;if(alla)p+=3;
+    const l=lag(),fick=ge(S.tur%S.lag.length,p);tidVy();
+    $('#tidres').innerHTML='<div class="kort rod stack" style="text-align:center;margin-top:12px"><h2 style="color:var(--gradde)">'+fick+' poäng</h2><p>'+(alla?'Perfekt tidslinje – 3 bonuspoäng! ':'')+'till '+esc(l.namn)+'</p></div><div class="stack" style="margin-top:12px"><button class="knapp" data-nastalag="tid">Nästa lag</button>'+vidare()+'</div>';nastaTur();return}
+  // Charader
+  if('chstil' in d){ch.stil=STILAR[(STILAR.indexOf(ch.stil)+1)%3];charadStart();return}
+  if('chgo' in d){vaken();charadKort();return}
+  if('chratt' in d||'chpass' in d){if(ch.tid<=0)return;if('chratt' in d)ch.pts++;ch.kort=dra('charad',CHARAD);$('#chord').textContent=ch.kort[0];$('#chvem').textContent=ch.kort[1];$('#chpts').textContent=ch.pts;return}
+  // Musik
+  if('muvisa' in d){mu.visad=true;musikVy();return}
+  if('mutimer' in d){if(timerId)return;b.disabled=true;mu.tid=30;timerId=setInterval(()=>{mu.tid--;const t=$('#mtal');if(t)t.textContent=mu.tid;const c=document.querySelector('#mtimer .fram');if(c)c.setAttribute('stroke-dashoffset',351.86*(1-mu.tid/30));if(mu.tid<=5)$('#mtimer')?.classList.add('bradska');if(mu.tid<=0){stoppaTimer();surr()}},1000);return}
+  if(d.mu!==undefined){const p=+d.mu,i=S.tur%S.lag.length;if(p===0){stoppaTimer();musikStjal();return}const f=ge(i,p);musikKlar(S.lag[i].namn+' fick '+f+' poäng');return}
+  if(d.mustjal!==undefined){const i=+d.mustjal;musikKlar(i<0?'Ingen fick poäng den här gången.':S.lag[i].namn+' stal '+ge(i,1)+' poäng');return}
+  // Kanonfrågan
+  if(d.alt!==undefined){fragaSvar(+d.alt);return}
+  if(d.stjal!==undefined){const i=+d.stjal;if(i<0){fragaVy(true);nastaTur()}else{fr.stjal=i;fragaVy()}return}
+  if(d.nastalag){if(S.sack)sack();else({spar,tid,charad,musik,fraga})[d.nastalag]();return}
+  // Ställning
+  if(d.just!==undefined){S.lag[+d.just].p=Math.max(0,S.lag[+d.just].p+(+d.d));spara();tavla(!!document.querySelector('.podium'),true);return}
+  if('vinnare' in d){tavla(true);return}
+});
+
+// snö
+{const s=$('#sno');const n=matchMedia('(prefers-reduced-motion:reduce)').matches?0:36;for(let k=0;k<n;k++){const i=document.createElement('i');const z=2+Math.random()*5;i.style.cssText='left:'+Math.random()*100+'vw;width:'+z+'px;height:'+z+'px;opacity:'+(.35+Math.random()*.5)+';animation-duration:'+(8+Math.random()*10)+'s;animation-delay:-'+Math.random()*18+'s;--dx:'+(Math.random()*80-40)+'px';s.appendChild(i)}}
+start();
+}
+</script>
+</body>
+</html>
