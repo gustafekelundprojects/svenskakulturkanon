@@ -1,0 +1,1365 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>BIBELN 2027 – Berättelserna som formade världen</title>
+<meta name="description" content="Arbetspresentation: bokplan, verk och marknader för BIBELN i två volymer.">
+<style>
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:400;font-display:swap;src:url("/font-cg-400.woff2") format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:500;font-display:swap;src:url("/font-cg-500.woff2") format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:600;font-display:swap;src:url("/font-cg-600.woff2") format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-style:italic;font-weight:400;font-display:swap;src:url("/font-cg-400-i.woff2") format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-style:italic;font-weight:500;font-display:swap;src:url("/font-cg-500-i.woff2") format("woff2")}
+@font-face{font-family:"EB Garamond";font-style:normal;font-weight:400;font-display:swap;src:url("/font-eb-400.woff2") format("woff2")}
+@font-face{font-family:"EB Garamond";font-style:normal;font-weight:500;font-display:swap;src:url("/font-eb-500.woff2") format("woff2")}
+@font-face{font-family:"EB Garamond";font-style:normal;font-weight:600;font-display:swap;src:url("/font-eb-600.woff2") format("woff2")}
+@font-face{font-family:"EB Garamond";font-style:italic;font-weight:400;font-display:swap;src:url("/font-eb-400-i.woff2") format("woff2")}
+/* Kulturkanons form med en ny färg: bokens marinblå byts mot oxblod, kopparn mot gammalt guld. Papper, typsnitt, versaletiketter och kvartscirkeln NUMMER är desamma. */
+:root{
+  --paper:#F3F1ED; --sheet:#FBFAF7; --ink:#211A1B; --ink-2:#6A605E; --rule:#DAD5CC; --tint:#ECE5DB;
+  --wine:#6B1D2A; --wine-2:#8A2C3B; --on-wine:#F6EFE6; --gold:#A8873F; --gold-ink:#7C6122;
+  --ok:#2F6B45; --ok-bg:#E1EFE5; --warn:#8A5A12; --warn-bg:#F4E8CF; --it:#9B4A1E; --it-bg:#F6E1D3; --mute-bg:#E6E2DB;
+  --f-display:"Cormorant Garamond","Cormorant",Georgia,"Times New Roman",serif;
+  --f-body:"EB Garamond",Garamond,Georgia,"Times New Roman",serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:19px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:max(18px,env(safe-area-inset-left,0px)) max(18px,env(safe-area-inset-right,0px))}
+h1,h2,h3,h4{font-family:var(--f-display);font-weight:500;margin:0;line-height:1.05;text-wrap:balance;color:var(--wine)}
+h2{font-size:clamp(2.1rem,5vw,3.4rem);text-transform:uppercase;letter-spacing:.04em}
+h3{font-size:1.6rem}
+p{margin:0}
+a{color:var(--wine)}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.label{font-family:var(--f-body);font-weight:600;font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:var(--wine)}
+.label i{font-weight:400;text-transform:none;letter-spacing:.02em;font-size:1.08em}
+.lede{font-size:1.22rem;font-style:italic;max-width:38em}
+.measure{max-width:38em}
+.muted{color:var(--ink-2)}
+.small{font-size:.86rem;line-height:1.45}
+
+header.site{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 93%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px 24px;min-height:62px;flex-wrap:wrap;padding-block:8px}
+.brand{font-family:var(--f-display);font-size:1.25rem;letter-spacing:.26em;text-transform:uppercase;color:var(--gold-ink);text-decoration:none;font-weight:600}
+nav.main{display:flex;gap:2px 16px;flex-wrap:wrap}
+nav.main a{font-size:.74rem;letter-spacing:.15em;text-transform:uppercase;text-decoration:none;color:var(--ink-2);padding:6px 0;border-bottom:1px solid transparent}
+nav.main a:hover,nav.main a.on{color:var(--ink);border-bottom-color:var(--gold)}
+
+section{padding-block:64px;border-bottom:1px solid var(--rule);scroll-margin-top:70px}
+.head{display:grid;gap:14px;max-width:46em;margin-bottom:34px}
+.rule{width:64px;height:1px;background:var(--gold);border:0;margin:0}
+
+/* hero */
+.hero>*{min-width:0}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,72px);align-items:center;padding-block:56px 64px}
+@media (max-width:860px){.hero{grid-template-columns:1fr}}
+.lockup{display:grid;gap:.6rem;justify-items:start}
+.lockup .big{font-family:var(--f-display);font-weight:400;color:var(--gold);font-size:clamp(3rem,10.5vw,8.6rem);letter-spacing:.1em;line-height:.92;text-transform:uppercase}
+.intro{display:grid;gap:18px;margin-top:26px}
+.books{display:flex;gap:18px;justify-content:center;align-items:flex-end}
+.bok{width:min(44%,230px);aspect-ratio:240/300;background:linear-gradient(135deg,var(--wine-2),var(--wine) 55%,#551622);box-shadow:0 34px 60px -30px rgba(40,14,20,.6),inset 6px 0 0 rgba(0,0,0,.14),inset 7px 0 0 rgba(255,255,255,.06);display:grid;align-content:space-between;justify-items:center;padding:14% 8% 10%;text-align:center;color:var(--on-wine)}
+.bok:nth-child(2){transform:translateY(-16px)}
+.bok .t{font-family:var(--f-display);font-size:clamp(1.1rem,2.6vw,1.9rem);letter-spacing:.22em;text-transform:uppercase;color:#D9BE83;line-height:1.1}
+.bok .s{font-size:clamp(.42rem,1.1vw,.56rem);letter-spacing:.16em;text-transform:uppercase;line-height:1.7;color:#E7D9BE}
+.bok .v{font-family:var(--f-display);font-size:1.5rem;color:#D9BE83}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);margin-top:34px}
+@media (max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:var(--sheet);padding:20px 18px;display:grid;gap:2px}
+.stat b{font-family:var(--f-display);font-weight:500;font-size:2.6rem;line-height:1;color:var(--wine)}
+.stat span{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
+
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:26px 40px}
+.cols h3{margin-bottom:8px}
+.box{background:var(--sheet);border:1px solid var(--rule);padding:22px}
+.note{background:var(--warn-bg);border-left:3px solid var(--gold);padding:14px 18px;font-size:.95rem;line-height:1.5;max-width:52em}
+ul.plain{margin:0;padding-left:1.1em;display:grid;gap:8px}
+ol.plain{margin:0;padding-left:1.3em;display:grid;gap:10px}
+
+/* controls */
+.bar{display:flex;gap:10px 14px;flex-wrap:wrap;align-items:center;margin-bottom:22px}
+.seg{display:inline-flex;border:1px solid var(--wine)}
+.seg button,.chip,.btn{font-family:var(--f-body);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.seg button{background:transparent;border:0;color:var(--wine);padding:9px 14px}
+.seg button + button{border-left:1px solid var(--wine)}
+.seg button[aria-pressed="true"]{background:var(--wine);color:var(--on-wine)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{background:transparent;border:1px solid var(--rule);color:var(--ink-2);padding:7px 11px}
+.chip[aria-pressed="true"]{border-color:var(--gold);color:var(--ink);background:var(--sheet)}
+input[type=search],select,input[type=number]{font-family:var(--f-body);font-size:1rem;background:var(--sheet);border:1px solid var(--rule);color:var(--ink);padding:8px 10px;border-radius:0}
+input[type=search]{min-width:240px}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;padding:11px 18px;border:1px solid var(--wine);color:var(--wine);background:transparent}
+.btn:hover{background:var(--wine);color:var(--on-wine)}
+
+/* nummer-kort */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.nr{position:relative;background:var(--sheet);border:1px solid var(--rule);overflow:hidden;display:grid;grid-template-rows:auto 1fr;text-align:left;padding:0;cursor:pointer;font:inherit;color:inherit}
+.nr:hover{border-color:var(--gold)}
+.nr .pic{aspect-ratio:4/3;background:var(--tint);overflow:hidden;position:relative}
+.nr .pic img{width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.nr .tab{position:absolute;left:-52px;top:-52px;width:116px;height:116px;border-radius:50%;background:var(--paper);z-index:1}
+.nr .n{position:absolute;left:12px;top:5px;z-index:2;font-family:var(--f-display);font-size:2.2rem;line-height:1;color:var(--wine)}
+.nr .body{padding:14px 16px 16px;display:grid;gap:6px;align-content:start}
+.nr h4{font-size:1.32rem;text-transform:uppercase;letter-spacing:.04em}
+.nr .st{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
+.nr .del{font-size:.9rem;font-style:italic;color:var(--ink-2)}
+.ph{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--f-display);font-size:1.5rem;letter-spacing:.2em;color:var(--gold);text-transform:uppercase;text-align:center;padding:10px}
+
+.badge{display:inline-block;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;padding:2px 7px;border-radius:2px;white-space:nowrap}
+.b-O{background:var(--ok-bg);color:var(--ok)} .b-L{background:var(--warn-bg);color:var(--warn)} .b-IT{background:var(--it-bg);color:var(--it)} .b-F{background:var(--mute-bg);color:var(--ink-2)} .b-X{background:var(--ink);color:var(--paper)}
+
+/* dialog */
+dialog{border:0;padding:0;background:var(--paper);color:var(--ink);width:min(1080px,96vw);max-height:92vh;box-shadow:0 40px 90px -30px rgba(30,10,14,.7)}
+dialog::backdrop{background:rgba(33,26,27,.6)}
+.dlg{position:relative;padding:34px clamp(18px,4vw,46px) 40px;overflow:hidden}
+.dlg .tab{position:absolute;left:-70px;top:-70px;width:170px;height:170px;border-radius:50%;background:var(--sheet)}
+.dlg .n{position:absolute;left:22px;top:26px;font-family:var(--f-display);font-size:3.4rem;line-height:1;color:var(--wine)}
+.dlg .nl{position:absolute;left:22px;top:10px;font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-2)}
+.dlg header{text-align:center;display:grid;gap:8px;justify-items:center;padding:6px 60px 0}
+.dlg h3{font-size:clamp(1.9rem,4.4vw,3rem);text-transform:uppercase;letter-spacing:.05em}
+.x{position:absolute;right:14px;top:10px;background:transparent;border:0;font-size:2rem;line-height:1;color:var(--ink-2);cursor:pointer;font-family:var(--f-display)}
+blockquote{margin:26px auto 6px;max-width:30em;text-align:center;font-family:var(--f-display);font-style:italic;font-size:clamp(1.5rem,3vw,2.1rem);line-height:1.2;color:var(--ink)}
+blockquote small{display:block;margin-top:8px;font-family:var(--f-body);font-style:normal;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2)}
+.verk{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
+@media (max-width:820px){.verk{grid-template-columns:1fr}}
+figure{margin:0;background:var(--sheet);border:1px solid var(--rule);display:grid;grid-template-rows:auto 1fr}
+figure .pic{aspect-ratio:4/5;background:var(--tint);position:relative;overflow:hidden}
+figure .pic img{width:100%;height:100%;object-fit:contain;background:#1b1516}
+figcaption{padding:12px 14px 14px;display:grid;gap:5px;align-content:start}
+figcaption .u{font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-ink);font-weight:600}
+figcaption b{font-family:var(--f-display);font-weight:500;font-size:1.25rem;line-height:1.1;color:var(--wine)}
+figcaption .links{display:flex;gap:4px 12px;flex-wrap:wrap;font-size:.8rem}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px 34px;margin-top:26px}
+.kv h5{margin:0 0 4px;font-family:var(--f-body);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+
+/* uppslagsmall */
+.spread{display:grid;grid-template-columns:1fr 1fr;aspect-ratio:480/300;background:var(--sheet);border:1px solid var(--rule);box-shadow:0 30px 50px -34px rgba(30,10,14,.55);position:relative;font-size:clamp(7px,1.05vw,12.5px);line-height:1.45;overflow:hidden}
+.spread::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:linear-gradient(90deg,rgba(0,0,0,.14),transparent);pointer-events:none}
+.pg{position:relative;padding:9% 9% 7%;overflow:hidden;min-width:0}
+.pg.bild{padding:0;background:#1b1516}
+.pg.bild img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.pg.luft{display:grid;place-items:center;padding:12%}
+.pg.luft img{max-width:100%;max-height:100%;object-fit:contain;box-shadow:0 0 0 1px var(--rule)}
+.pg .qt{position:absolute;left:-13%;top:-21%;width:44%;aspect-ratio:1;border-radius:50%;background:var(--paper)}
+.pg .pn{position:absolute;left:6%;top:4%;font-family:var(--f-display);font-size:3.6em;line-height:1;color:var(--wine)}
+.pg .pl{position:absolute;left:6%;top:2.2%;font-size:.6em;letter-spacing:.22em;color:var(--ink-2)}
+.pg h4{text-align:center;font-size:2.5em;text-transform:uppercase;letter-spacing:.05em;margin-top:9%}
+.pg .av{text-align:center;color:var(--wine);margin:.3em 0 1.6em}
+.pg .ing{font-style:italic;margin-bottom:1.8em}
+.pg .sp{display:grid;grid-template-columns:1fr 1fr;gap:6%}
+.pg h6{margin:0 0 .3em;font-family:var(--f-body);font-size:.86em;letter-spacing:.06em;font-weight:700}
+.sk{display:grid;gap:.42em;margin-bottom:1.2em}
+.sk i{display:block;height:.42em;background:var(--rule);border-radius:1px}
+.sk i:last-child{width:62%}
+.pg .cit{font-family:var(--f-display);font-style:italic;font-size:2.1em;line-height:1.15;margin:8% 0 7%}
+.pg .fot{position:absolute;left:9%;right:9%;bottom:4%;display:flex;justify-content:space-between;font-size:.62em;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-2)}
+
+/* tabeller */
+.tw{overflow-x:auto;border:1px solid var(--rule);background:var(--sheet)}
+table{border-collapse:collapse;width:100%;font-size:.95rem;line-height:1.4}
+#tAff th,#tAff td{padding:9px 7px}
+#tAff td small{display:block;color:var(--ink-2);font-size:.8rem}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--rule)}
+th{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--ink-2);white-space:nowrap;background:var(--paper)}
+tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums lining-nums;white-space:nowrap}
+td input[type=number]{width:5.6em;text-align:right;padding:5px 6px;font-size:.92rem}
+td input.s{width:3.7em}
+tfoot td{font-weight:600;border-top:2px solid var(--wine);background:var(--paper)}
+.neg{color:#9B2C2C}
+.barrow{display:grid;grid-template-columns:11em 1fr 7em;gap:12px;align-items:center;font-size:.9rem}
+.barrow .track{height:14px;background:var(--tint);position:relative}
+.barrow .fill{position:absolute;top:0;bottom:0;left:0;background:var(--wine)}
+.barrow .fill.neg{background:#B9897F}
+.stack{display:flex;height:22px;border:1px solid var(--rule);margin:8px 0 12px}
+.stack span{display:block}
+.legend{display:flex;gap:8px 18px;flex-wrap:wrap;font-size:.86rem}
+
+.pers{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.per{background:var(--sheet);border:1px solid var(--rule);padding:16px 18px;display:grid;gap:4px;align-content:start}
+.per b{font-family:var(--f-display);font-weight:500;font-size:1.45rem;color:var(--wine);line-height:1.1}
+.per .r{font-style:italic}
+.per .m{font-size:.9rem;color:var(--ink-2)}
+.per button{justify-self:start;margin-top:4px;background:none;border:0;padding:0;color:var(--wine);font:inherit;font-size:.82rem;text-decoration:underline;cursor:pointer}
+
+.tl{display:grid;gap:0;border-left:1px solid var(--gold);margin-left:8px}
+.tl div{position:relative;padding:0 0 22px 26px}
+.tl div::before{content:"";position:absolute;left:-5px;top:.55em;width:9px;height:9px;border-radius:50%;background:var(--wine)}
+.tl b{display:block;font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-ink)}
+.check{display:grid;gap:10px;list-style:none;padding:0;margin:0}
+.check label{display:grid;grid-template-columns:22px 1fr;gap:10px;align-items:start;cursor:pointer}
+.check input{margin-top:.38em;accent-color:var(--wine);width:16px;height:16px}
+footer{padding:40px 0 70px;font-size:.88rem;color:var(--ink-2)}
+footer a{color:var(--ink-2)}
+@media print{header.site,.bar,dialog{display:none!important}section{break-inside:avoid;padding-block:28px}}
+.alt{display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:start;margin-top:22px;padding:16px;background:var(--sheet);border:1px solid var(--rule)}
+.alt .pic{aspect-ratio:4/5;background:#E7E3DC;display:grid;place-items:center;overflow:hidden;font-size:.7rem;text-align:center;color:var(--ink-2)}
+.alt .pic img{width:100%;height:100%;object-fit:cover}
+.alt h5{margin:0 0 6px;font-family:var(--f-body);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+.alt .links{display:flex;gap:14px;font-size:.85rem;margin-top:6px}
+.lank{background:none;border:0;padding:0;font:inherit;color:var(--wine,#6B1D2A);text-decoration:underline;cursor:pointer}
+@media (max-width:560px){.alt{grid-template-columns:90px 1fr}}
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="#top">Bibeln 2027</a>
+  <nav class="main" id="nav">
+    <a href="#iden">Idén</a><a href="#formen">Formen</a><a href="#berattelserna">Berättelserna</a><a href="#personerna">Personerna</a><a href="#efterklang">Musik och film</a><a href="#svenskt">Svenska spår</a><a href="#rattigheter">Rättigheter</a><a href="#marknader">Marknader</a><a href="#tidplan">Tidplan</a><a href="#beslut">Beslut</a><a href="/bibel2027/kapitel">Provkapitel</a><a href="/bibel2027/kalkyl">Kalkyl</a>
+  </nav>
+</div></header>
+
+<main id="top">
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <div class="lockup">
+        <span class="label">Arbetspresentation <i>till</i> Agneta · 20 december 2026</span>
+        <span class="big">Bibeln</span>
+        <span class="label">Berättelserna <i>som</i> formade världen</span>
+      </div>
+      <div class="intro">
+        <p class="lede">Systerboken till Svenska Kulturkanon: Bibelns berättelser, en i taget, med konsten, orden och efterklangen de har lämnat efter sig.</p>
+        <p class="measure">Två volymer i Kulturkanons format. Tre uppslag per berättelse, tre konstverk och ett bibelcitat ur 1917 års översättning. Inga AI-bilder. Utgivning på svenska 2027 och 2028, därefter på engelska, tyska och som samtryck på fler språk.</p>
+        <p><a class="btn" href="/bibel2027/kapitel">Provkapitel i nio former</a></p>
+      </div>
+    </div>
+    <div class="books" aria-hidden="true">
+      <div class="bok"><span class="t">Bibeln</span><span class="s">Berättelserna som<br>formade världen<br>Gamla testamentet</span><span class="v">I</span></div>
+      <div class="bok"><span class="t">Bibeln</span><span class="s">Berättelserna som<br>formade världen<br>Nya testamentet</span><span class="v">II</span></div>
+    </div>
+  </div>
+  <div class="stats" id="stats"></div>
+</div>
+
+<section id="iden"><div class="wrap">
+  <div class="head"><span class="label">Idén</span><h2>Samma bok, en gång till</h2><hr class="rule">
+    <p class="lede">Kulturkanon visade att formen bär: ett verk, ett uppslag, en bild som får ta plats. Bibeln har 67 sådana berättelser och femhundra år av konst som redan är gjord.</p></div>
+  <div class="cols">
+    <div><h3>Vad boken är</h3><p>Kulturhistoria. Varje berättelse återges kort, med personerna, ett konstverk på helsida och det som berättelsen har lämnat efter sig i språk, musik, film och litteratur. Boken förkunnar inte och raljerar inte.</p></div>
+    <div><h3>Vad som är nytt</h3><p>Tre uppslag per berättelse i stället för ett. Bibelcitat ur 1917 års översättning, som har klangen och är fri att använda. En färg som skiljer den från Kulturkanon i hyllan: oxblod och gammalt guld i stället för marinblått och koppar.</p></div>
+    <div><h3>Vad vi återanvänder</h3><p>Format 240 × 300 mm, typsnitt, satsyta, sidfot, delöppnare, register och tryckeri. Arbetssättet från Kulturkanon med faktagranskning i flera led, den här gången från första kapitlet.</p></div>
+  </div>
+</div></section>
+
+<section id="formen"><div class="wrap">
+  <div class="head"><span class="label">Formen</span><h2>Tre uppslag per berättelse</h2><hr class="rule">
+    <p>Välj en berättelse och bläddra mellan uppslagen. Bilderna kommer från Wikimedia Commons och texten är en skiss av mallen, inte färdig text.</p></div>
+  <div class="bar">
+    <select id="spSel" aria-label="Berättelse"></select>
+    <div class="seg" id="spSeg" role="group" aria-label="Uppslag">
+      <button type="button" aria-pressed="true" data-u="0">1 Berättelsen</button><button type="button" aria-pressed="false" data-u="1">2 Ögonblicket</button><button type="button" aria-pressed="false" data-u="2">3 Efterklangen</button>
+    </div>
+  </div>
+  <div class="spread" id="spread"></div>
+  <div class="cols" style="margin-top:34px">
+    <div><h3>Uppslag 1</h3><p>Nummer i kvartscirkeln, rubrik, bibelställe och ingress. Två spalter: berättelsen och de centrala personerna. Huvudverket på utfallande helsida. Cirka 350 ord.</p></div>
+    <div><h3>Uppslag 2</h3><p>Det andra verket till vänster. Till höger bokens enda citat ur berättelsen, satt stort i kursiv, och under det betydelse och tolkning. Cirka 300 ord.</p></div>
+    <div><h3>Uppslag 3</h3><p>Orden som lever i språket och berättelsens efterliv i konst, musik och film. Det tredje verket med luft omkring sig, samlade bildtexter och en hänvisning till den andra volymen. Cirka 250 ord.</p></div>
+  </div>
+</div></section>
+
+<section id="berattelserna"><div class="wrap">
+  <div class="head"><span class="label">Innehållet</span><h2>67 berättelser</h2><hr class="rule">
+    <p>Klicka på en berättelse för citat, de tre konstverken med bild och länkar, rättighetsläge och efterklang.</p></div>
+  <div class="bar">
+    <div class="seg" id="volSeg" role="group" aria-label="Volym">
+      <button type="button" aria-pressed="true" data-v="0">Alla</button><button type="button" aria-pressed="false" data-v="1">I Gamla testamentet</button><button type="button" aria-pressed="false" data-v="2">II Nya testamentet</button>
+    </div>
+    <input type="search" id="q" placeholder="Sök berättelse, konstnär, verk" aria-label="Sök">
+    <span class="muted small" id="antal"></span>
+  </div>
+  <div class="chips" id="delChips" style="margin-bottom:22px"></div>
+  <div class="grid" id="grid"></div>
+  <div class="box" style="margin-top:34px"><span class="label">Urvalet · förslag att ta ställning till</span>
+    <p style="margin-top:10px">Fördelningen är 37 berättelser ur Gamla testamentet och 30 ur Nya. 11 av persongalleriets 42 personer är kvinnor. Fem förslag som ändrar vikten utan att ändra antalet. Numreringen rörs först när ni har bestämt er.</p>
+    <ul class="plain" id="omv" style="margin-top:12px"></ul></div>
+</div></section>
+
+<section id="personerna"><div class="wrap">
+  <div class="head"><span class="label">Personerna</span><h2>42 personer</h2><hr class="rule">
+    <p>Varje person får en ruta under Centrala personer, i samma form som i Kulturkanon: roll, två egenskaper och det ögonblick där allt avgörs. Jesus får ingen ruta med egenskaper. Texten återger vad han säger och gör.</p></div>
+  <div class="bar"><div class="seg" id="perSeg" role="group" aria-label="Testamente">
+    <button type="button" aria-pressed="true" data-t="">Alla</button><button type="button" aria-pressed="false" data-t="GT">Gamla testamentet</button><button type="button" aria-pressed="false" data-t="NT">Nya testamentet</button></div></div>
+  <div class="pers" id="pers"></div>
+</div></section>
+
+<section id="efterklang"><div class="wrap">
+  <div class="head"><span class="label">Efterklangen</span><h2>Musik, film och litteratur</h2><hr class="rule">
+    <p>I en tryckt bok kan musik och film bara nämnas. Bild visas när det finns ett fritt föremål: en notautograf, ett titelblad, en stumfilmsruta.</p></div>
+  <h3 style="margin-bottom:10px">Musik med fri komposition</h3><div class="tw" id="tMusik"></div>
+  <h3 style="margin:30px 0 10px">Film</h3><div class="tw" id="tFilm"></div>
+  <h3 style="margin:30px 0 10px">Litteratur</h3><div class="tw" id="tLitt"></div>
+</div></section>
+
+<section id="svenskt"><div class="wrap">
+  <div class="head"><span class="label">Svenska spår</span><h2>Bibeln i svenska bilder</h2><hr class="rule">
+    <p class="lede">Det som skiljer boken från en översatt bildbibel: kalkmålningarna i Mälardalen, dalmålarnas bonader och de bibelhandskrifter som finns i svenska bibliotek.</p></div>
+  <div class="cols" id="svenska"></div>
+  <p class="note" style="margin-top:26px">Inventeringen är påbörjad, inte klar. Nästa steg är en lista över motiven kyrka för kyrka och ett besök med fotograf i Täby och Härkeberga. För de internationella utgåvorna byts de svenska spåren mot landets egna.</p>
+</div></section>
+
+<section id="rattigheter"><div class="wrap">
+  <div class="head"><span class="label">Rättigheter</span><h2>Vad royaltyfritt kräver</h2><hr class="rule">
+    <p>Alla konstnärer i planen dog 1956 eller tidigare, så verken är fria. Kostnaden ligger i tryckfilen. Museet äger den och sätter villkoren.</p></div>
+  <div class="box">
+    <span class="label">Rättighetsläge för de 201 verken</span>
+    <div class="stack" id="rStack"></div><div class="legend" id="rLegend"></div>
+    <p class="small muted" style="margin-top:12px" id="rText"></p>
+  </div>
+  <div class="cols" style="margin-top:30px">
+    <div><h3>Bibeltexten</h3><p>1917 års översättning behandlas allmänt som fri. Bibel 2000 och NT 2026 tillhör Svenska Bibelsällskapet. Citaten i planen är nu avstämda mot en digital utgåva. Före sättning läses de mot tryckt bibel.</p></div>
+    <div><h3>Italien</h3><p>Kulturarvslagen kräver tillstånd och avgift för kommersiell återgivning även av fria verk. Planen anger därför alltid ett alternativ utanför Italien.</p></div>
+    <div><h3>Text på bild</h3><p>Kulturkanons versalrad över helsidesbilden krockar med många museilicenser, som förbjuder övertryck och beskärning. Förslag: raden flyttas till textsidan.</p></div>
+    <div><h3>Skulptur och kyrkorum</h3><p>Fria foton av platta verk saknar eget skydd inom EU. Skulptur, altarskåp och arkitektur kräver fotografens licens eller egna bilder.</p></div>
+  </div>
+  <p class="note" style="margin-top:30px">65 av 67 citat är kontrollerade mot en digital utgåva av 1917 års text den 20 december. Judit och Tobit ingår inte i den källan och återstår. Verk, dateringar och ägare är skrivna ur minnet och inte kontrollerade mot källa. Rättighetskoderna är bedömningar. En jurist bör läsa igenom dem innan bildinköpen börjar.</p>
+</div></section>
+
+<section id="marknader"><div class="wrap">
+  <div class="head"><span class="label">Marknader</span><h2>Elva marknader, tre vägar in</h2><hr class="rule">
+    <p class="lede">Vi säljer själva i Sverige, USA, Storbritannien och Tyskland genom egen butik och Amazon. Övriga språk säljs som samtryck eller licens till lokala förlag.</p></div>
+  <div class="tw" id="tSprak"></div>
+  <p class="small muted" style="margin-top:10px">Kalkylen per språk ligger på en egen sida, <a href="/bibel2027/kalkyl">/bibel2027/kalkyl</a>, så att presentationen kan skickas vidare utan siffrorna.</p>
+  <div class="cols" style="margin-top:34px">
+    <div><h3>Amazon som bas</h3><ol class="plain">
+      <li>Eget tryck, inte tryck på beställning. Böckerna skickas från tryckeriet till Amazons lager.</li>
+      <li>Säljarkonto med eget varumärke, så att vi sätter priset och äger sidan.</li>
+      <li>Varje bok krympplastas och läggs i egen kartong redan på tryckeriet.</li>
+      <li>Trafiken kommer utifrån: Kickstarter-listan och egna butiken ger de första recensionerna.</li></ol></div>
+    <div><h3>Det språken kräver redan nu</h3><ol class="plain">
+      <li>Text bara i svart och en dekorfärg. Ingen text i bilderna.</li>
+      <li>Svensk text får fylla högst 85 % av textytan. Tyska och spanska blir längre.</li>
+      <li>Öppna bilder först. Licenser betalas per språk och upplaga.</li>
+      <li>Spalten Orden skrivs om för varje språk.</li>
+      <li>Bibelställen i eget textlager. Katolska biblar räknar psalmer och budord annorlunda.</li></ol></div>
+    <div><h3>Kanalerna vid 65 dollar</h3><div class="tw"><table>
+      <tr><th>Kanal</th><th class="num">Kvar per bok</th></tr>
+      <tr><td>Egen webbutik</td><td class="num">52–55 $</td></tr>
+      <tr><td>Kickstarter</td><td class="num">cirka 50 $</td></tr>
+      <tr><td>Amazon med eget lager</td><td class="num">cirka 44 $</td></tr>
+      <tr><td>Bokhandel via distributör</td><td class="num">23–29 $</td></tr></table></div>
+      <p class="small muted" style="margin-top:8px">Före tryck, frakt in och annonser. Amazons avgifter enligt 2026 års prislistor.</p></div>
+  </div>
+</div></section>
+
+<section id="tidplan"><div class="wrap">
+  <div class="head"><span class="label">Tidplan</span><h2>2027 till 2029</h2><hr class="rule"></div>
+  <div class="cols">
+    <div class="tl" id="tl"></div>
+    <div><h3>Så håller vi boken korrekt</h3><ul class="plain">
+      <li>Ett register med en rad per bild och citat är bokens enda källa för fakta.</li>
+      <li>Bibelcitat kontrolleras ord för ord mot tryckt 1917 års bibel.</li>
+      <li>Uppgifter om verk tas från ägarmuseets egen sida.</li>
+      <li>En exeget och en konstvetare läser hela manuset före sättning.</li>
+      <li>Varje kapitel skrivs om för hand i sista ledet, och en redaktör läser hela volymen i ett svep.</li></ul>
+      <p class="small muted" style="margin-top:14px">Säsongerna är jul, påsk och vårens konfirmationer. Kanaler vid sidan av Amazon: museibutiker, katedralbutiker, stiftens bokhandlar och företagsgåvor.</p></div>
+  </div>
+</div></section>
+
+<section id="beslut"><div class="wrap">
+  <div class="head"><span class="label">Att avgöra</span><h2>Åtta beslut</h2><hr class="rule">
+    <p>Bockarna sparas inte. De är till för samtalet.</p></div>
+  <ul class="check" id="check"></ul>
+</div></section>
+
+<footer><div class="wrap">
+  <p>Bilderna på sidan visas direkt från Wikimedia Commons. Varje bild är vald för hand bland sökträffarna, men enstaka kan visa en annan version av verket än den som anges. De är arbetsbilder och inte tryckunderlag. Källor för marknadsuppgifterna: <a href="https://feedvisor.com/university/variable-closing-fee/">Amazons avgifter</a>, <a href="https://www.bookweb.org/node/29525">fast bokpris</a>, <a href="https://www.conseil-etat.fr/site/Pages-internationales/english/news/the-conseil-d-etat-rejects-amazon-s-appeal-against-the-minimum-delivery-charge-for-books">Conseil d’État 2026</a>, <a href="https://www.inc.com/ilan-mochari/bible-redesign-kickstarter-bibliotheca.html">Bibliotheca</a>, <a href="https://www.cambridge.org/bibles/about/rights-and-permissions/">King James-rättigheterna</a>, <a href="https://imagogroup.com/us-trade-tariffs-print-production/">amerikanska tullar på böcker</a>.</p>
+  <p style="margin-top:10px">Kaffeförlaget · internt arbetsmaterial · <a href="/">svenskakulturkanon.se</a></p>
+</div></footer>
+</main>
+
+<dialog id="dlg" aria-labelledby="dT"><div class="dlg" id="dBody"></div></dialog>
+
+<script>
+// BIBELN 2027 – all data för presentationen. Källa: bokplanen 20 december 2026.
+// Verk: [konstnär, titel, datering och ägare, rättighetskod, sökfras för bild och länk]
+// Koder: O = öppen bildbank, L = licens hos museet, IT = italienskt tillstånd, F = foto krävs, X = ännu skyddad (ingen bild visas)
+const DELAR = {
+  1: "Urhistorien", 2: "Fäderna", 3: "Uttåget", 4: "Landet och domarna", 5: "Kungarna och visheten",
+  6: "Profeterna och exilen", 7: "Mellan testamentena", 8: "Födelsen", 9: "Galileen", 10: "Passionen", 11: "Kyrkan och slutet"
+};
+// [nr, del, titel, ställe, citat, citatställe, efterklang, [verk x3]]
+const S = [
+[1,1,"Skapelsen","1 Mos 1–2","»Varde ljus»; och det vart ljus.","1 Mos 1:3","Haydn, Skapelsen, 1798. Milton, Paradise Lost, 1667.",[
+ ["William Blake","The Ancient of Days","1794, British Museum","L","The Ancient of Days Blake"],
+ ["Michelangelo","Adams skapelse","ca 1511, Sixtinska kapellet","L","The Creation of Adam Michelangelo"],
+ ["Jan Brueghel d.ä.","Paradiset","1610-tal, flera samlingar","O","Jan Brueghel the Elder Garden of Eden painting"]]],
+[2,1,"Adam och Eva","1 Mos 2–3","Ty stoft är du, och till stoft skall du åter varda.","1 Mos 3:19","Förbjuden frukt. I sitt anletes svett. Jordfästningens ord.",[
+ ["Albrecht Dürer","Adam och Eva","kopparstick 1504","O","Adam and Eve Dürer engraving 1504"],
+ ["Lucas Cranach d.ä.","Adam och Eva","1526, Courtauld","L","Adam and Eve Cranach Courtauld 1526"],
+ ["Masaccio","Utdrivandet ur paradiset","ca 1425, Brancaccikapellet, Florens","IT","Expulsion from the Garden of Eden Masaccio"]]],
+[3,1,"Kain och Abel","1 Mos 4","Skall jag taga vara på min broder?","1 Mos 4:9","Kainsmärke. Steinbeck, Öster om Eden. Byron, Cain.",[
+ ["Jan van Eyck","Gentaltaret, grisaillerna","1432, S:t Bavo, Gent","L","Ghent Altarpiece"],
+ ["Peter Paul Rubens","Kain dräper Abel","ca 1608–09, Courtauld","L","Cain slaying Abel Rubens"],
+ ["William Blake","Abels kropp påträffas av Adam och Eva","ca 1826, Tate","L","The Body of Abel Found by Adam and Eve Blake"]]],
+[4,1,"Noa och floden","1 Mos 6–9","Min båge sätter jag i skyn.","1 Mos 9:13","Regnbågen som tecken. Syndaflod. Duvan med olivkvisten.",[
+ ["Jan Brueghel d.ä.","Djurens intåg i arken","1613, Getty","O","The Entry of the Animals into Noah's Ark Brueghel"],
+ ["Michelangelo","Syndafloden","ca 1508–09, Sixtinska kapellet","L","The Deluge Michelangelo Sistine"],
+ ["Edward Hicks","Noah's Ark","1846, Philadelphia Museum of Art","L","Noah's Ark Edward Hicks 1846"]]],
+[5,1,"Babels torn","1 Mos 11","Kom, låt oss bygga en stad åt oss och ett torn vars spets räcker upp i himmelen, och så göra oss ett namn.","1 Mos 11:4","Babelstorn. Språkförbistring.",[
+ ["Pieter Bruegel d.ä.","Babels torn","1563, Kunsthistorisches Museum, Wien","L","The Tower of Babel Bruegel"],
+ ["Pieter Bruegel d.ä.","Det mindre Babels torn","ca 1565, Boijmans Van Beuningen","O","Little Tower of Babel Bruegel Rotterdam"],
+ ["Gustave Doré","Språkförbistringen","xylografi 1866","O","Confusion of Tongues Doré"]]],
+[6,2,"Abraham och löftet","1 Mos 12–18","Gå ut ur ditt land och från din släkt.","1 Mos 12:1","Stamfader för tre religioner. Abrahams sköte.",[
+ ["Andrej Rubljov","Treenigheten","ca 1411–25, Tretjakovgalleriet","L","Trinity Andrei Rublev"],
+ ["Rembrandt","Abraham och änglarna","etsning 1656","O","Abraham Entertaining the Angels Rembrandt etching 1656"],
+ ["Giambattista Tiepolo","Abraham och de tre änglarna","Prado","L","Abraham and the Three Angels Tiepolo Prado"]]],
+[7,2,"Hagar och Ismael","1 Mos 16, 21","","1 Mos 16:13","Ismael i islamisk tradition. Öppningsraden i Moby Dick.",[
+ ["Camille Corot","Hagar i öknen","1835, Metropolitan Museum","O","Hagar in the Wilderness Corot"],
+ ["Rembrandt","Hagar förskjuts","etsning 1637","O","Abraham Casting Out Hagar and Ishmael Rembrandt etching"],
+ ["Guercino","Abraham förskjuter Hagar","1657, Brera","IT","Abraham Casting Out Hagar and Ishmael Guercino"]]],
+[8,2,"Sodom och Lots hustru","1 Mos 18–19","Då blev hon en saltstod.","1 Mos 19:26","Sodom och Gomorra. Saltstod.",[
+ ["John Martin","Sodoms och Gomorras förstörelse","1852, Laing Art Gallery","L","The Destruction of Sodom and Gomorrah John Martin"],
+ ["Albrecht Dürer","Lot och hans döttrar","ca 1498, National Gallery of Art","O","Lot and His Daughters Dürer"],
+ ["Camille Corot","Sodoms brand","1843/1857, Metropolitan Museum","O","The Burning of Sodom Corot"]]],
+[9,2,"Isaks offer","1 Mos 22","Gud utser nog åt sig fåret till brännoffret, min son.","1 Mos 22:8","Kierkegaard, Fruktan och bävan, 1843. Britten, War Requiem (nämns).",[
+ ["Caravaggio","Isaks offer","ca 1603, Uffizi","IT","Sacrifice of Isaac Caravaggio Uffizi"],
+ ["Rembrandt","Abrahams offer","etsning 1655","O","Abraham's Sacrifice Rembrandt etching 1655"],
+ ["Ghiberti och Brunelleschi","Tävlingsrelieferna","1401, Bargello","IT","Sacrifice of Isaac Ghiberti competition panel"]]],
+[10,2,"Jakob: stegen och brottningen","1 Mos 25–33","Jag släpper dig icke, med mindre du välsignar mig.","1 Mos 32:26","Jakobsstege. Förstfödslorätt för en grynvälling. Namnet Israel.",[
+ ["Paul Gauguin","Synen efter predikan","1888, Scottish National Gallery","L","Vision After the Sermon Gauguin"],
+ ["Rembrandt","Jakob brottas med ängeln","ca 1659, Gemäldegalerie, Berlin","L","Jacob Wrestling with the Angel Rembrandt"],
+ ["William Blake","Jakobs dröm","ca 1805, British Museum","L","Jacob's Dream William Blake"]]],
+[11,2,"Josef och hans bröder","1 Mos 37–50","I tänkten ont mot mig, men Gud har tänkt det till godo.","1 Mos 50:20","Thomas Mann, Josef och hans bröder. Sju feta och sju magra år.",[
+ ["Diego Velázquez","Josefs blodiga rock","1630, El Escorial","L","Joseph's Tunic Velázquez"],
+ ["Rembrandt","Jakob välsignar Josefs söner","1656, Kassel","L","Jacob Blessing the Sons of Joseph Rembrandt"],
+ ["Pontormo","Josef i Egypten","ca 1518, National Gallery, London","L","Joseph with Jacob in Egypt Pontormo"]]],
+[12,3,"Mose kallas","2 Mos 1–4","Jag är den jag är.","2 Mos 3:14","Den brinnande busken. Gudsnamnet.",[
+ ["Paolo Veronese","Mose i vassen","ca 1580, Prado","L","The Finding of Moses Veronese Prado"],
+ ["Nicolas Froment","Den brinnande busken","1476, Aix-en-Provence","F","Burning Bush Triptych Nicolas Froment"],
+ ["Lawrence Alma-Tadema","Mose upphittas","1904, privat ägo","L","The Finding of Moses Alma-Tadema"]]],
+[13,3,"Plågorna och Röda havet","2 Mos 5–15","Släpp mitt folk.","2 Mos 5:1","Händel, Israel i Egypten, 1739. Go Down, Moses. Påskmåltiden.",[
+ ["J.M.W. Turner","Egyptens femte plåga","1800, Indianapolis Museum of Art","O","The Fifth Plague of Egypt Turner"],
+ ["John Martin","Den sjunde plågan","1823, Museum of Fine Arts, Boston","L","The Seventh Plague of Egypt John Martin"],
+ ["Nicolas Poussin","Tåget genom Röda havet","ca 1634, National Gallery of Victoria","O","The Crossing of the Red Sea Poussin"]]],
+[14,3,"Sinai: buden och guldkalven","2 Mos 19–20, 32","Du skall inga andra gudar hava jämte mig.","2 Mos 20:3","De tio budorden i lag och katekes. Dans kring guldkalven.",[
+ ["Rembrandt","Mose med lagens tavlor","1659, Gemäldegalerie, Berlin","L","Moses Breaking the Tablets of the Law Rembrandt"],
+ ["Nicolas Poussin","Dansen kring guldkalven","1633–34, National Gallery, London","L","The Adoration of the Golden Calf Poussin"],
+ ["Michelangelo","Mose","ca 1515, San Pietro in Vincoli, Rom","IT","Moses Michelangelo sculpture"]]],
+[15,3,"Öknen och Mose död","4 Mos 21, 5 Mos 6, 34","Hör, Israel! HERREN, vår Gud, HERREN är en.","5 Mos 6:4","Manna från himlen. Det förlovade landet. Fyrtio år i öknen.",[
+ ["Nicolas Poussin","Mannaregnet","1637–39, Louvre","L","The Israelites Gathering Manna Poussin"],
+ ["Peter Paul Rubens","Kopparormen","ca 1635–40, National Gallery, London","L","The Brazen Serpent Rubens"],
+ ["Luca Signorelli","Mose testamente och död","1482, Sixtinska kapellet","L","Testament and Death of Moses Signorelli"]]],
+[16,4,"Jerikos murar","Jos 2, 6","","Jos 6:20","Joshua Fit the Battle of Jericho. Jerikos basuner.",[
+ ["Jean Fouquet","Jerikos fall","miniatyr ca 1470, BnF","L","Jean Fouquet Fall of Jericho Antiquités judaïques"],
+ ["James Tissot","De sju basunerna i Jeriko","ca 1900, Jewish Museum, New York","L","The Seven Trumpets of Jericho Tissot"],
+ ["Gustave Doré","Jerikos murar faller","xylografi 1866","O","Walls of Jericho Fall Down Doré"]]],
+[17,4,"Debora och Jael","Dom 4–5","","Dom 5:12","Deboras sång, en av Bibelns äldsta texter. Händel, Deborah.",[
+ ["Artemisia Gentileschi","Jael och Sisera","1620, Szépművészeti, Budapest","L","Jael and Sisera Artemisia Gentileschi"],
+ ["Rembrandt","Jael och Sisera","teckning ca 1648","O","Jael and Sisera Rembrandt drawing"],
+ ["Gustave Doré","Debora","xylografi 1866","O","Deborah Doré Bible illustration"]]],
+[18,4,"Simson och Delila","Dom 13–16","Må jag nu själv dö med filistéerna.","Dom 16:30","Saint-Saëns, Samson et Dalila, 1877. Milton, Samson Agonistes. Filisté.",[
+ ["Peter Paul Rubens","Simson och Delila","ca 1609–10, National Gallery, London","L","Samson and Delilah Rubens"],
+ ["Rembrandt","Simsons bländning","1636, Städel","O","The Blinding of Samson Rembrandt"],
+ ["Lovis Corinth","Den bländade Simson","1912, Alte Nationalgalerie, Berlin","L","The Blinded Samson Lovis Corinth"]]],
+[19,4,"Rut","Rut 1–4","Ditt folk är mitt folk, och din Gud är min Gud.","Rut 1:16","Keats, Ode to a Nightingale. Vigseltexter.",[
+ ["Nicolas Poussin","Sommaren (Rut och Boas)","1660–64, Louvre","L","Summer Ruth and Boaz Poussin Four Seasons"],
+ ["Jean-François Millet","Skördefolkets vila","1850–53, Museum of Fine Arts, Boston","L","Harvesters Resting Ruth and Boaz Millet"],
+ ["William Blake","Noomi och Rut","1795, Victoria and Albert Museum","L","Naomi Entreating Ruth and Orpah Blake"]]],
+[20,5,"Samuel och Saul","1 Sam 1–16, 28","Lydnad är bättre än offer.","1 Sam 15:22","Händel, Saul, 1739. Fröding, Saul och David.",[
+ ["Ernst Josephson","David och Saul","1878, Nationalmuseum","O","David and Saul Ernst Josephson"],
+ ["Rembrandt","Saul och David","ca 1651–58, Mauritshuis","O","Saul and David Rembrandt Mauritshuis"],
+ ["Salvator Rosa","Häxan i En-Dor","1668, Louvre","L","Saul and the Witch of Endor Salvator Rosa"]]],
+[21,5,"David och Goljat","1 Sam 17","Du kommer mot mig med svärd och spjut och lans.","1 Sam 17:45","David mot Goljat i sport, politik och affärer.",[
+ ["Caravaggio","David och Goljat","ca 1599, Prado","L","David and Goliath Caravaggio Prado"],
+ ["Caravaggio","David med Goljats huvud","ca 1610, Galleria Borghese","IT","David with the Head of Goliath Caravaggio Borghese"],
+ ["Donatello","David","brons ca 1440, Bargello","IT","David Donatello bronze"]]],
+[22,5,"David och Batseba","2 Sam 11–12","Du är den mannen.","2 Sam 12:7","Uriasbrev. Allegri, Miserere, ca 1638. Cohen, Hallelujah (nämns).",[
+ ["Rembrandt","Batseba med kung Davids brev","1654, Louvre","L","Bathsheba at Her Bath Rembrandt"],
+ ["Jan Massys","David och Batseba","1562, Louvre","L","David and Bathsheba Jan Massys"],
+ ["Rembrandt","Natan förmanar David","teckning","O","Nathan Admonishing David Rembrandt drawing"]]],
+[23,5,"Psaltaren","Ps 23, 51, 137, 139","HERREN är min herde, mig skall intet fattas.","Ps 23:1","Schütz, Psalmen Davids, 1619. Svenska psalmboken. Begravningsritualen.",[
+ ["Okänd","Utrechtpsaltaren","800-tal, Utrechts universitetsbibliotek","O","Utrecht Psalter"],
+ ["Okänd","Luttrellpsaltaren","ca 1330, British Library","L","Luttrell Psalter"],
+ ["Bröderna Limbourg","Très Riches Heures","ca 1412–16, Chantilly","L","Très Riches Heures du Duc de Berry"]]],
+[24,5,"Salomo","1 Kon 3–10","","1 Kon 3:26","Salomonisk dom. Händel, Solomon, 1749. Templet i Jerusalem.",[
+ ["Nicolas Poussin","Salomos dom","1649, Louvre","L","The Judgment of Solomon Poussin"],
+ ["Claude Lorrain","Drottningen av Saba går ombord","1648, National Gallery, London","L","Seaport with the Embarkation of the Queen of Sheba"],
+ ["Piero della Francesca","Drottningen av Saba","ca 1460, Arezzo","IT","Piero della Francesca Legend of the True Cross Queen of Sheba"]]],
+[25,5,"Höga visan","HV 1–8","Ty kärleken är stark såsom döden.","HV 8:6","Palestrina, Canticum Canticorum, 1584. Bröllopsläsningar.",[
+ ["Dante Gabriel Rossetti","The Beloved","1865–66, Tate","L","The Beloved Rossetti"],
+ ["Gustave Moreau","Höga visan","1893, Ohara Museum of Art","L","Song of Songs Gustave Moreau"],
+ ["Okänd","Miniatyr ur en Bible moralisée","1200-tal","L","Bible moralisée"]]],
+[26,5,"Predikaren och Ordspråksboken","Pred 1–3, Ords","Fåfängligheters fåfänglighet! Allt är fåfänglighet!","Pred 1:2","Allting har sin tid. Intet nytt under solen. Brahms, Vier ernste Gesänge, 1896.",[
+ ["Pieter Claesz","Vanitas","1630, Mauritshuis","O","Vanitas Still Life Pieter Claesz Mauritshuis"],
+ ["Harmen Steenwijck","Vanitas","ca 1640, National Gallery, London","L","An Allegory of the Vanities of Human Life Steenwyck"],
+ ["Philippe de Champaigne","Vanitas","ca 1671, Musée de Tessé, Le Mans","L","Vanitas Philippe de Champaigne"]]],
+[27,5,"Job","Job 1–42","HERREN gav, och HERREN tog; lovat vare HERRENS namn!","Job 1:21","Jobspost. Händel, Messias: »Jag vet att min förlossare lever».",[
+ ["William Blake","Illustrationer till Jobs bok","1826, Metropolitan Museum","O","William Blake's Illustrations of the Book of Job"],
+ ["Georges de La Tour","Job och hans hustru","1630-tal, Épinal","L","Job Mocked by his Wife Georges de La Tour"],
+ ["Léon Bonnat","Job","1880, Musée Bonnat, Bayonne","L","Job Léon Bonnat"]]],
+[28,6,"Elia","1 Kon 17–19, 2 Kon 2","Ljudet av en sakta susning.","1 Kon 19:12","Mendelssohn, Elias, 1846. Karlfeldt, Dalmålningar på rim. Swing Low, Sweet Chariot.",[
+ ["Dalmålare","Elias himmelsfärd","1800-tal, Nordiska museet eller Dalarnas museum","O",""],
+ ["Dieric Bouts","Elia i öknen","1464–68, S:t Peter, Leuven","L","Altarpiece of the Holy Sacrament Bouts"],
+ ["Giuseppe Angeli","Elia i eldvagnen","ca 1740–55, National Gallery of Art","O","Elijah Taken Up in a Chariot of Fire Giuseppe Angeli"]]],
+[29,6,"Jesaja","Jes 2, 6, 9, 11, 40, 53","Då skola de smida sina svärd till plogbillar.","Jes 2:4","Händel, Messias, 1741. Adventstexterna. FN:s fredsmotto.",[
+ ["Edward Hicks","Det fridfulla riket","ca 1834, National Gallery of Art","O","Peaceable Kingdom Edward Hicks"],
+ ["Michelangelo","Jesaja","Sixtinska kapellet","L","Prophet Isaiah Michelangelo"],
+ ["Rafael","Profeten Jesaja","1512, Sant'Agostino, Rom","IT","Prophet Isaiah Raphael"]]],
+[30,6,"Jeremia och exilen","Jer, Klag, Ps 137, 2 Kon 25","Vid Babels floder, där sutto vi och gräto.","Ps 137:1","Verdi, Nabucco, 1842. Tallis, Klagovisorna. Jeremiad.",[
+ ["Rembrandt","Jeremia sörjer Jerusalems förstörelse","1630, Rijksmuseum","O","Jeremiah Lamenting the Destruction of Jerusalem"],
+ ["Eduard Bendemann","De sörjande judarna i exil","1832, Wallraf-Richartz-Museum","L","Eduard Bendemann Die trauernden Juden im Exil"],
+ ["James Tissot","Fångarnas flykt","ca 1900, Jewish Museum, New York","L","The Flight of the Prisoners Tissot"]]],
+[31,6,"Hesekiel","Hes 1, 37","Kunna väl dessa ben åter bliva levande?","Hes 37:3","Spiritualen Dem Bones.",[
+ ["Rafael","Hesekiels syn","ca 1518, Palazzo Pitti","IT","Ezekiel's Vision Raphael"],
+ ["Gustave Doré","De förtorkade benens dal","xylografi 1866","O","The Vision of the Valley of Dry Bones Doré"],
+ ["William Blake","Hesekiels syn","ca 1803–05, Museum of Fine Arts, Boston","L","Ezekiel's Wheels William Blake"]]],
+[32,6,"Daniel","Dan 3, 5, 6","Mene mene tekel u-farsin.","Dan 5:25","Skriften på väggen. Vägd och befunnen för lätt. Händel, Belshazzar.",[
+ ["Rembrandt","Belsassars gästabud","ca 1635–38, National Gallery, London","L","Belshazzar's Feast Rembrandt"],
+ ["Peter Paul Rubens","Daniel i lejongropen","ca 1614–16, National Gallery of Art","O","Daniel in the Lions' Den Rubens"],
+ ["Briton Rivière","Daniels svar till kungen","1890, Manchester Art Gallery","L","Daniel's Answer to the King Briton Rivière"]]],
+[33,6,"Jona","Jona 1–4","","Jona 4:11","Melville, Moby Dick, 1851. Jonas tecken i Nya testamentet.",[
+ ["Pieter Lastman","Jona och valen","1621, Kunstpalast, Düsseldorf","L","Jonah and the Whale Pieter Lastman"],
+ ["Jan Brueghel d.ä.","Jona stiger ur valen","ca 1600, Alte Pinakothek","L","Jonah Leaving the Whale Jan Brueghel the Elder"],
+ ["Michelangelo","Jona","Sixtinska kapellet","L","Prophet Jonah Michelangelo"]]],
+[34,6,"Ester","Est 1–10","Vem vet om du icke just för en sådan tid som denna har kommit till konungslig värdighet?","Est 4:14","Purim. Händel, Esther. Racine, Esther.",[
+ ["Artemisia Gentileschi","Ester inför Ahasveros","1620-tal, Metropolitan Museum","O","Esther before Ahasuerus Artemisia Gentileschi"],
+ ["Rembrandt","Ahasveros och Haman vid Esters gästabud","1660, Pusjkinmuseet","L","Ahasuerus and Haman at the Feast of Esther Rembrandt"],
+ ["Aert de Gelder","Ester och Mordokaj","ca 1685, Szépművészeti, Budapest","L","Esther and Mordecai Aert de Gelder"]]],
+[35,6,"Amos och Mika","Amos 5, Mika 4, 6","Må rätten flöda fram såsom vatten.","Amos 5:24","Medborgarrättsrörelsens retorik (nämns, citeras inte).",[
+ ["John Singer Sargent","Profetfrisen","1895, Boston Public Library","F","Frieze of the Prophets Sargent"],
+ ["Gustave Doré","Amos","xylografi 1866","O","The Prophet Amos Doré"],
+ ["Michelangelo","Profeterna i Sixtinska kapellet","1508–12","L","Sistine Chapel ceiling prophets"]]],
+[36,7,"Judit och Holofernes","Judit 8–13","","Judit 13","Vivaldi, Juditha triumphans, 1716.",[
+ ["Gustav Klimt","Judit I","1901, Belvedere","O","Judith and the Head of Holofernes Klimt"],
+ ["Artemisia Gentileschi","Judit dräper Holofernes","ca 1620, Uffizi","IT","Judith Slaying Holofernes Artemisia Gentileschi Uffizi"],
+ ["Lucas Cranach d.ä.","Judit","ca 1530, Kunsthistorisches Museum, Wien","L","Judith with the Head of Holofernes Cranach"]]],
+[37,7,"Tobias och Susanna","Tob 5–11, tillägg till Daniel","","Tob 5","Skyddsängeln i västerländsk bildtradition.",[
+ ["Verrocchios verkstad","Tobias och ängeln","ca 1470–75, National Gallery, London","L","Tobias and the Angel Verrocchio"],
+ ["Tintoretto","Susanna i badet","1555–56, Kunsthistorisches Museum, Wien","L","Susanna and the Elders Tintoretto Vienna"],
+ ["Rembrandt","Tobit och Anna","1626, Rijksmuseum","O","Tobit and Anna with the Kid Rembrandt"]]],
+[38,8,"Bebådelsen","Luk 1","Se, jag är Herrens tjänarinna; ske mig såsom du har sagt.","Luk 1:38","Bach, Magnificat, 1723. Vårfrudagen, som blev våffeldagen.",[
+ ["Jan van Eyck","Bebådelsen","ca 1434–36, National Gallery of Art","O","Annunciation van Eyck Washington"],
+ ["Fra Angelico","Bebådelsen","ca 1426, Prado","L","Annunciation Fra Angelico Prado"],
+ ["Dante Gabriel Rossetti","Ecce Ancilla Domini","1849–50, Tate","L","Ecce Ancilla Domini Rossetti"]]],
+[39,8,"Jesu födelse","Luk 2","Och det hände sig vid den tiden att från kejsar Augustus utgick ett påbud att hela världen skulle skattskrivas.","Luk 2:1","Bach, Juloratoriet, 1734. Stilla natt, 1818. Julkrubban. Julottan.",[
+ ["Geertgen tot Sint Jans","Födelsen om natten","ca 1490, National Gallery, London","L","Nativity at Night Geertgen tot Sint Jans"],
+ ["El Greco","Herdarnas tillbedjan","ca 1605–10, Metropolitan Museum","O","Adoration of the Shepherds El Greco Metropolitan"],
+ ["Georges de La Tour","Herdarnas tillbedjan","ca 1644, Louvre","L","Adoration of the Shepherds Georges de La Tour"]]],
+[40,8,"De vise männen och flykten","Matt 2","Vi hava sett hans stjärna i östern.","Matt 2:2","Trettondagen. Stjärngossarna. Berlioz, L'enfance du Christ, 1854.",[
+ ["Pieter Bruegel d.ä.","Konungarnas tillbedjan","1564, National Gallery, London","L","The Adoration of the Kings Bruegel 1564"],
+ ["Giottos verkstad","Konungarnas tillbedjan","ca 1320, Metropolitan Museum","O","Adoration of the Magi Giotto Metropolitan Museum"],
+ ["Rembrandt","Vila under flykten till Egypten","1647, National Gallery of Ireland","L","Landscape with the Rest on the Flight into Egypt Rembrandt"]]],
+[41,8,"Simeon och tolvåringen i templet","Luk 2","Herre, nu låter du din tjänare fara hädan i frid.","Luk 2:29","Nunc dimittis i aftonbönen. Kyndelsmässodagen.",[
+ ["Rembrandt","Simeon i templet","ca 1669, Nationalmuseum","O","Simeon in the Temple Rembrandt Nationalmuseum 1669"],
+ ["Rembrandt","Simeons lovsång","1631, Mauritshuis","O","Simeon's Song of Praise Rembrandt 1631"],
+ ["Albrecht Dürer","Jesus bland de skriftlärde","1506, Thyssen-Bornemisza","L","Christ among the Doctors Dürer"]]],
+[42,9,"Johannes Döparen","Matt 3, Mark 6","Bereden vägen för Herren.","Matt 3:3","En ropande röst i öknen. Midsommar som Johannes Döparens dag. Strauss, Salome, 1905.",[
+ ["Piero della Francesca","Kristi dop","ca 1437–45, National Gallery, London","L","The Baptism of Christ Piero della Francesca"],
+ ["Caravaggio","Salome med Johannes Döparens huvud","ca 1609–10, National Gallery, London","L","Salome with the Head of John the Baptist Caravaggio London"],
+ ["Aubrey Beardsley","Illustrationer till Salome","1894","O","Aubrey Beardsley Salome illustrations The Climax"]]],
+[43,9,"Frestelsen i öknen","Matt 4","Människan skall leva icke allenast av bröd.","Matt 4:4","Fastan. Dostojevskij, Storinkvisitorn i Bröderna Karamazov.",[
+ ["Duccio","Frestelsen på berget","1308–11, Frick Collection","L","The Temptation on the Mount Duccio"],
+ ["Ivan Kramskoj","Kristus i öknen","1872, Tretjakovgalleriet","L","Christ in the Desert Kramskoi"],
+ ["Sandro Botticelli","Kristi frestelser","1480–82, Sixtinska kapellet","L","Temptations of Christ Botticelli"]]],
+[44,9,"Lärjungarna kallas","Matt 4, 9, Luk 5","Följen mig, så skall jag göra eder till människofiskare.","Matt 4:19","De tolv. Apostlahästar.",[
+ ["Duccio","Petrus och Andreas kallas","1308–11, National Gallery of Art","O","The Calling of the Apostles Peter and Andrew Duccio"],
+ ["Caravaggio","Matteus kallelse","1599–1600, San Luigi dei Francesi, Rom","IT","The Calling of St Matthew Caravaggio"],
+ ["Rafael","Det stora fiskafänget","kartong 1515–16, Victoria and Albert Museum","L","Raphael Cartoons Miraculous Draught of Fishes"]]],
+[45,9,"Bergspredikan","Matt 5–7","Saliga äro de som äro fattiga i anden, ty dem hör himmelriket till.","Matt 5:3","Fader vår. Gyllene regeln. Jordens salt, pärlor för svin. Tolstoj och Gandhi.",[
+ ["Carl Bloch","Bergspredikan","1877, Frederiksborg","L","Sermon on the Mount Carl Bloch"],
+ ["Claude Lorrain","Bergspredikan","1656, Frick Collection","L","The Sermon on the Mount Claude Lorrain"],
+ ["Fra Angelico","Bergspredikan","ca 1440, San Marco, Florens","IT","Sermon on the Mount Fra Angelico San Marco"]]],
+[46,9,"Undren","Joh 2, Mark 4, 6","Tig, var stilla.","Mark 4:39","Vatten till vin. Fem bröd och två fiskar. Gå på vattnet.",[
+ ["Paolo Veronese","Bröllopet i Kana","1563, Louvre","L","The Wedding at Cana Veronese"],
+ ["Rembrandt","Stormen på Galileiska sjön","1633, stulen från Gardner Museum 1990","L","The Storm on the Sea of Galilee Rembrandt"],
+ ["Eugène Delacroix","Kristus på Galileiska sjön","1854, Walters Art Museum","O","Christ on the Sea of Galilee Delacroix"]]],
+[47,9,"Den barmhärtige samariten","Luk 10","Gå du och gör sammalunda.","Luk 10:37","Samarit som ord för hjälpare. Lagar om hjälpplikt.",[
+ ["Vincent van Gogh","Den barmhärtige samariten, efter Delacroix","1890, Kröller-Müller","L","The Good Samaritan after Delacroix van Gogh"],
+ ["Rembrandt","Den barmhärtige samariten","etsning 1633","O","The Good Samaritan Rembrandt etching 1633"],
+ ["Jacopo Bassano","Den barmhärtige samariten","ca 1562–63, National Gallery, London","L","The Good Samaritan Jacopo Bassano"]]],
+[48,9,"Den förlorade sonen","Luk 15","Ty denne min son var död, men har fått liv igen; han var förlorad men är återfunnen.","Luk 15:24","Slakta den gödda kalven. Prokofjev, Den förlorade sonen, 1929.",[
+ ["Rembrandt","Den förlorade sonens återkomst","ca 1668, Eremitaget","L","The Return of the Prodigal Son Rembrandt"],
+ ["Bartolomé Esteban Murillo","Den förlorade sonens återkomst","1667–70, National Gallery of Art","O","The Return of the Prodigal Son Murillo"],
+ ["Rembrandt","Den förlorade sonens återkomst","etsning 1636","O","Return of the Prodigal Son Rembrandt etching 1636"]]],
+[49,9,"Marta, Maria och Maria Magdalena","Luk 7, 8, 10","Maria har utvalt den goda delen.","Luk 10:42","Marta som namn på den praktiska. Magdalenabilden genom seklerna.",[
+ ["Diego Velázquez","Kristus i Martas och Marias hus","1618, National Gallery, London","L","Christ in the House of Martha and Mary Velázquez"],
+ ["Johannes Vermeer","Kristus hos Marta och Maria","ca 1655, Scottish National Gallery","L","Christ in the House of Martha and Mary Vermeer"],
+ ["Georges de La Tour","Den botfärdiga Magdalena","ca 1640, Metropolitan Museum","O","The Penitent Magdalen Georges de La Tour Metropolitan"]]],
+[50,9,"Äktenskapsbryterskan","Joh 8","Den av eder som är utan synd, han kaste första stenen på henne.","Joh 8:7","Kasta första stenen.",[
+ ["Pieter Bruegel d.ä.","Kristus och äktenskapsbryterskan","1565, Courtauld","L","Christ and the Woman Taken in Adultery Bruegel"],
+ ["Rembrandt","Kristus och äktenskapsbryterskan","1644, National Gallery, London","L","The Woman Taken in Adultery Rembrandt"],
+ ["Lucas Cranach d.y.","Kristus och äktenskapsbryterskan","ca 1545–50, Metropolitan Museum","O","Christ and the Adulteress Cranach the Younger Metropolitan"]]],
+[51,9,"Lasarus","Joh 11","Jag är uppståndelsen och livet.","Joh 11:25","Dostojevskij, Brott och straff. Begravningsritualen.",[
+ ["Sebastiano del Piombo","Lasarus uppväckande","1517–19, National Gallery, London","L","The Raising of Lazarus Sebastiano del Piombo"],
+ ["Vincent van Gogh","Lasarus uppväckande, efter Rembrandt","1890, Van Gogh Museum","L","The Raising of Lazarus after Rembrandt van Gogh"],
+ ["Rembrandt","Lasarus uppväckande","etsning 1642","O","The Raising of Lazarus Rembrandt etching"]]],
+[52,10,"Intåget och templet","Matt 21–22","Given kejsaren vad kejsaren tillhör, och Gud vad Gud tillhör.","Matt 22:21","Palmsöndagen. Månglare i templet.",[
+ ["El Greco","Kristus driver ut månglarna","ca 1570, National Gallery of Art","O","Christ Driving the Money Changers from the Temple El Greco Washington"],
+ ["Giotto","Intåget i Jerusalem","ca 1305, Scrovegnikapellet, Padua","IT","Entry into Jerusalem Giotto Scrovegni"],
+ ["James Ensor","Kristi intåg i Bryssel 1889","1888, Getty","O","Christ's Entry into Brussels in 1889"]]],
+[53,10,"Den sista måltiden","Matt 26, Joh 13","Tagen och äten; detta är min lekamen.","Matt 26:26","Nattvarden. Skärtorsdagen. Tretton vid bordet.",[
+ ["Leonardo da Vinci","Nattvarden","1495–98, Santa Maria delle Grazie, Milano","IT","The Last Supper Leonardo"],
+ ["Dieric Bouts","Nattvarden","1464–68, S:t Peter, Leuven","L","Altarpiece of the Holy Sacrament Dieric Bouts Last Supper"],
+ ["Emil Nolde","Nattvarden","1909, SMK. Fri från 1 januari 2027","X","The Last Supper Emil Nolde"]]],
+[54,10,"Getsemane och Judaskyssen","Matt 26","Anden är villig, men köttet är svagt.","Matt 26:41","Judaskyss. Trettio silverpenningar.",[
+ ["Andrea Mantegna","Getsemane","ca 1455–56, National Gallery, London","L","Agony in the Garden Mantegna London"],
+ ["Giotto","Judaskyssen","ca 1305, Scrovegnikapellet, Padua","IT","Kiss of Judas Giotto"],
+ ["Caravaggio","Kristi tillfångatagande","1602, National Gallery of Ireland","L","The Taking of Christ Caravaggio"]]],
+[55,10,"Petrus förnekelse","Luk 22","Och han gick ut och grät bitterligen.","Luk 22:62","Bach, Erbarme dich ur Matteuspassionen. Kyrktuppen.",[
+ ["Rembrandt","Petrus förnekelse","1660, Rijksmuseum","O","The Denial of Saint Peter Rembrandt"],
+ ["Gerard van Honthorst","Petrus förnekelse","ca 1623, Minneapolis Institute of Art","O","The Denial of Saint Peter Honthorst Minneapolis"],
+ ["Carl Bloch","Petrus förnekelse","1873, Frederiksborg","L","Peter's Denial Carl Bloch"]]],
+[56,10,"Pilatus","Joh 18–19","Vad är sanning?","Joh 18:38","Två sina händer. Bach, Johannespassionen, 1724. Bulgakov. Lagerkvist, Barabbas (nämns).",[
+ ["Hieronymus Bosch","Ecce Homo","ca 1475–85, Städel","O","Ecce Homo Bosch Städel"],
+ ["Mihály Munkácsy","Kristus inför Pilatus","1881, Déri-museet, Debrecen","L","Christ before Pilate Munkácsy"],
+ ["Nikolaj Ge","Vad är sanning?","1890, Tretjakovgalleriet","L","What is truth? Nikolai Ge painting"]]],
+[57,10,"Korsfästelsen","Matt 27, Luk 23, Joh 19","Fader, förlåt dem; ty de veta icke vad de göra.","Luk 23:34","Bach, Matteuspassionen, 1727. Långfredagen. Golgata. Korset som tecken.",[
+ ["Matthias Grünewald","Isenheimaltaret","1512–16, Unterlinden, Colmar","L","Isenheim Altarpiece"],
+ ["Diego Velázquez","Kristus på korset","ca 1632, Prado","L","Christ Crucified Velázquez"],
+ ["Rembrandt","De tre korsen","etsning 1653","O","The Three Crosses Rembrandt"]]],
+[58,10,"Gravläggningen","Joh 19","Det är fullbordat.","Joh 19:30","Pergolesi, Stabat Mater, 1736. Dostojevskij, Idioten. Pietàmotivet.",[
+ ["Hans Holbein d.y.","Den döde Kristus i graven","1521–22, Kunstmuseum Basel","O","The Body of the Dead Christ in the Tomb Holbein"],
+ ["Rogier van der Weyden","Korsnedtagningen","före 1443, Prado","L","The Descent from the Cross van der Weyden"],
+ ["Andrea Mantegna","Den döde Kristus","ca 1480, Brera","IT","Lamentation of Christ Mantegna"]]],
+[59,10,"Uppståndelsen","Matt 28, Joh 20","Han är icke här, ty han är uppstånden.","Matt 28:6","Påsken. Händel, Messias, del III.",[
+ ["Piero della Francesca","Uppståndelsen","ca 1463–65, Sansepolcro","IT","The Resurrection Piero della Francesca"],
+ ["Tizian","Noli me tangere","ca 1514, National Gallery, London","L","Noli me tangere Titian"],
+ ["Eugène Burnand","Petrus och Johannes skyndar till graven","1898, Musée d'Orsay","L","The Disciples Peter and John Running to the Sepulchre Burnand"]]],
+[60,11,"Emmaus och Tomas","Luk 24, Joh 20","Saliga äro de som icke se och dock tro.","Joh 20:29","Tvivlande Tomas.",[
+ ["Caravaggio","Måltiden i Emmaus","1601, National Gallery, London","L","Supper at Emmaus Caravaggio London"],
+ ["Caravaggio","Tomas tvivel","1601–02, Sanssouci, Potsdam","L","The Incredulity of Saint Thomas Caravaggio"],
+ ["Rembrandt","Måltiden i Emmaus","1648, Louvre","L","Supper at Emmaus Rembrandt Louvre 1648"]]],
+[61,11,"Himmelsfärden och pingsten","Apg 1–2","","Apg 2:4","Kristi himmelsfärdsdag. Pingst. Babel i omvänd riktning.",[
+ ["El Greco","Pingsten","ca 1600, Prado","L","Pentecost El Greco"],
+ ["Rembrandt","Himmelsfärden","1636, Alte Pinakothek","L","The Ascension Rembrandt 1636"],
+ ["Giotto","Pingsten","ca 1310–18, National Gallery, London","L","Pentecost Giotto National Gallery"]]],
+[62,11,"Stefanus och Paulus omvändelse","Apg 7, 9","Saul, Saul, varför förföljer du mig?","Apg 9:4","Damaskusupplevelse. Från Saulus till Paulus. Mendelssohn, Paulus, 1836.",[
+ ["Pieter Bruegel d.ä.","Pauli omvändelse","1567, Kunsthistorisches Museum, Wien","L","Conversion of Paul Bruegel"],
+ ["Caravaggio","Pauli omvändelse","1601, Santa Maria del Popolo, Rom","IT","Conversion on the Way to Damascus Caravaggio"],
+ ["Rembrandt","Stefanus stenas","1625, Musée des Beaux-Arts, Lyon","L","The Stoning of Saint Stephen Rembrandt"]]],
+[63,11,"Paulus resor","Apg 13–28","I honom är det som vi leva, röra oss och äro till.","Apg 17:28","Kristendomen blir en världsreligion. Areopagen.",[
+ ["Rafael","Paulus predikar i Aten","kartong 1515–16, Victoria and Albert Museum","L","St Paul Preaching in Athens Raphael"],
+ ["Rembrandt","Aposteln Paulus","ca 1657, National Gallery of Art","O","The Apostle Paul Rembrandt Washington"],
+ ["Rembrandt","Paulus i fängelset","1627, Staatsgalerie Stuttgart","L","St. Paul in Prison Rembrandt"]]],
+[64,11,"Breven och kärlekens lov","1 Kor 13, Rom 8, Gal 3","Så bliva de då beståndande, tron, hoppet, kärleken, dessa tre; men störst bland dem är kärleken.","1 Kor 13:13","Bröllopsläsningar. Tro, hopp och kärlek som smycke. Brahms, Vier ernste Gesänge.",[
+ ["Okänd","Papyrus 46","ca år 200, Chester Beatty och University of Michigan","L","Papyrus 46"],
+ ["Rembrandt","Självporträtt som aposteln Paulus","1661, Rijksmuseum","O","Self-Portrait as the Apostle Paul Rembrandt"],
+ ["Valentin de Boulogne","Paulus skriver sina brev","ca 1618–20, Museum of Fine Arts, Houston","O","Saint Paul Writing His Epistles Valentin de Boulogne"]]],
+[65,11,"Petrus och nycklarna","Matt 16, Apg 12","Du är Petrus, och på denna klippa skall jag bygga min församling.","Matt 16:18","Sankte Per vid pärleporten. Himmelrikets nycklar. Peterskyrkan.",[
+ ["Pietro Perugino","Nyckelöverlämnandet","1481–82, Sixtinska kapellet","L","Delivery of the Keys Perugino"],
+ ["Masaccio","Skattepenningen","ca 1425, Brancaccikapellet, Florens","IT","The Tribute Money Masaccio"],
+ ["Rafael","Petrus befrielse","1514, Vatikanen","L","Deliverance of Saint Peter Raphael"]]],
+[66,11,"Uppenbarelsebokens syner","Upp 1–19","","Upp 6:8","Apokalyps. Harmagedon. Det sjunde inseglet. Verdi, Requiem, 1874.",[
+ ["Albrecht Dürer","De fyra ryttarna","träsnitt 1498","O","Four Horsemen of the Apocalypse Dürer woodcut"],
+ ["William Blake","Den store röde draken","ca 1805, National Gallery of Art","O","The Great Red Dragon paintings Blake"],
+ ["Okänd","Angerstapeten","ca 1377–82, Angers","F","Apocalypse Tapestry"]]],
+[67,11,"Domen och det nya Jerusalem","Matt 25, Upp 20–22","Jag är A och O, den förste och den siste.","Upp 22:13","Alfa och omega. Skilja fåren från getterna. Mozart, Requiem, 1791.",[
+ ["Hans Memling","Yttersta domen","1467–71, Nationalmuseet, Gdańsk","L","The Last Judgment Memling"],
+ ["Michelangelo","Yttersta domen","1536–41, Sixtinska kapellet","L","The Last Judgment Michelangelo"],
+ ["Jan van Eyck","Lammets tillbedjan, Gentaltaret","1432, S:t Bavo, Gent","L","Adoration of the Mystic Lamb van Eyck"]]]
+];
+
+// [namn, roll, karaktär, avgörande ögonblick, berättelser, testamente]
+const PERSONER = [
+["Adam","Den första människan","Namnger djuren, skyller ifrån sig","Svarar »kvinnan gav mig»","2","GT"],
+["Eva","Alla levandes moder","Nyfiken, handlande","Räcker frukten vidare","2","GT"],
+["Kain","Åkerbrukare, förstfödd","Avundsam, rastlös","Frågan om brodern","3","GT"],
+["Abel","Herde","Tyst i texten, talar först som blod","Offret som tas emot","3","GT"],
+["Noa","Arkens byggare","Lydig, ordkarg","Släpper ut duvan","4","GT"],
+["Abraham","Stamfader","Bryter upp, förhandlar med Gud","Lyfter kniven på Moria","6, 8, 9","GT"],
+["Sara","Stammoder","Skrattar åt löftet, hård mot Hagar","Skrattet i tältöppningen","6, 7","GT"],
+["Hagar","Egyptisk tjänstekvinna","Fördriven, ger Gud ett namn","Brunnen i öknen","7","GT"],
+["Isak","Löftets son","Den som det händer saker med","Frågan om offerlammet","9","GT"],
+["Jakob","Stamfader till de tolv stammarna","Listig, uthållig","Brottningen vid Jabbok","10","GT"],
+["Esau","Jägare, den äldre tvillingen","Impulsiv, till slut försonlig","Omfamningen efter tjugo år","10","GT"],
+["Josef","Drömtydare, ståthållare i Egypten","Begåvad, självsäker, förlåtande","Ger sig till känna för bröderna","11","GT"],
+["Mose","Ledare och lagförmedlare","Motvillig talare, häftig","Den brinnande busken","12–15","GT"],
+["Aron","Överstepräst, Moses bror","Vältalig, eftergiven","Gjuter guldkalven","13, 14","GT"],
+["Mirjam","Profetissa, Moses syster","Vaksam, sångledare","Sången vid havet","12, 13","GT"],
+["Josua","Härförare","Praktisk, lojal","Tågar runt Jeriko","16","GT"],
+["Debora","Domare och profetissa","Befallande, den enda kvinnliga domaren","Kallar Barak till strid","17","GT"],
+["Simson","Domare med övermänsklig styrka","Stark, obehärskad","Griper om pelarna","18","GT"],
+["Rut","Moabitisk änka","Trofast, främling","Följer Noomi till Betlehem","19","GT"],
+["Samuel","Profet och kungamakare","Sträng, omutlig","Smörjer David","20","GT"],
+["Saul","Israels förste kung","Lång, osäker, plågad","Kastar spjutet mot David","20, 21","GT"],
+["David","Herde, harpspelare, kung","Modig, älskad, skyldig","Natans dom: »Du är den mannen»","20–23","GT"],
+["Batseba","Urias hustru, Salomos mor","Utan röst i början, maktspelare i slutet","Säkrar tronen åt Salomo","22, 24","GT"],
+["Salomo","Kung och tempelbyggare","Vis, praktlysten","Domen över de två mödrarna","24","GT"],
+["Job","Rättfärdig man i landet Us","Tålig först, sedan anklagande","Kräver svar av Gud","27","GT"],
+["Elia","Profet","Ensam, kompromisslös","Den stilla susningen på Horeb","28","GT"],
+["Jesaja","Profet i Jerusalem","Visionär, hovnära","Kallelsen i templet","29","GT"],
+["Jeremia","Profet vid Jerusalems fall","Motvillig, sörjande","Köper en åker i den belägrade staden","30","GT"],
+["Daniel","Judisk ämbetsman i Babylon","Rakryggad, drömtydare","Läser skriften på väggen","32","GT"],
+["Jona","Profet på flykt","Vresig, komisk","Surar under ricinbusken","33","GT"],
+["Ester","Drottning i Persien","Försiktig, sedan djärv","Går objuden in till kungen","34","GT"],
+["Judit","Änka i Betylua","Beslutsam, kallblodig","Natten i Holofernes tält","36","GT"],
+["Maria","Jesu mor","Begrundande, uthållig","Svaret till ängeln","38–41, 57","NT"],
+["Josef","Timmerman i Nasaret","Tyst, handlar på drömmar","Flykten till Egypten","39, 40","NT"],
+["Johannes Döparen","Botpredikant","Asketisk, orädd","Tillrättavisar Herodes","42","NT"],
+["Jesus","Berättelsernas centrum","Tecknas genom ord och handlingar, inte genom omdömen","Varje berättelse 43–60","38–60","NT"],
+["Petrus","Fiskare, den främste lärjungen","Ivrig, sviker, ångrar sig","Tuppen gal","44, 55, 65","NT"],
+["Maria Magdalena","Lärjunge, första vittnet","Trogen, förväxlad av eftervärlden","Känner igen rösten i trädgården","49, 59","NT"],
+["Judas Iskariot","En av de tolv","Texten ger motiv i efterhand","Kyssen i Getsemane","54","NT"],
+["Pontius Pilatus","Romersk ståthållare","Tvekande, cynisk","Frågan om sanningen","56","NT"],
+["Tomas","En av de tolv","Vill se för att tro","Åtta dagar efter påsk","60","NT"],
+["Paulus","Förföljare som blir apostel","Lärd, stridbar, outtröttlig","Vägen till Damaskus","62–64","NT"]
+];
+
+const MUSIK = [
+["Skapelsen","Haydn, 1798","1","Förstatrycket 1800"],
+["Israel i Egypten, Saul, Solomon, Belshazzar, Esther","Händel, 1718–49","13, 20, 24, 32, 34","Autografer, British Library"],
+["Messias","Händel, 1741","27, 29, 59, 66","Autografen, British Library"],
+["Miserere","Allegri, ca 1638","22","Sixtinska kapellets handskrift"],
+["Psalmen Davids","Schütz, 1619","23","Titelbladet"],
+["Canticum Canticorum","Palestrina, 1584","25","Titelbladet"],
+["Elias, Paulus","Mendelssohn, 1846, 1836","28, 62","Autografer"],
+["Nabucco","Verdi, 1842","30","Affisch från premiären"],
+["Samson et Dalila","Saint-Saëns, 1877","18","Partiturets förstatryck"],
+["Magnificat, Juloratoriet, Johannespassionen, Matteuspassionen","Bach, 1723–34","38, 39, 55–57","Matteuspassionens renskrift, Berlin"],
+["Stabat Mater","Pergolesi, 1736","58","Autografen"],
+["Vier ernste Gesänge","Brahms, 1896","26, 64","Förstatrycket"],
+["Requiem","Mozart 1791, Verdi 1874","66, 67","Mozarts autograf, Wien"],
+["Salome","Richard Strauss, 1905","42","Beardsleys teckningar"]
+];
+const FILM = [
+["La Vie et la Passion de Jésus-Christ","1903, Zecca och Nonguet","39, 57","Trolig, kontrollera dödsår"],
+["Intolerance","1916, D.W. Griffith","32, 57","Trolig"],
+["Christus","1916, Giulio Antamoro","57","Trolig, kontrollera manusförfattaren"],
+["The Ten Commandments","1923, Cecil B. DeMille","13, 14","Nej i EU före 2030"],
+["The King of Kings","1927, Cecil B. DeMille","57","Nej i EU före 2030"],
+["Ben-Hur","1925, Fred Niblo","57","Nej"],
+["Il Vangelo secondo Matteo","1964, Pasolini","45, 57","Nej. Nämns."],
+["Det sjunde inseglet","1957, Ingmar Bergman","66","Nej. Nämns. Finns i Kulturkanon."],
+["Dekalog","1989, Kieślowski","14","Nej. Nämns."],
+["East of Eden","1955, Elia Kazan","3","Nej. Nämns."]
+];
+const LITT = [
+["Paradise Lost, Samson Agonistes","Milton","1, 2, 18","Fri. Svensk översättning kan vara skyddad."],
+["Fruktan och bävan","Kierkegaard, 1843","9","Fri i original"],
+["Moby Dick","Melville, 1851","7, 33","Fri i original"],
+["Brott och straff, Idioten, Bröderna Karamazov","Dostojevskij","43, 51, 58","Fri i original"],
+["Kristuslegender, Jerusalem","Selma Lagerlöf","39, 40","Fri sedan 2011. Kan citeras."],
+["Dalmålningar på rim","Karlfeldt, 1901","28","Fri sedan 2002. Kan citeras."],
+["Saul och David","Fröding","20","Fri"],
+["Josef och hans bröder","Thomas Mann","11","Original fritt sedan 2026. Översättningen skyddad."],
+["Mästaren och Margarita","Bulgakov","56","Original fritt. Översättningen skyddad."],
+["Öster om Eden","Steinbeck, 1952","3","Skyddad. Nämns."],
+["Barabbas","Pär Lagerkvist, 1950","56","Skyddad till 2045. Nämns."]
+];
+
+// Affärsmodell. Alla tal är antaganden som ändras i tabellen.
+// [språk, marknader, modell, pris kr exkl moms per volym, ex per volym på tre år, kanalens andel %, tryck och frakt kr/ex, engångskostnad kr, bibeltext, väg in, prio]
+const SPRAK = [
+["Svenska","Sverige, Finland","Egen utgivning",561,4000,25,95,900000,"1917 års översättning","Egen butik, museibutiker, direktavtal med nätbokhandel",1],
+["Engelska, USA","USA och Kanada","Egen utgivning",650,5000,40,125,600000,"King James 1611, fri i USA. Reserv American Standard 1901.","Kickstarter, egen butik och Amazon.com. 19 miljoner biblar såldes i USA 2025.",1],
+["Engelska, övriga","Storbritannien, Irland, Australien","Egen utgivning",600,3000,40,115,150000,"King James 1611 med tillstånd från Cambridge University Press","Amazon.co.uk, katedralbutiker och museibutiker. Samma tryckning som USA.",2],
+["Tyska","Tyskland, Österrike, Schweiz","Egen utgivning",700,3000,38,105,380000,"Luther 1912","Amazon.de och egen butik, eller samtryck",2],
+["Norska, danska, finska","Norden","Samtryck",190,4500,0,100,90000,"1930, 1931, 1933–38","Ett förlag per land, samma tryckning",2],
+["Spanska","Spanien, Mexiko, USA, Latinamerika","Samtryck",180,3000,0,100,40000,"Reina-Valera 1909, katolsk Torres Amat 1825","Samtryck med spanskt förlag",3],
+["Franska","Frankrike, Belgien, Schweiz, Québec","Samtryck",180,3000,0,100,40000,"Louis Segond 1910, katolsk Crampon 1923","Samtryck. Bokhandeln är starkare än Amazon.",3],
+["Italienska","Italien","Samtryck",180,2500,0,100,40000,"Riveduta 1927, katolsk Martini","Samtryck. Egna bildtillstånd blir dyra.",3],
+["Polska","Polen","Samtryck",170,2500,0,100,40000,"Biblia Gdańska 1632, katolsk Wujek 1599","Samtryck. Presenter vid första kommunion.",3],
+["Portugisiska","Brasilien, Portugal","Licens",25,4000,0,0,20000,"Almeida i äldre revision","Licens med lokalt tryck. Import till Brasilien är dyr.",4],
+["Nederländska, koreanska","Nederländerna, Flandern, Sydkorea","Licens",25,3000,0,0,20000,"Statenvertaling 1637. Koreanska ej kontrollerad.","Licens",4]
+];
+
+const TIDPLAN = [
+["Våren 2027","Pilotkapitlet Kain och Abel sätts färdigt i mallen. Register, fackgranskare och bildkällor på plats."],
+["Hösten 2027","Volym I på svenska till julhandeln, genom Kulturkanons kanaler."],
+["Oktober 2027","Bokmässan i Frankfurt med den svenska boken och ett engelskt provhäfte. Mål: samtryck på spanska, franska, italienska och polska."],
+["Våren 2028","Volym II på svenska till påsk. Kickstarter för den engelska kassetten."],
+["Hösten 2028","Engelska utgåvan levereras och läggs in hos Amazon i USA och Storbritannien. Första samtrycket i samma tryckning."],
+["2029","Tysk utgåva i egen regi eller som samtryck, beroende på buden från Frankfurt."]
+];
+
+const BESLUT = [
+"Var ligger tryckeriet, och vad kostar en volym per exemplar vid 3 000 och 5 000 exemplar?",
+"Versalraden på helsidesbilden: behålls den på öppna bilder, eller flyttas den alltid till textsidan?",
+"Italienska originalverk: ansöka om tillstånd för ett fåtal, eller välja alternativ utanför Italien?",
+"Skriftlig bekräftelse från Bibelsällskapet att 1917 års text och apokryferna från 1921 är fria.",
+"Trycklicens för typsnitten i alla språkutgåvor.",
+"Engelsk bibeltext: King James med brittiskt tillstånd, eller American Standard 1901?",
+"Fackgranskare: vilken exeget och vilken konstvetare?",
+"Hur delar vi arbetet mellan oss, och vem skriver vilka delar?"
+];
+
+// Bildkarta: berättelse-uppslag → fil på Wikimedia Commons (tre tecken katalog + filnamn), eller = följt av hel adress.
+// Framtagen 20 december 2026 genom sökning på Commons och kontroll av att varje bild laddas.
+const IMG = (function (rader) {
+  var m = {};
+  rader.trim().split("\n").forEach(function (r) { var i = r.indexOf("\t"); m[r.slice(0, i)] = r.slice(i + 1); });
+  return m;
+})(`
+1-1	aacEurope_a_Prophecy_copy_K_plate_01.jpg
+1-2	55bMichelangelo_-_Creation_of_Adam_(cropped).jpg
+1-3	228Jan_Brueghel_(I)_-_Garden_of_Eden_-_WGA03559.jpg
+2-1	aabAlbrecht_Dürer,_Adam_and_Eve,_1504,_Engraving.jpg
+2-2	bbdLucas_Cranach_d.Ä._-_Adam_und_Eva_(Courtauld_Institute_of_Art).jpg
+2-3	=https://upload.wikimedia.org/wikipedia/commons/3/37/Masaccio-TheExpulsionOfAdamAndEveFromEden-Restoration.jpg
+3-1	550Ghent_Altarpiece_Google_Art_Project.jpg
+3-2	551Peter_Paul_Rubens_-_Cain_slaying_Abel_(Courtauld_Institute).jpg
+3-3	cc9The_Body_of_Abel_Found_by_Adam_and_Eve_by_William_Blake_c1826_Tate.jpg
+4-1	dd1Jan_Brueghel_the_Elder_-_The_Entry_of_the_Animals_into_Noah's_Ark_-_Google_Art_Project.jpg
+4-2	448Sistine_Chapel_ceiling_-_Deluge_(5387917576).jpg
+4-3	330Noah's_Ark_by_Edward_Hicks,_1846_(Philadelphia_museum_of_art).jpg
+5-1	ffcPieter_Bruegel_the_Elder_-_The_Tower_of_Babel_(Vienna)_-_Google_Art_Project_-_edited.jpg
+5-2	33aPieter_Bruegel_the_Elder_-_The_Tower_of_Babel_(Rotterdam)_-_Google_Art_Project_-_edited.jpg
+5-3	77eConfusion_of_Tongues_(89393754).jpg
+6-1	00bAngelsatmamre-trinity-rublev-1410.jpg
+6-2	ddcRembrandt_van_Rijn,_Abraham_Entertaining_the_Angels,_1656,_NGA_9956.jpg
+6-3	11dAbraham_y_los_tres_ángeles.jpg
+7-1	335Hagar_in_the_Wilderness_MET_DT2013.jpg
+7-2	bb6Abraham_Casting_Out_Hagar_and_Ishmael_MET_DP814516.jpg
+7-3	664Guercino_Abramo_ripudia_Agar.jpg
+8-1	ee1John_Martin_-_Sodom_and_Gomorrah.jpg
+8-2	88aAlbrecht_Dürer_-_Lot_und_seine_Töchter_(NGA).jpg
+8-3	009The_Burning_of_Sodom_(formerly_"The_Destruction_of_Sodom")_MET_DT2014.jpg
+9-1	660Sacrifice_of_Isaac-Caravaggio_(Uffizi).jpg
+9-2	bb1Rembrandt_van_Rijn,_Abraham's_Sacrifice,_1655,_NGA_9957.jpg
+9-3	668Lorenzo_Ghiberti,_The_Sacrifice_of_Isaac,1401-2,_Florence,_Bargello.jpg
+10-1	556La_vision_après_le_sermon_(Paul_Gauguin).jpg
+10-2	77fRembrandt_-_Jacob_Wrestling_with_the_Angel_-_Google_Art_Project.jpg
+10-3	eeaBlake_jacobsladder.jpg
+11-1	cc9Diego_Velázquez_065.jpg
+11-2	aa2Rembrandt_-_Jacob_Blessing_the_Children_of_Joseph_-_WGA19117.jpg
+11-3	cc0Jacopo_Pontormo_-_Joseph_in_Egypt_-_WGA18079.jpg
+12-1	666Moisés_salvado_de_las_aguas_(El_Veronés).jpg
+12-2	44aTriptyque_du_Buisson_ardent_(1475-1476).JPG
+12-3	998Sir_Lawrence_Alma-Tadema_-_The_finding_of_Moses.jpg
+13-1	ff3Joseph_Mallord_William_Turner_-_The_Fifth_Plague_of_Egypt_-_Google_Art_Project.jpg
+13-2	88aMartin,_John_-_The_Seventh_Plague_-_1823.jpg
+13-3	551Poussin-CrossingOfTheRedSea.jpg
+14-1	44aRembrandt_Harmensz._van_Rijn_079.jpg
+14-2	116Nicolas_Poussin_-_The_Adoration_of_the_Golden_Calf_-_WGA18293.jpg
+14-3	559Michelangelo's_Moses_(Rome).jpg
+15-1	339La_Manne_-_Nicolas_Poussin_-_Musée_du_Louvre_Peintures_INV_7275.jpg
+15-2	ee8Peter_Paul_Rubens_-_The_Brazen_Serpent.jpg
+15-3	775Signorelli,_Luca_-_Moses's_Testament_and_Death_-_1481-82.jpg
+16-1	222Jean_Fouquet._La_Prise_de_Jéricho_par_Josué_(enluminure,_détails).jpg
+16-2	aa4Tissot_Drawing_183_The_seven_trumpets_of_Jericho_(Joshua_6_13)_for_Brunoff_174_Les_trompettes_de_Jéricho.jpg
+16-3	eed046.The_Walls_of_Jericho_Fall_Down.jpg
+17-1	661Giaele_e_Sisara_(ca.1620)_-_Artemisia_Gentileschi_(Museum_of_Fine_Arts,_Budapest).jpg
+17-2	=https://upload.wikimedia.org/wikipedia/commons/4/4e/Rembrandt_-_Jael_and_Sisera%2C_WA1950.51.jpg
+17-3	440053.Deborah_Praises_Jael.jpg
+18-1	880Samson_and_Delilah_by_Rubens.jpg
+18-2	11fThe_Blinding_of_Samson_(SM_1383).png
+18-3	99cLovis_Corinth_-_Der_geblendete_Simson_-_Google_Art_Project.jpg
+19-1	aa8Nicolas_Poussin_-_L'Été_ou_Ruth_et_Booz.jpg
+19-2	116HarvestersRestingRuthBoazMillet.jpg
+19-3	dd21795-William-Blake-Naomi-entreating-Ruth-Orpah.jpg
+20-1	77dErnst_Josephson._-_David_och_Saul.JPG
+20-2	cc8Saul_and_David_by_Rembrandt_Mauritshuis_621.jpg
+20-3	441Salvator_Rosa_-_The_Shade_of_Samuel_Appears_to_Saul_-_WGA20058.jpg
+21-1	778David_con_la_cabeza_de_Goliat_(Caravaggio).jpg
+21-2	ff6David_with_the_Head_of_Goliath-Caravaggio_(1610).jpg
+21-3	ff7Donatello,_David,_bronze,_1435-40,_Florence,_Bargello,_detail.jpg
+22-1	22cRembrandt_Harmensz._van_Rijn_016.jpg
+22-2	663Massys,_Jan_-_David_et_Bethsabée,_1562,_INV_1446_;_MN_85.jpg
+22-3	11dNathan_Admonishing_David_MET_DP800564.jpg
+23-1	772Utrecht104.jpg
+23-2	fffLuttrellPsalterFol202vGeoffLutrellMounted.jpg
+23-3	776Anatomical_Man.jpg
+24-1	556Le_Jugement_de_Salomon_-_1649_-_Nicolas_Poussin_-_Louvre_-_INV_7277_;_MR_2316_(2).jpg
+24-2	881Claude_Lorrain_008.jpg
+24-3	221Piero_della_Francesca_-_2a._Procession_of_the_Queen_of_Sheba_-_WGA17488.jpg
+25-1	eedDante_gabriel_rossetti,_l'amata_(la_sposa),_1865-66FXD.jpg
+25-2	882Gustave_Moreau_-_Song_of_Songs_(Cantique_des_Cantiques)_-_Google_Art_Project.jpg
+25-3	44dGod_the_Geometer.jpg
+26-1	ff7Pieter_Claesz_-_Vanitas_Still_Life_-_943_-_Mauritshuis.jpg
+26-2	ddfHarmen_Steenwijck_-_Vanitas_Still-Life_-_WGA21768.jpg
+26-3	aaeStillLifeWithASkull.jpg
+27-1	116Blake_Job_Evil_Dreams_Detail_bb421_1_13-12_ps_300.jpg
+27-2	335Georges_de_La_Tour_044.jpg
+27-3	77aLéon_Bonnat_-_Job.jpg
+28-2	777Dieric_Bouts_-_Altaarstuk_van_het_Heilig_Sacrament.jpg
+28-3	cc9Giuseppe_Angeli,_Elijah_Taken_Up_in_a_Chariot_of_Fire,_c._1740-1755,_NGA_41685.jpg
+29-1	44bEdward_Hicks,_Peaceable_Kingdom,_c._1834,_NGA_59908.jpg
+29-2	eecJesaja_(Michelangelo).jpg
+29-3	=https://upload.wikimedia.org/wikipedia/commons/2/2a/Raffaello%2C_profeta_isaia.jpg
+30-1	223Rembrandt_Harmensz._van_Rijn_-_Jeremia_treurend_over_de_verwoesting_van_Jeruzalem_-_Google_Art_Project.jpg
+30-2	dd9Jews_Mourning_in_Exile_-_Eduard_Bendemann_-_Wallraf-Richartz-Museum_&_Fondation_Corboud-6071_(without_frame).jpg
+30-3	88fTissot_The_Flight_of_the_Prisoners.jpg
+31-1	11eRaphael_-_Ezekiel's_Vision.jpg
+31-2	774The_Vision_of_The_Valley_of_The_Dry_Bones.jpg
+31-3	ddeWilliam_Blake_Ezekiel's_Vision_ca_1803-5_Boston_Museum.jpg
+32-1	00eRembrandt-Belsazar.jpg
+32-2	225Sir_Peter_Paul_Rubens_-_Daniel_in_the_Lions'_Den_-_Google_Art_Project.jpg
+32-3	dd3Briton_Riviere_-_Daniel's_Answer_to_the_King_(Manchester_Art_Gallery).jpg
+33-1	444Pieter_Lastman_-_Jonah_and_the_Whale_-_Google_Art_Project.jpg
+33-2	ffaJan_Brueghel_the_Elder-Jonas_entsteigt_dem_Rachen_des_Walfisches.JPG
+33-3	=https://upload.wikimedia.org/wikipedia/commons/d/d0/Prophet_Jonah.jpg
+34-1	bbfGentileschi,_Artemisia_-_Esther_before_Ahasuerus_-_c._1628–1635.jpg
+34-2	ff4Rembrandt_Harmensz_van_Rijn_-_Ahasuerus,_Haman_and_Esther_-_Google_Art_Project.jpg
+34-3	775Aert_de_Gelder_-_Esther_and_Mordecai_293673.jpg
+35-1	55aJohn_Singer_Sargent_-_Frieze_of_the_Prophets_-_37.45_-_Museum_of_Fine_Arts.jpg
+35-2	ccf136.The_Prophet_Amos.jpg
+35-3	11dSistine_Chapel_ceiling_02_(brightened).jpg
+36-1	ee2Judith_1_(cropped).jpg
+36-2	bb7Judit_decapitando_a_Holofernes,_por_Artemisia_Gentileschi.jpg
+36-3	77fLucas_Cranach_the_Elder_-_Judith_with_the_Head_of_Holofernes_-_Google_Art_Project.jpg
+37-1	115Workshop_of_Andrea_del_Verrocchio._Tobias_and_the_Angel._33x26cm._1470-75._NG_London.jpg
+37-2	112Jacopo_Robusti,_called_Tintoretto_-_Susanna_and_the_Elders_-_Google_Art_Project.jpg
+37-3	bb9Rembrandt_Harmensz._van_Rijn_154.jpg
+38-1	ffbAnnunciation_-_Jan_van_Eyck_-_1434_-_NG_Wash_DC.jpg
+38-2	ffbLa_Anunciación_(Fra_Angelico-Prado).jpg
+38-3	008Dante_Gabriel_Rossetti_-_Ecce_Ancilla_Domini!_-_Google_Art_Project.jpg
+39-1	664Geertgen_tot_Sint_Jans,_The_Nativity_at_Night,_c_1490.jpg
+39-2	88aEl_Greco_(Domenikos_Theotokopoulos)_-_The_Adoration_of_the_Shepherds_(ca._1605–10)_-_Metropolitan_Museum_of_Art.jpg
+39-3	55bL'adoration_des_bergers.jpg
+40-1	bbeAnbetung_der_Könige_(Bruegel,_1564)_–_cropped.jpg
+40-2	557The_Adoration_of_the_Magi_MET_DT3.jpg
+40-3	553Rembrandt_van_Rijn,_Landscape_with_the_Rest_on_the_Flight_into_Egypt.jpg
+41-1	882Rembrandt_-_Simeon_in_the_Temple_DSC6899.jpg
+41-2	bb9Het_loflied_van_Simeon,_Rembrandt_van_Rijn,_1631,_Mauritshuis,_The_Hague.jpg
+41-3	664Albrecht_Dürer_-_Jesus_among_the_Doctors_-_Google_Art_Project.jpg
+42-1	55aPiero_della_Francesca_-_Baptism_of_Christ_-_WGA17595.jpg
+42-2	77aSalome_with_the_Head_of_John_the_Baptist-Caravaggio_(1610).jpg
+42-3	=https://upload.wikimedia.org/wikipedia/commons/3/3c/Aubrey_Beardsley_-_The_Climax.jpg
+43-1	337Duccio_-_The_Temptation_on_the_Mount.jpg
+43-2	117Christ_in_the_Wilderness_-_Ivan_Kramskoy_-_Google_Cultural_Institute.jpg
+43-3	00d05_Tentaciones_de_Cristo_(Botticelli).jpg
+44-1	ee6Duccio_di_Buoninsegna,_The_Calling_of_the_Apostles_Peter_and_Andrew,_1308-1311,_NGA_282.jpg
+44-2	559Caravaggio_—_The_Calling_of_Saint_Matthew.jpg
+44-3	cccRaphael_-_The_Miraculous_Draft_of_Fishes_-_Google_Art_Project.jpg
+45-1	996Bloch-SermonOnTheMount.jpg
+45-2	996Lorrain,_Claude_-_The_Sermon_on_the_Mount_(Frick_Collection;_c._1656).jpg
+45-3	55eFra_Angelico,_Sermon_on_the_Mount,_1446-43;_Convent_of_San_Marco,_Florence.jpg
+46-1	ee0Paolo_Veronese_008.jpg
+46-2	ff3Rembrandt_Christ_in_the_Storm_on_the_Lake_of_Galilee.jpg
+46-3	cc3Eugène_Delacroix_-_Christ_on_the_Sea_of_Galilee_-_Google_Art_Project_(27796212).jpg
+47-1	bb1Vincent_van_Gogh_-_The_Good_Samaritan,_1890_-_Google_Art_Project.jpg
+47-2	55cB090_Rembrandt,_state_4_of_4.jpg
+47-3	11aJacopo_Bassano_-_The_Good_Samaritan_-_Google_Art_Project.jpg
+48-1	993Rembrandt_Harmensz_van_Rijn_-_Return_of_the_Prodigal_Son_-_Google_Art_Project.jpg
+48-2	11dReturn_of_the_Prodigal_Son_1667-1670_Murillo.jpg
+48-3	229Rembrandt_van_Rijn,_Return_of_the_Prodigal_Son,_1636,_NGA_857.jpg
+49-1	ee8Cristo_en_casa_de_Marta_y_María,_by_Diego_Velázquez.jpg
+49-2	44fJohannes_(Jan)_Vermeer_-_Christ_in_the_House_of_Martha_and_Mary_-_Google_Art_Project.jpg
+49-3	773The_Penitent_Magdalen_MET_DT7252.jpg
+50-1	999Pieter_Bruegel_the_Elder_-_Christ_and_the_Woman_Taken_in_Adultery_-_WGA03469.jpg
+50-2	44aRembrandt_Christ_and_the_Woman_Taken_in_Adultery.jpg
+50-3	116Christ_and_the_Adulteress_MET_DP280360.jpg
+51-1	ff4Sebastiano_del_Piombo,_The_Raising_of_Lazarus.jpg
+51-2	66aDe_opwekking_van_Lazarus_(naar_Rembrandt)_-_s0169V1962_-_Van_Gogh_Museum.jpg
+51-3	bb5The_Raising_of_Lazarus,_small_plate_MET_MM10463.jpg
+52-1	bbbEl_Greco_13.jpg
+52-2	112Giotto_di_Bondone_-_No._26_Scenes_from_the_Life_of_Christ_-_10._Entry_into_Jerusalem_-_WGA09206.jpg
+52-3	885Christ's_Entry_into_Brussels_in_1889.jpg
+53-1	448The_Last_Supper_-_Leonardo_Da_Vinci_-_High_Resolution_32x16.jpg
+53-2	777Dieric_Bouts_-_Altaarstuk_van_het_Heilig_Sacrament.jpg
+54-1	aa3Mantegna,_Andrea_-_Agony_in_the_Garden_-_National_Gallery,_London.jpg
+54-2	eefGiotto_-_Scrovegni_-_-31-_-_Kiss_of_Judas.jpg
+54-3	009Caravaggio_-_The_Taking_of_Christ_restored.jpg
+55-1	aa8Rembrandt_Harmensz._van_Rijn_012.jpg
+55-2	11bGerrit_van_Honthorst_-_The_Denial_of_St._Peter_-_71.78_-_Minneapolis_Institute_of_Arts.jpg
+55-3	=https://upload.wikimedia.org/wikipedia/commons/f/fe/%27The_Denial_of_Peter%27_by_Carl_Heinrich_Bloch.jpg
+56-1	881Ecce_Homo_(SM_1577).png
+56-2	33eMunkacsy_Mihaly_Christ_before_Pilate.jpg
+56-3	cc6What_is_truth.jpg
+57-1	ee2Isenheim_Altarpiece_-_In_situ_(cropped).jpg
+57-2	dd7Cristo_crucificado.jpg
+57-3	881Rembrandt_The_Three_Crosses_1653.jpg
+58-1	ff2The_Body_of_the_Dead_Christ_in_the_Tomb_(Holbein_der_Jüngere)_Basel.jpg
+58-2	55aEl_Descendimiento,_by_Rogier_van_der_Weyden,_from_Prado_in_Google_Earth.jpg
+58-3	ff4The_dead_Christ_and_three_mourners,_by_Andrea_Mantegna.jpg
+59-1	=https://upload.wikimedia.org/wikipedia/commons/c/c2/Resurrection.JPG
+59-2	553Titian_-_Noli_me_Tangere_-_Google_Art_Project.jpg
+59-3	77eDisciples_running_by_EB.jpg
+60-1	44d1602-3_Caravaggio,Supper_at_Emmaus_National_Gallery,_London.jpg
+60-2	66cDer_ungläubige_Thomas_-_Michelangelo_Merisi,_named_Caravaggio.jpg
+60-3	998Rembrandt_The_Supper_at_Emmaus.jpg
+61-1	dd3Pentecostés_(El_Greco,_c._1600)_Prado.jpg
+61-2	667Rembrandt_The_Ascension_1636_Oil_on_canvas_Alte_Pinakothek_Munich_Germany.jpg
+61-3	77eGiotto._Pentecost._1320-25_National_Gallery,_London..jpg
+62-1	447Pieter_Bruegel_d._Ä._019.jpg
+62-2	667Conversion_on_the_Way_to_Damascus-Caravaggio_(c.1600-1).jpg
+62-3	775Rembrandt-Lapidation-Saint-Étienne-MBA-Lyon.jpg
+63-1	ee7Raphael_-_St_Paul_Preaching_at_Athens_c.1515-6.jpg
+63-2	aa9Saint_Paul,_Rembrandt_van_Rijn_(and_Workshop?),_c._1657.jpg
+63-3	55dSt._Paul_in_Prison_by_Rembrandt_-_Staatsgalerie_-_Stuttgart_-_Germany_2017.jpg
+64-1	aacAnn_Arbor,_University_of_Michigan_P.Mich.inv._6238_(Papyrus_46)_fol._142r_-_2_Corinthians_11,33-12,9.jpg
+64-2	33cRembrandt_Harmensz._van_Rijn_-_Zelfportret_als_de_apostel_Paulus_-_Google_Art_Project.jpg
+64-3	220Valentin_de_Boulogne_-_Saint_Paul_Writing_His_Epistles_-_BF.1991.4_-_Museum_of_Fine_Arts.jpg
+65-1	bb4Entrega_de_las_llaves_a_San_Pedro_(Perugino).jpg
+65-2	bb3The_Tribute_Money_by_Masaccio.jpg
+65-3	ffa13_Estancia_de_Heliodoro_(Liberación_de_San_Pedro).jpg
+66-1	770Albrecht_Dürer,_The_Four_Horsemen,_1498,_NGA_142352.jpg
+66-2	667William_Blake_-_The_Great_Red_Dragon_and_the_Woman_Clothed_with_the_Sun_-_Google_Art_Project.jpg
+66-3	44aTapisserie_de_l'apocalypse.jpg
+67-1	cc9Das_Jüngste_Gericht_(Memling).jpg
+67-2	118Last_Judgement_(Michelangelo).jpg
+67-3	119Ghent_Altarpiece_-_Adoration_of_the_Mystic_Lamb.jpg
+`);
+function bildUrl(nyckel, bredd) {
+  var c = IMG[nyckel];
+  if (!c) return "";
+  if (c.charAt(0) === "=") return c.slice(1);
+  var f = encodeURIComponent(c.slice(3));
+  return "https://thumb.wikimedia.org/wikipedia/commons/thumb/" + c.charAt(0) + "/" + c.slice(1, 3) + "/" + f + "/" + bredd + "px-" + f;
+}
+function bildSida(nyckel) {
+  var c = IMG[nyckel];
+  if (!c) return "";
+  var namn = c.charAt(0) === "=" ? decodeURIComponent(c.slice(c.lastIndexOf("/") + 1)) : c.slice(3);
+  return "https://commons.wikimedia.org/wiki/File:" + encodeURIComponent(namn);
+}
+
+// Tillägg 20 december 2026, kväll: kontrollerade citat, öppna alternativ, hänvisningar, svenska spår, omvägning.
+
+// Citat kontrollerade mot en digital utgåva av 1917 års text (getbible.net, "Swedish (1917)").
+// [nr, citat, ställe]
+var CITAT = [
+[1,"Och Gud sade: »Varde ljus»; och det vart ljus.","1 Mos 1:3"],
+[2,"Ty du är stoft, och till stoft skall du åter varda.","1 Mos 3:19"],
+[3,"»Jag vet icke; skall jag taga vara på min broder?»","1 Mos 4:9"],
+[4,"Min båge sätter jag i skyn; den skall vara tecknet till förbundet mellan mig och jorden.","1 Mos 9:13"],
+[5,"»Kom, låt oss bygga en stad åt oss och ett torn vars spets räcker upp i himmelen, och så göra oss ett namn.»","1 Mos 11:4"],
+[6,"»Gå ut ur ditt land och från din släkt och från din faders hus, bort till det land som jag skall visa dig.»","1 Mos 12:1"],
+[7,"»Du är Seendets Gud.»","1 Mos 16:13"],
+[8,"Och Lots hustru, som följde efter honom, såg sig tillbaka; då blev hon en saltstod.","1 Mos 19:26"],
+[9,"»Gud utser nog åt sig fåret till brännoffret, min son.»","1 Mos 22:8"],
+[10,"»Jag släpper dig icke, med mindre du välsignar mig.»","1 Mos 32:26"],
+[11,"I tänkten ont mot mig, men Gud har tänkt det till godo.","1 Mos 50:20"],
+[12,"»Jag är den jag är.»","2 Mos 3:14"],
+[13,"»Släpp mitt folk, så att de kunna hålla högtid åt mig i öknen.»","2 Mos 5:1"],
+[14,"Du skall inga andra gudar hava jämte mig.","2 Mos 20:3"],
+[15,"Hör, Israel! HERREN, vår Gud, HERREN är en.","5 Mos 6:4"],
+[16,"Då föllo murarna på stället, och folket drog över dem in i staden.","Jos 6:20"],
+[17,"Upp, upp, Debora! Upp, upp, sjung din sång!","Dom 5:12"],
+[18,"»Må jag nu själv dö med filistéerna.»","Dom 16:30"],
+[19,"Ty dit du går vill ock jag gå, och där du stannar vill ock jag stanna. Ditt folk är mitt folk, och din Gud är min Gud.","Rut 1:16"],
+[20,"Nej, lydnad är bättre än offer, och hörsamhet bättre än det feta av vädurar.","1 Sam 15:22"],
+[21,"»Du kommer mot mig med svärd och spjut och lans, men jag kommer mot dig i HERREN Sebaots namn.»","1 Sam 17:45"],
+[22,"»Du är den mannen.»","2 Sam 12:7"],
+[23,"HERREN är min herde, mig skall intet fattas.","Ps 23:1"],
+[24,"»Hör mig, herre; given henne det levande barnet; döden det icke.»","1 Kon 3:26"],
+[25,"Ty kärleken är stark såsom döden.","HV 8:6"],
+[26,"Fåfängligheters fåfänglighet! säger Predikaren. Fåfängligheters fåfänglighet! Allt är fåfänglighet!","Pred 1:2"],
+[27,"HERREN gav, och HERREN tog. Lovat vare HERRENS namn!","Job 1:21"],
+[28,"Efter elden kom ljudet av en sakta susning.","1 Kon 19:12"],
+[29,"Då skola de smida sina svärd till plogbillar och sina spjut till vingårdsknivar.","Jes 2:4"],
+[30,"Vid Babels floder, där sutto vi och gräto, när vi tänkte på Sion.","Ps 137:1"],
+[31,"»Du människobarn, kunna väl dessa ben åter bliva levande?»","Hes 37:3"],
+[32,"Mene mene tekel u-farsin.","Dan 5:25"],
+[33,"Och jag skulle icke ömka mig över Nineve, den stora staden?","Jona 4:11"],
+[34,"Vem vet om du icke just för en sådan tid som denna har kommit till konungslig värdighet?","Est 4:14"],
+[35,"Men må rätten flöda fram såsom vatten, och rättfärdigheten lik en bäck som aldrig sinar.","Amos 5:24"],
+[38,"»Se, jag är Herrens tjänarinna; ske mig såsom du har sagt.»","Luk 1:38"],
+[39,"Och det hände sig vid den tiden att från kejsar Augustus utgick ett påbud att hela världen skulle skattskrivas.","Luk 2:1"],
+[40,"Vi hava nämligen sett hans stjärna i östern och hava kommit för att giva honom vår hyllning.","Matt 2:2"],
+[41,"»Herre, nu låter du din tjänare fara hädan i frid, efter ditt ord.»","Luk 2:29"],
+[42,"Bereden vägen för Herren, gören stigarna jämna för honom.","Matt 3:3"],
+[43,"Människan skall leva icke allenast av bröd, utan av allt det som utgår av Guds mun.","Matt 4:4"],
+[44,"»Följen mig så skall jag göra eder till människofiskare.»","Matt 4:19"],
+[45,"Saliga äro de som äro fattiga i anden, ty dem hör himmelriket till.","Matt 5:3"],
+[46,"»Tig, var stilla.»","Mark 4:39"],
+[47,"»Gå du och gör sammalunda.»","Luk 10:37"],
+[48,"Ty denne min son var död, men har fått liv igen; han var förlorad men är återfunnen.","Luk 15:24"],
+[49,"Maria har utvalt den goda delen, och den skall icke tagas ifrån henne.","Luk 10:42"],
+[50,"»Den av eder som är utan synd, han kaste första stenen på henne.»","Joh 8:7"],
+[51,"»Jag är uppståndelsen och livet.»","Joh 11:25"],
+[52,"»Så given då kejsaren vad kejsaren tillhör, och Gud vad Gud tillhör.»","Matt 22:21"],
+[53,"»Tagen och äten; detta är min lekamen.»","Matt 26:26"],
+[54,"Anden är villig, men köttet är svagt.","Matt 26:41"],
+[55,"Och han gick ut och grät bitterligen.","Luk 22:62"],
+[56,"»Vad är sanning?»","Joh 18:38"],
+[57,"»Fader, förlåt dem; ty de veta icke vad de göra.»","Luk 23:34"],
+[58,"»Det är fullbordat.»","Joh 19:30"],
+[59,"Han är icke här, ty han är uppstånden, såsom han hade förutsagt.","Matt 28:6"],
+[60,"Saliga äro de som icke se och dock tro.","Joh 20:29"],
+[61,"Och de blevo alla uppfyllda av helig ande och begynte tala andra tungomål.","Apg 2:4"],
+[62,"»Saul, Saul, varför förföljer du mig?»","Apg 9:4"],
+[63,"Ty i honom är det som vi leva och röra oss och äro till.","Apg 17:28"],
+[64,"Så bliva de då beståndande, tron, hoppet, kärleken, dessa tre; men störst bland dem är kärleken.","1 Kor 13:13"],
+[65,"Du är Petrus; och på denna klippa skall jag bygga min församling.","Matt 16:18"],
+[66,"Då fick jag se en blekgul häst; och mannen som satt på den, hans namn var Döden.","Upp 6:8"],
+[67,"Jag är A och O, den förste och den siste, begynnelsen och änden.","Upp 22:13"]
+];
+var KONTROLLERADE = {};
+CITAT.forEach(function (c) { var s = S[c[0] - 1]; s[4] = c[1]; s[5] = c[2]; KONTROLLERADE[c[0]] = 1; });
+
+// Öppet alternativ till huvudverket, i samlingar med fri tryckfil enligt museets policy. Bekräftas per verk.
+// nr: [konstnär, titel, datering och ägare]
+var ALT = {
+3:["Albrecht Dürer","Kain dödar Abel","träsnitt 1511, National Gallery of Art"],
+11:["Rembrandts verkstad","Josef anklagas av Potifars hustru","1655, National Gallery of Art"],
+12:["Sébastien Bourdon","Mose upphittas","ca 1655–60, National Gallery of Art"],
+14:["Lucas van Leyden","Dansen kring guldkalven","ca 1530, Rijksmuseum"],
+15:["Bacchiacca","Mannaregnet","1540–55, National Gallery of Art"],
+18:["Jan Lievens","Simson och Delila","ca 1630, Rijksmuseum"],
+21:["Andrea del Castagno","David med Goljats huvud","ca 1450–55, National Gallery of Art"],
+22:["Rembrandt","Batsebas toalett","1643, Metropolitan Museum"],
+33:["Okänd, Mindre Asien","Jona kastas upp, marmor","ca 280–290, Cleveland Museum of Art"],
+39:["Giorgione","Herdarnas tillbedjan","1505–10, National Gallery of Art"],
+40:["Sandro Botticelli","Konungarnas tillbedjan","ca 1478–82, National Gallery of Art"],
+42:["Andrea Solario","Salome med Johannes Döparens huvud","ca 1507–09, Metropolitan Museum"],
+43:["Juan de Flandes","Kristi frestelse","ca 1500–04, National Gallery of Art"],
+45:["Jan Brueghel d.ä.","Bergspredikan","1598, Getty"],
+46:["Mästaren över de katolska kungarna","Bröllopet i Kana","ca 1495–97, National Gallery of Art"],
+51:["Rembrandt","Lasarus uppväckande","ca 1630–32, Los Angeles County Museum of Art"],
+53:["Ugolino da Siena","Nattvarden","ca 1325–30, Metropolitan Museum"],
+54:["Benvenuto di Giovanni","Getsemane","troligen 1491, National Gallery of Art"],
+57:["Matthias Grünewald","Den lilla korsfästelsen","ca 1511–20, National Gallery of Art"],
+59:["Pietro Perugino","Uppståndelsen","ca 1502, Metropolitan Museum"],
+60:["Diego Velázquez","Måltiden i Emmaus","1622–23, Metropolitan Museum"],
+62:["Tintoretto","Pauli omvändelse","ca 1544, National Gallery of Art"],
+65:["Lorenzo Monaco","Kristus ger nycklarna till Petrus","ca 1395–1400, National Gallery of Art"],
+67:["Jan van Eyck","Korsfästelsen och Yttersta domen","ca 1440–41, Metropolitan Museum"]
+};
+
+// Se även: förslag till hänvisning till det andra testamentet. nr: [nr, skäl]
+var SEAVEN = {
+1:[67,"En ny himmel och en ny jord"],2:[43,"Frestelsen, den här gången avvisad"],3:[47,"Vem är min broder"],4:[42,"Vattnet och duvan"],5:[61,"Språken som skiljer och förenar"],
+6:[65,"Ett nytt namn och ett löfte"],7:[49,"Kvinnan som blir sedd"],8:[67,"Domen över staden"],9:[57,"Sonen som bär veden"],10:[44,"Stegen till himlen i Joh 1:51"],11:[54,"Såld för silver av de sina"],
+12:[40,"Barnet som undkommer kungens mord"],13:[53,"Påskmåltiden"],14:[45,"Lagen från berget"],15:[46,"Bröd i ödemarken"],
+16:[47,"Vägen ned till Jeriko"],17:[38,"Lovsång av en kvinna"],18:[38,"Ett barn utlovat av en ängel"],19:[39,"Betlehem och Davids släkt"],
+20:[62,"Saul och Saulus"],21:[52,"Davids son rider in"],22:[50,"Äktenskapsbrott och dom"],23:[57,"Psalm 22 på korset"],24:[40,"Gåvor från fjärran land"],25:[59,"Mötet i trädgården"],26:[45,"Samla inte skatter"],27:[58,"Den rättfärdiges lidande"],
+28:[42,"Elia som återkommer"],29:[39,"Ett barn varder oss fött"],30:[52,"Templet och rövarkulan"],31:[51,"De döda får liv"],32:[66,"Synerna om de sista tiderna"],33:[59,"Jonas tecken: tre dagar"],34:[42,"Gästabudet och löftet om halva riket"],35:[67,"Det ni har gjort mot de minsta"],
+36:[42,"Ett huvud på ett fat"],37:[60,"Följeslagaren på vägen"],
+38:[20,"Hannas lovsång"],39:[19,"Betlehem"],40:[12,"Barnamordet i Egypten"],41:[20,"Barnet Samuel i helgedomen"],
+42:[28,"Elia"],43:[15,"Fyrtio år, fyrtio dagar"],44:[10,"Jakobs stege"],45:[14,"Sinai"],46:[15,"Mannat"],47:[3,"Skall jag taga vara på min broder"],48:[10,"Brodern som springer emot"],49:[19,"Rut och Noomi"],50:[22,"David och Batseba"],51:[31,"De torra benen"],
+52:[30,"Jeremia i templet"],53:[13,"Uttåget ur Egypten"],54:[11,"Josef säljs av bröderna"],55:[22,"Davids ånger"],56:[24,"Domaren och sanningen"],57:[9,"Isaks offer"],58:[27,"Job"],59:[33,"Jona"],
+60:[37,"Tobias och ängeln"],61:[5,"Babels torn"],62:[20,"Kung Saul"],63:[33,"Profeten som sänds till främlingarna"],64:[25,"Höga visan"],65:[6,"Abram blir Abraham"],66:[32,"Daniels syner"],67:[1,"Skapelsen"]
+};
+
+// Svenska spår, med källa där uppgiften är kontrollerad i dag.
+var SVENSKA = [
+["Albertus Pictor","Täby kyrka och Härkeberga kyrka, 1480-tal","Albertus Pictor målade efter Biblia pauperum, där varje scen ur Nya testamentet ställs bredvid förebilder ur det Gamla. Det är samma grepp som bokens »Se även». I Härkeberga finns bland annat Eva som plockar frukten och Noas hån, i Täby Adam och Eva och Salomo med Batseba.","2, 4, 24 och hänvisningarna","Kyrkorum: eget eller licensierat foto","https://www.svenskakyrkan.se/taby/kalkmalningar-av-albertus-pictor"],
+["Heliga Birgitta","Uppenbarelserna, 1370-tal","Birgittas syn av födelsen, med barnet som ligger på marken och lyser, ändrade hur födelsen målades i hela Europa. Geertgen tot Sint Jans nattbild bygger på den.","39","Text fri","https://www.nationalgallery.org.uk/paintings/geertgen-tot-sint-jans-the-nativity-at-night"],
+["Dalmålningar","Leksand och Rättvik, 1700- och 1800-tal","Dalmålarna tog över kyrkmålarnas bibelmotiv och flyttade in dem i stugorna. Dalarnas museum publicerar bonadsmålningar på DigitaltMuseum med licensen CC BY, som tillåter tryck med erkännande.","28, 46 med flera","CC BY hos Dalarnas museum","https://digitaltmuseum.se/0210211679769/bonadsmalning"],
+["Bonadsmåleri","Södra Sverige, 1700- och 1800-tal","Bröllopet i Kana är en av bonadsmålarnas vanligaste bibelbilder, efter träsnitt i Figurbibeln från 1739.","46","Att inventera","https://journals.lub.lu.se/rig/article/download/10491/9489/25407"],
+["Nationalmuseum","Rembrandt och Josephson","Rembrandts sista målning, Simeon i templet, och Ernst Josephsons David och Saul finns i Stockholm och i museets öppna bildbank. Uppgiften är ur minnet och ska bekräftas.","20, 41","Öppen bildbank",""],
+["Bibeln som föremål","Silverbibeln, Gustav Vasas bibel, Codex Aureus","Tre föremål till inledningen: de gotiska evangelierna i Uppsala, den första hela bibeln på svenska 1541 och guldboken på Kungliga biblioteket. Uppgifterna är ur minnet och ska bekräftas.","Inledningen","Bibliotekens bildbanker",""]
+];
+
+// Förslag till omvägning av urvalet. Numreringen ändras först när förslagen är beslutade.
+var OMV = [
+["Lägg till Kvinnan vid brunnen (Joh 4)","Volym II saknar en berättelse där en kvinna för samtalet. Slå samman Frestelsen i öknen med Johannes Döparen, så blir antalet oförändrat."],
+["Dela Psaltaren i två","Lovsången och herdepsalmen (Ps 23, 139) för sig, klagan och bot (Ps 22, 51, 137) för sig. Psaltaren är den bibelbok som har satt flest spår i musik och språk. Slå samman Hesekiel med Jeremia och exilen."],
+["Hanna, Samuel och Saul","Lyft in Hanna i rubriken och i berättelsen. Hennes lovsång är förebilden till Marias."],
+["Fler kvinnor i persongalleriet","11 av 42 personer är kvinnor. Rebecka, Rakel och Lea, Hanna, Elisabet och Marta finns redan i berättelserna och kan få egna rutor."],
+["Behåll 37 och 30","Gamla testamentet är ungefär tre fjärdedelar av Bibelns text. Fördelningen 37 mot 30 ger redan Nya testamentet mer utrymme per sida text."]
+];
+
+// Realistiskt grundläge för räknemodellen: mittvärden i bedömningen 20 december.
+var EX_BAS = [3000, 4000, 1500, 1500, 2000, 1500, 1500, 1200, 1200, 1500, 1100]; // summa 20 000 per volym
+SPRAK.forEach(function (r, i) { if (EX_BAS[i]) r[4] = EX_BAS[i]; });
+
+// Bilder till de öppna alternativen (sökta på Commons och kontrollerade att de laddas, 20 december).
+(function (rader) { rader.trim().split("\n").forEach(function (r) { var i = r.indexOf("\t"); IMG[r.slice(0, i)] = r.slice(i + 1); }); })(`
+3-A	99eAlbrecht_Dürer,_Cain_Killing_Abel,_1511,_NGA_6789.jpg
+11-A	22bRembrandt_Workshop,_Joseph_Accused_by_Potiphar's_Wife,_1655,_NGA_86.jpg
+12-A	668Sébastien_Bourdon,_The_Finding_of_Moses,_c._1655-1660,_NGA_46164.jpg
+14-A	bb6De_dans_om_het_gouden_kalf_Rijksmuseum_SK-A-3841.jpeg
+15-A	dd4Bacchiacca,_The_Gathering_of_Manna,_1540-1555,_NGA_41614.jpg
+18-A	33aSimson_en_Delila_Rijksmuseum_SK-A-1627.jpeg
+21-A	99eAndrea_del_Castagno,_David_with_the_Head_of_Goliath,_c._1450-1455,_NGA_1145.jpg
+22-A	ff0The_Toilet_of_Bathsheba_MET_DP145915.jpg
+33-A	eebJonah_Cast_Up,_280-290_CE,_marble,_late_Roman,_Asia_Minor,_Cleveland_Museum_of_Art.jpg
+39-A	eeaGiorgione_-_Adoration_of_the_Shepherds_-_National_Gallery_of_Art.jpg
+40-A	dd2Sandro_Botticelli,_The_Adoration_of_the_Magi,_c._1478-1482,_NGA_24.jpg
+42-A	bb6Andrea_Solario_-_Salome_with_the_Head_of_St_John_the_Baptist_-_Metropolitan_Museum_of_Art.jpg
+43-A	ee1Juan_de_Flandes,_The_Temptation_of_Christ,_c._1500-1504,_NGA_50726.jpg
+45-A	11eJan_Brueghel_the_Elder_-_The_Sermon_on_the_Mount_-_Google_Art_Project.jpg
+46-A	66dMaster_of_the_Catholic_Kings,_The_Marriage_at_Cana,_c._1495-1497,_NGA_41655.jpg
+51-A	aa3Rembrandt_Harmensz._van_Rijn_-_The_Raising_of_Lazarus_-_Google_Art_Project.jpg
+53-A	77cUgolino_da_siena,_ultima_cena,_1330-35_ca..JPG
+54-A	660Benvenuto_di_Giovanni,_The_Agony_in_the_Garden,_probably_1491,_NGA_460.jpg
+57-A	884Matthias_Grünewald,_The_Small_Crucifixion,_c._1511-1520,_NGA_46118.jpg
+59-A	886Perugino,_resurrezione,_forse_predella_della_pala_chigi_a_siena,_1502_ca..JPG
+60-A	112The_Supper_at_Emmaus_MET_DP120945.jpg
+62-A	44aJacopo_Tintoretto,_The_Conversion_of_Saint_Paul,_c._1544,_NGA_46142.jpg
+65-A	003Lorenzo_Monaco,_Christ_Giving_the_Keys_to_Saint_Peter,_c._1395-1400,_NGA_45750.jpg
+67-A	77cJan_van_Eyck_-_Diptych_-_Crop.jpg
+`);
+
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"); };
+  var KOD = { O: "Öppen", L: "Licens", IT: "Italien", F: "Foto krävs", X: "Skyddad" };
+  var KODTXT = { O: "Öppen bildbank med tryckfil", L: "Licens och avgift hos museet", IT: "Italienskt tillstånd krävs", F: "Eget eller licensierat foto krävs", X: "Ännu skyddad, fri från 2027" };
+  var kr = function (n) { return Math.round(n).toLocaleString("sv-SE").replace(/\u00a0/g, " ") + " kr"; };
+  var vol = function (s) { return s[1] <= 7 ? 1 : 2; };
+
+  /* ---------- bilder: fasta adresser till Wikimedia Commons (se IMG) ---------- */
+  function initials(w) { return w[0] === "Okänd" ? w[1] : w[0]; }
+  /* fyller ett .pic-element med verkets bild eller en platshållare */
+  function fill(el, w, nyckel, bredd) {
+    el.innerHTML = '<span class="ph">' + esc(initials(w)) + "</span>";
+    if (w[3] === "X") { el.innerHTML = '<span class="ph">Bild från 2027</span>'; return; }
+    var u = bildUrl(nyckel, bredd || 500);
+    if (!u) return;
+    var im = new Image(); im.alt = w[0] + ", " + w[1]; im.referrerPolicy = "no-referrer";
+    im.onload = function () { el.innerHTML = ""; el.appendChild(im); };
+    im.src = u;
+  }
+  var io = "IntersectionObserver" in window ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); e.target._load(); } });
+  }, { rootMargin: "300px" }) : null;
+  function lazy(el, fn) { el._load = fn; if (io) io.observe(el); else fn(); }
+
+  /* ---------- nyckeltal ---------- */
+  var alla = []; S.forEach(function (s) { s[7].forEach(function (w) { alla.push(w); }); });
+  var antal = {}; alla.forEach(function (w) { antal[w[3]] = (antal[w[3]] || 0) + 1; });
+  $("stats").innerHTML = [[S.length, "berättelser"], [alla.length, "konstverk"], [PERSONER.length, "personer"], [SPRAK.length, "marknader"]]
+    .map(function (x) { return '<div class="stat"><b>' + x[0] + "</b><span>" + x[1] + "</span></div>"; }).join("");
+
+  /* ---------- berättelserna ---------- */
+  var fVol = 0, fDel = 0, fQ = "";
+  function chips() {
+    var h = '<button type="button" class="chip" aria-pressed="' + (fDel === 0) + '" data-d="0">Alla delar</button>';
+    Object.keys(DELAR).forEach(function (d) {
+      d = +d; if (fVol === 1 && d > 7) return; if (fVol === 2 && d < 8) return;
+      h += '<button type="button" class="chip" aria-pressed="' + (fDel === d) + '" data-d="' + d + '">' + d + ". " + esc(DELAR[d]) + "</button>";
+    });
+    $("delChips").innerHTML = h;
+  }
+  function grid() {
+    var q = fQ.toLowerCase(), g = $("grid"); g.innerHTML = "";
+    var list = S.filter(function (s) {
+      if (fVol && vol(s) !== fVol) return false;
+      if (fDel && s[1] !== fDel) return false;
+      if (!q) return true;
+      return (s[2] + " " + s[3] + " " + s[6] + " " + s[7].map(function (w) { return w[0] + " " + w[1] + " " + w[2]; }).join(" ")).toLowerCase().indexOf(q) > -1;
+    });
+    $("antal").textContent = list.length + " av " + S.length;
+    list.forEach(function (s) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "nr";
+      b.innerHTML = '<span class="tab"></span><span class="n">' + s[0] + '</span><span class="pic"></span><span class="body"><h4>' + esc(s[2]) + '</h4><span class="st">' + esc(s[3]) + '</span><span class="del">' + esc(s[7][0][0] + ", " + s[7][0][1]) + "</span><span>" +
+        s[7].map(function (w) { return '<span class="badge b-' + w[3] + '" title="' + esc(KODTXT[w[3]]) + '">' + KOD[w[3]] + "</span>"; }).join(" ") + "</span></span>";
+      b.addEventListener("click", function () { visa(s[0]); });
+      g.appendChild(b);
+      var pic = b.querySelector(".pic"); pic.innerHTML = '<span class="ph">' + esc(initials(s[7][0])) + "</span>";
+      lazy(pic, function () { fill(pic, s[7][0], s[0] + "-1", 500); });
+    });
+  }
+  function seg(id, attr, fn) {
+    $(id).addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b) return;
+      Array.prototype.forEach.call($(id).querySelectorAll("button"), function (x) { x.setAttribute("aria-pressed", x === b); });
+      fn(b.getAttribute(attr));
+    });
+  }
+  seg("volSeg", "data-v", function (v) { fVol = +v; fDel = 0; chips(); grid(); });
+  $("delChips").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; fDel = +b.getAttribute("data-d"); chips(); grid(); });
+  $("q").addEventListener("input", function (e) { fQ = e.target.value.trim(); grid(); });
+  chips(); grid();
+
+  /* ---------- detaljvy ---------- */
+  var dlg = $("dlg"), UPP = ["Uppslag 1 · Berättelsen", "Uppslag 2 · Ögonblicket", "Uppslag 3 · Efterklangen"];
+  function visa(nr) {
+    var s = S[nr - 1], pers = PERSONER.filter(function (p) { return nrIn(p[4], nr); });
+    var h = '<span class="tab"></span><span class="nl">Nummer</span><span class="n">' + nr + '</span><button type="button" class="x" aria-label="Stäng">×</button>' +
+      '<header><span class="label">Volym ' + (vol(s) === 1 ? "I" : "II") + " · Del " + s[1] + " · " + esc(DELAR[s[1]]) + '</span><h3 id="dT">' + esc(s[2]) + '</h3><span class="muted">' + esc(s[3]) + "</span></header>";
+    h += s[4] ? "<blockquote>" + esc(s[4]) + "<small>" + esc(s[5]) + " · 1917 års översättning · " + (KONTROLLERADE[nr] ? "kontrollerat mot digital utgåva 20 dec" : "ej kontrollerat, apokryferna saknas i källan") + "</small></blockquote>"
+      : '<blockquote style="font-size:1.2rem" class="muted">Citat ur ' + esc(s[5]) + " hämtas ordagrant ur 1917 års text.</blockquote>";
+    h += '<div class="verk">' + s[7].map(function (w, i) {
+      var sok = encodeURIComponent(w[0] + " " + w[1]);
+      return '<figure><div class="pic" data-i="' + i + '"></div><figcaption><span class="u">' + UPP[i] + "</span><b>" + esc(w[1]) + "</b><span>" + esc(w[0]) + '</span><span class="small muted">' + esc(w[2]) + '</span><span><span class="badge b-' + w[3] + '">' + KOD[w[3]] + '</span> <span class="small muted">' + KODTXT[w[3]] + '</span></span><span class="links"><a href="' + (bildSida(nr + "-" + (i + 1)) || "https://en.wikipedia.org/w/index.php?search=" + encodeURIComponent(w[4] || w[0] + " " + w[1])) + '" target="_blank" rel="noopener">' + (bildSida(nr + "-" + (i + 1)) ? "Bilden på Commons" : "Sök på Wikipedia") + '</a><a href="https://en.wikipedia.org/w/index.php?search=' + encodeURIComponent(w[4] || w[0] + " " + w[1]) + '" target="_blank" rel="noopener">Wikipedia</a><a href="https://commons.wikimedia.org/w/index.php?search=' + sok + '&title=Special:MediaSearch&type=image" target="_blank" rel="noopener">Wikimedia Commons</a><a href="https://www.google.com/search?q=' + encodeURIComponent(w[0] + " " + w[1] + " " + w[2].split(",").pop()) + '" target="_blank" rel="noopener">Hos ägaren</a></span></figcaption></figure>';
+    }).join("") + "</div>";
+    var al = ALT[nr];
+    if (al) h += '<div class="alt"><div class="pic" data-alt="1"></div><div><h5>Öppet alternativ till huvudverket</h5><p><b>' + esc(al[1]) + "</b><br>" + esc(al[0]) + '<br><span class="small muted">' + esc(al[2]) + '</span></p><p class="small muted">Samlingen släpper sina bilder av fria verk utan avgift. Att just det här verket ingår bekräftas på museets sida innan det läggs in i boken.</p><p class="links"><a href="' + bildSida(nr + "-A") + '" target="_blank" rel="noopener">Bilden på Commons</a><a href="https://www.google.com/search?q=' + encodeURIComponent(al[0] + " " + al[1] + " " + al[2].split(",").pop()) + '" target="_blank" rel="noopener">Hos ägaren</a></p></div></div>';
+    h += '<div class="kv"><div><h5>Efterklang</h5><p>' + esc(s[6]) + "</p></div>";
+    var sa = SEAVEN[nr];
+    if (sa) h += '<div><h5>Se även · förslag</h5><p><button type="button" class="lank" data-nr="' + sa[0] + '">' + sa[0] + " " + esc(S[sa[0] - 1][2]) + "</button><br>" + esc(sa[1]) + ".</p></div>";
+    if (pers.length) h += "<div><h5>Centrala personer</h5>" + pers.map(function (p) { return "<p><i>" + esc(p[0]) + ": " + esc(p[1].charAt(0).toLowerCase() + p[1].slice(1)) + ".</i> " + esc(p[3]) + ".</p>"; }).join("") + "</div>";
+    h += "</div>";
+    $("dBody").innerHTML = h;
+    Array.prototype.forEach.call($("dBody").querySelectorAll(".pic"), function (el) {
+      if (el.getAttribute("data-alt")) { fill(el, ALT[nr], nr + "-A", 500); return; }
+      var i = +el.getAttribute("data-i");
+      fill(el, s[7][i], nr + "-" + (i + 1), 960);
+    });
+    var lk = $("dBody").querySelector(".lank"); if (lk) lk.addEventListener("click", function () { visa(+lk.getAttribute("data-nr")); });
+    $("dBody").querySelector(".x").addEventListener("click", function () { dlg.close(); });
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
+    dlg.scrollTop = 0;
+  }
+  dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+  /* "12–15" och "6, 8, 9" → träffar numret? */
+  function nrIn(str, nr) {
+    return str.split(",").some(function (part) {
+      var m = part.trim().split("–"); return m.length === 2 ? nr >= +m[0] && nr <= +m[1] : +m[0] === nr;
+    });
+  }
+
+  /* ---------- uppslagsmallen ---------- */
+  var spNr = 3, spU = 0;
+  $("spSel").innerHTML = S.map(function (s) { return '<option value="' + s[0] + '"' + (s[0] === 3 ? " selected" : "") + ">" + s[0] + ". " + esc(s[2]) + "</option>"; }).join("");
+  var sk = function (n) { var h = '<div class="sk">'; for (var i = 0; i < n; i++) h += "<i></i>"; return h + "</div>"; };
+  function spread() {
+    var s = S[spNr - 1], w = s[7][spU], el = $("spread"), fot = '<div class="fot"><span>' + esc(DELAR[s[1]]) + "</span><span>" + (16 + (spNr - 1) * 6 + spU * 2) + "</span></div>";
+    var pers = PERSONER.filter(function (p) { return nrIn(p[4], spNr); }).slice(0, 4);
+    var bildsida = function (cls) { return '<div class="pg ' + cls + '"><span class="pic" style="display:contents"></span></div>'; };
+    var h;
+    if (spU === 0) {
+      h = '<div class="pg"><span class="qt"></span><span class="pl">NUMMER</span><span class="pn">' + spNr + "</span><h4>" + esc(s[2]) + '</h4><p class="av">' + esc(s[3]) + '</p><p class="ing">' + esc(s[2].toUpperCase()) + " i tre till fyra rader: vad som händer, var det står och varför berättelsen har levt vidare.</p>" +
+        '<div class="sp"><div><h6>BERÄTTELSEN</h6>' + sk(9) + sk(7) + "</div><div><h6>CENTRALA PERSONER</h6>" +
+        (pers.length ? pers.map(function (p) { return '<p style="margin-bottom:.7em"><i>' + esc(p[0]) + ": " + esc(p[1].toLowerCase()) + ".</i><br>" + esc(p[2]) + ".</p>"; }).join("") : sk(6)) + "</div></div>" + fot + "</div>" + bildsida("bild");
+    } else if (spU === 1) {
+      h = bildsida("bild") + '<div class="pg"><p class="cit">' + (s[4] ? "”" + esc(s[4]) + "”" : "Citatet ur " + esc(s[5])) + '</p><div class="sp"><div><h6>BETYDELSE OCH TOLKNING</h6>' + sk(10) + sk(8) + "</div><div><h6>&nbsp;</h6>" + sk(9) + sk(7) + "</div></div>" + fot + "</div>";
+    } else {
+      h = '<div class="pg"><div class="sp" style="margin-top:8%"><div><h6>ORDEN</h6><p style="margin-bottom:1em">' + esc(s[6]) + "</p>" + sk(4) + "</div><div><h6>I KONST, MUSIK OCH FILM</h6>" + sk(9) + '<p style="margin-top:1em"><i>Se även</i> ' + (SEAVEN[spNr] ? SEAVEN[spNr][0] + " " + esc(S[SEAVEN[spNr][0] - 1][2]) : "") + ".</p></div></div>" + fot + "</div>" + bildsida("luft");
+    }
+    el.innerHTML = h;
+    var slot = el.querySelector(".pic"), host = slot.parentNode;
+    var u = w[3] === "X" ? "" : bildUrl(spNr + "-" + (spU + 1), 960);
+    host.innerHTML = '<span class="ph" style="color:#D9BE83">' + esc(w[0]) + "<br>" + esc(w[1]) + "</span>";
+    if (u) { var im = new Image(); im.alt = w[0] + ", " + w[1]; im.referrerPolicy = "no-referrer"; im.onload = function () { host.innerHTML = ""; host.appendChild(im); }; im.src = u; }
+  }
+  $("spSel").addEventListener("change", function (e) { spNr = +e.target.value; spread(); });
+  seg("spSeg", "data-u", function (u) { spU = +u; spread(); });
+  lazy($("spread"), spread);
+
+  /* ---------- personer ---------- */
+  var fT = "";
+  function personer() {
+    var el = $("pers"); el.innerHTML = "";
+    PERSONER.filter(function (p) { return !fT || p[5] === fT; }).forEach(function (p) {
+      var d = document.createElement("div"); d.className = "per";
+      d.innerHTML = "<b>" + esc(p[0]) + '</b><span class="r">' + esc(p[1]) + "</span><span>" + esc(p[2]) + '</span><span class="m">Avgörande ögonblick: ' + esc(p[3].charAt(0).toLowerCase() + p[3].slice(1)) + '</span><button type="button">Berättelse ' + esc(p[4]) + "</button>";
+      d.querySelector("button").addEventListener("click", function () { visa(parseInt(p[4], 10)); });
+      el.appendChild(d);
+    });
+  }
+  seg("perSeg", "data-t", function (t) { fT = t; personer(); });
+  personer();
+
+  /* ---------- tabeller ---------- */
+  function tabell(id, head, rows) {
+    $(id).innerHTML = "<table><tr>" + head.map(function (h) { return "<th>" + h + "</th>"; }).join("") + "</tr>" +
+      rows.map(function (r) { return "<tr>" + r.map(function (c, i) { return "<td>" + (i === 0 ? "<i>" + esc(c) + "</i>" : esc(c)) + "</td>"; }).join("") + "</tr>"; }).join("") + "</table>";
+  }
+  tabell("tMusik", ["Verk", "Tonsättare, år", "Berättelse", "Fritt bildföremål"], MUSIK);
+  tabell("tFilm", ["Film", "År, regi", "Berättelse", "Stillbild i boken"], FILM);
+  tabell("tLitt", ["Verk", "Författare", "Berättelse", "Status"], LITT);
+  $("tSprak").innerHTML = "<table><tr><th>Utgåva</th><th>Marknader</th><th>Modell</th><th>Fri bibeltext att bekräfta</th><th>Väg in</th><th>Prio</th></tr>" +
+    SPRAK.map(function (r) { return "<tr><td><b>" + esc(r[0]) + "</b></td><td>" + esc(r[1]) + "</td><td>" + esc(r[2]) + "</td><td>" + esc(r[8]) + "</td><td>" + esc(r[9]) + '</td><td class="num">' + r[10] + "</td></tr>"; }).join("") + "</table>";
+
+  /* ---------- rättigheter ---------- */
+  var FARG = { O: "#2F6B45", L: "#A8873F", IT: "#9B4A1E", F: "#8C8580", X: "#211A1B" }, ordn = ["O", "L", "IT", "F", "X"];
+  $("rStack").innerHTML = ordn.map(function (k) { return antal[k] ? '<span style="width:' + (100 * antal[k] / alla.length) + "%;background:" + FARG[k] + '" title="' + KOD[k] + ": " + antal[k] + '"></span>' : ""; }).join("");
+  $("rLegend").innerHTML = ordn.map(function (k) { return antal[k] ? '<span><span class="badge b-' + k + '">' + KOD[k] + "</span> " + antal[k] + " verk · " + KODTXT[k].toLowerCase() + "</span>" : ""; }).join("");
+  var huvud = S.filter(function (s) { return s[7][0][3] === "O"; }).length;
+  $("rText").textContent = Math.round(100 * (antal.O || 0) / alla.length) + " % av verken finns i öppna bildbanker i dag, och " + huvud + " av " + S.length + " huvudverk på uppslag 1. Målet för en bok på flera språk är minst 60 % öppna bilder och ett öppet huvudverk i varje berättelse. " + Object.keys(ALT).length + " berättelser har nu ett öppet alternativ till huvudverket, så att " + (huvud + Object.keys(ALT).filter(function (k) { return S[k - 1][7][0][3] !== "O"; }).length) + " av " + S.length + " kan öppnas med en fri bild. Alternativen syns i varje berättelses detaljvy. Öppet alternativ saknas ännu för: " + S.filter(function (s) { return s[7][0][3] !== "O" && !ALT[s[0]]; }).map(function (s) { return s[0] + " " + s[2]; }).join(", ") + ".";
+
+  /* ---------- svenska spår och urval ---------- */
+  $("svenska").innerHTML = SVENSKA.map(function (r) { return '<div class="box"><span class="label">' + esc(r[1]) + "</span><h3>" + esc(r[0]) + "</h3><p>" + esc(r[2]) + '</p><p class="small muted" style="margin-top:8px">Berättelse: ' + esc(r[3]) + " · " + esc(r[4]) + (r[5] ? ' · <a href="' + r[5] + '" target="_blank" rel="noopener">källa</a>' : " · källa saknas") + "</p></div>"; }).join("");
+  $("omv").innerHTML = OMV.map(function (r) { return "<li><b>" + esc(r[0]) + ".</b> " + esc(r[1]) + "</li>"; }).join("");
+
+  /* ---------- tidplan och beslut ---------- */
+  $("tl").innerHTML = TIDPLAN.map(function (t) { return "<div><b>" + esc(t[0]) + "</b>" + esc(t[1]) + "</div>"; }).join("");
+  $("check").innerHTML = BESLUT.map(function (b) { return '<li><label><input type="checkbox"><span>' + esc(b) + "</span></label></li>"; }).join("");
+
+  /* ---------- markera aktiv sektion i menyn ---------- */
+  if (io) {
+    var links = {}; Array.prototype.forEach.call($("nav").querySelectorAll("a"), function (a) { links[a.getAttribute("href").slice(1)] = a; });
+    var spy = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { for (var k in links) links[k].classList.toggle("on", k === e.target.id); } });
+    }, { rootMargin: "-40% 0px -55% 0px" });
+    Array.prototype.forEach.call(document.querySelectorAll("section[id]"), function (s) { spy.observe(s); });
+  }
+})();
+
+</script>
+</body>
+</html>
