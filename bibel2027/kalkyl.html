@@ -1053,6 +1053,22 @@ SPRAK.forEach(function (r, i) { if (EX_BAS[i]) r[4] = EX_BAS[i]; });
 // Rättelser efter kontroll mot Wikidata 20 december: [nyckel, fält (0 konstnär, 2 datering och ägare), nytt värde]
 [["1-3",2,"1612, Galleria Doria Pamphilj, Rom"],["1-3",3,"IT"],["5-2",2,"ca 1568, Boijmans Van Beuningen"],["27-3",2,"1880, Musée d'Orsay, deponerad i Musée Bonnat-Helleu, Bayonne"],["34-3",2,"1685, RISD Museum, Providence"],["35-1",2,"1892, Museum of Fine Arts, Boston (version av frisen i Boston Public Library)"]].forEach(function (r) { var k = r[0].split("-"); S[k[0] - 1][7][k[1] - 1][r[1]] = r[2]; });
 
+// Inventarienummer enligt Wikidata, 20 december. Bekräftas mot museets sida före tryck.
+var INV = {}; "1-1=1859,0625.72;1-3=FC 341;2-1=1967.33;2-2=P.1947.LF.77;3-2=P.1978.PG.353;4-1=92.PB.82;5-1=GG_1026;5-2=2443 (OK);6-3=P002464;7-1=38.64;7-3=322;8-1=TWCMS : C6975;8-3=29.100.18;9-1=4659;10-1=NG 1643;10-2=828;10-3=1949,1112.2;11-2=249;11-3=NG1131;12-1=P000502;13-1=55.24;13-2=60.1157;14-1=811;15-2=NG59;17-1=75.11;18-1=NG6461;18-2=1383;18-3=A III 668;19-1=INV 7304;19-2=06.2421;20-1=NM 1805;20-2=621;20-3=INV 584;21-1=P000065;21-2=455;22-1=MI 957;23-3=Ms.65, f.14v;24-1=INV 7277;24-2=NG14;25-2=oharamus007;26-1=943;26-2=NG1256;26-3=LM 10.572;27-2=LI 86;27-3=RF 487;28-2=S/58/B;28-3=1952.5.70;29-1=1980.62.15;30-1=SK-A-3276;31-1=174;31-3=90.108;32-1=NG6350;32-2=1965.13.1;33-2=1887;34-1=69.281;34-2=297;34-3=17.138;35-1=37.45;36-1=4737;36-2=1567;36-3=GG_858;37-1=NG781;37-2=GG_1530;37-3=SK-A-4717;38-1=1937.1.39;38-3=N01210;39-1=NG4081;39-2=05.42;39-3=RF 2555;40-1=NG3556;40-2=11.126.1;40-3=NGI.215;41-1=NM 4567;41-2=145;41-3=134 (1934.38);42-1=NG665;42-2=NG6389;43-1=1927.1.35;43-2=651;46-1=INV 142;46-2=P21s24;46-3=37.186;47-3=NG277;48-1=ГЭ-742;48-2=1948.12.1;49-1=NG1375;49-2=NG 1670;49-3=1978.517;50-1=P.1978.PG.48;50-2=NG45;50-3=1982.60.35;51-1=NG1;51-2=s0169V1962;52-1=1957.14.4;52-3=87.PA.96;53-2=S/58/B;54-1=NG1417;54-3=L.14702;55-1=SK-A-3137;55-2=71.78;56-1=1577;56-2=FK4812;57-2=P001167;58-2=P002825;58-3=352;59-2=NG270;60-1=NG172;60-2=GK I 5438;60-3=INV 1739;61-1=P000828;61-2=398;61-3=NG5360;62-1=GG_3690;62-3=A 2735;63-2=1942.9.59;63-3=746;64-2=SK-A-4050;64-3=BF.1991.4;66-1=DN 1233/184 (PK);66-2=1943.3.8999;3-A=1943.3.3671;11-A=1937.1.79;12-A=1961.9.65;14-A=SK-A-3841;18-A=SK-A-1627;21-A=1942.9.8;22-A=14.40.651;39-A=1939.1.289;40-A=1937.1.22;42-A=32.100.81;43-A=1967.7.1;45-A=84.PC.71;51-A=M.72.67.2;53-A=1975.1.7;57-A=1961.9.19;60-A=14.40.631;62-A=1961.9.43;67-A=33.92ab".split(";").forEach(function (r) { var i = r.indexOf("="); INV[r.slice(0, i)] = r.slice(i + 1); });
+
+// Tidplan enligt beslut 20 december: volym I tryckfärdig första kvartalet 2027, ute till skolavslutningen i Stockholm.
+TIDPLAN.length = 0;
+[["December 2026","Ton och form väljs. Förfrågan till tryckeriet med leveransdatum. Exeget och konstvetare bokas."],
+ ["Januari 2027","Volym I skrivs: 37 berättelser, omkring nio i veckan. Bildfiler och rättigheter klaras parallellt, öppna bilder först."],
+ ["Februari 2027","Fackgranskning och sättning del för del. Foto i Täby och Härkeberga."],
+ ["Mars 2027","Korrektur, register och omslag. Tryckfiler lämnas senast vecka 12."],
+ ["April–maj 2027","Tryck, bindning och frakt."],
+ ["Juni 2027","Volym I ute till skolavslutningen i Stockholm. Vårterminen slutar omkring den 11 juni. Datumet bekräftas hos staden."],
+ ["Hösten 2027","Volym II skrivs och sätts. Bokmässan i Frankfurt i oktober med volym I och ett engelskt provhäfte."],
+ ["2028","Volym II på svenska. Engelsk utgåva och första samtrycket."]
+].forEach(function (r) { TIDPLAN.push(r); });
+BESLUT.push("Volym II: till julhandeln 2027 eller till påsk 2028?", "Quiz: bara på webben bakom en QR-kod, eller också tryckt i boken med facit?");
+
 (function () {
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
