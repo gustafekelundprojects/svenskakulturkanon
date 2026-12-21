@@ -59,6 +59,8 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid 
     <div class="seg"><button class="btn" type="button" data-s="G">Gustaf</button><button class="btn" type="button" data-s="A">Agneta</button></div>
     <label>Antal böcker</label>
     <div class="step"><button class="btn" type="button" id="minus" aria-label="Färre">−</button><output id="antalv">1</output><button class="btn" type="button" id="plus" aria-label="Fler">+</button></div>
+    <label>Pris</label>
+    <div class="seg"><button class="btn" type="button" data-p="450">Vänpris 450 kr</button><button class="btn" type="button" data-p="599">Fullpris 599 kr</button></div>
     <div class="grid2">
       <div><label for="pris">Pris per bok, kr</label><input id="pris" type="number" inputmode="numeric" min="0" value="450"></div>
       <div><label for="betalsatt">Betalsätt</label><select id="betalsatt"><option>Swish</option><option>Kontant</option></select></div>
@@ -183,6 +185,7 @@ function belopp(){const p=Math.max(0,+$('pris').value||0);return{a:antal,p,t:ant
 let qrKey='';
 function rita(){
   document.querySelectorAll('[data-s]').forEach(b=>b.classList.toggle('on',b.dataset.s===saljare));
+  document.querySelectorAll('[data-p]').forEach(b=>b.classList.toggle('on',+b.dataset.p===+$('pris').value));
   const b=belopp();$('antalv').textContent=antal;$('summa').textContent=kr(b.t);$('barsum').textContent=kr(b.t);
   $('momsrad').textContent='varav moms 6 %: '+kr2(moms(b.t));
   const nr=nastaNr(),msg='Kulturkanon '+nr,sw=(inst.swnr||'').replace(/\D/g,''),swish=$('betalsatt').value==='Swish';
@@ -231,7 +234,8 @@ $('minus').addEventListener('click',()=>{antal=Math.max(1,antal-1);rita()});
 $('plus').addEventListener('click',()=>{antal=Math.min(50,antal+1);rita()});
 document.querySelectorAll('[data-s]').forEach(b=>b.addEventListener('click',()=>{saljare=b.dataset.s;LS.set('saljare',saljare);rita()}));
 ['pris','betalsatt'].forEach(id=>$(id).addEventListener('input',rita));
-$('ny').addEventListener('click',()=>{['namn','epost','mobil','ref'].forEach(id=>$(id).value='');antal=1;$('klart').hidden=true;aktuellt=null;rita();window.scrollTo({top:0,behavior:'smooth'})});
+document.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>{$('pris').value=b.dataset.p;rita()}));
+$('ny').addEventListener('click',()=>{['namn','epost','mobil','ref'].forEach(id=>$(id).value='');antal=1;$('pris').value=450;$('klart').hidden=true;aktuellt=null;rita();window.scrollTo({top:0,behavior:'smooth'})});
 $('kopiera').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(kvittoText(aktuellt));$('actmsg').textContent='Kvittotexten är kopierad. Klistra in den i ett sms eller mejl.'}catch(e){$('actmsg').textContent='Kopieringen nekades av webbläsaren.'}});
 ['mejla','sms'].forEach(id=>$(id).addEventListener('click',e=>{if($(id).getAttribute('href')==='#'){e.preventDefault();$('actmsg').textContent=id==='mejla'?'Ange köparens e-post först.':'Ange köparens mobilnummer först.'}}));
 
