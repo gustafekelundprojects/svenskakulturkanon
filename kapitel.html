@@ -1,0 +1,966 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>BIBELN 2027 – provkapitel i nio former</title>
+<style>
+@font-face{font-family:"Cormorant Garamond";font-weight:400;font-display:swap;src:url("/font-cg-400.woff2") format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-weight:500;font-display:swap;src:url("/font-cg-500.woff2") format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-weight:600;font-display:swap;src:url("/font-cg-600.woff2") format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-style:italic;font-weight:400;font-display:swap;src:url("/font-cg-400-i.woff2") format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-style:italic;font-weight:500;font-display:swap;src:url("/font-cg-500-i.woff2") format("woff2")}
+@font-face{font-family:"EB Garamond";font-weight:400;font-display:swap;src:url("/font-eb-400.woff2") format("woff2")}
+@font-face{font-family:"EB Garamond";font-weight:500;font-display:swap;src:url("/font-eb-500.woff2") format("woff2")}
+@font-face{font-family:"EB Garamond";font-weight:600;font-display:swap;src:url("/font-eb-600.woff2") format("woff2")}
+@font-face{font-family:"EB Garamond";font-style:italic;font-weight:400;font-display:swap;src:url("/font-eb-400-i.woff2") format("woff2")}
+:root{--paper:#F3F1ED;--sheet:#FBFAF7;--ink:#211A1B;--ink-2:#6A605E;--rule:#DAD5CC;--tint:#ECE5DB;--wine:#6B1D2A;--gold:#A8873F;--gold-ink:#7C6122;
+  --fd:"Cormorant Garamond",Georgia,serif;--fb:"EB Garamond",Garamond,Georgia,serif;color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fb);font-size:19px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:18px}
+h1,h2,h3,h4{font-family:var(--fd);font-weight:500;margin:0;line-height:1.06;text-wrap:balance}
+p{margin:0 0 .8em}
+p:last-child{margin-bottom:0}
+a{color:var(--wine)}
+img{display:block;max-width:100%}
+.label{font-weight:600;font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:var(--wine)}
+header.site{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 93%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+header.site .wrap{display:flex;gap:10px 22px;align-items:center;justify-content:space-between;flex-wrap:wrap;min-height:60px;padding-block:8px}
+.brand{font-family:var(--fd);font-size:1.25rem;letter-spacing:.26em;text-transform:uppercase;color:var(--gold-ink);text-decoration:none;font-weight:600}
+.val{display:flex;gap:6px;flex-wrap:wrap}
+.val button{font:inherit;font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;background:transparent;border:1px solid var(--wine);color:var(--wine);padding:8px 12px;cursor:pointer}
+.val button[aria-pressed="true"]{background:var(--wine);color:#F6EFE6}
+.intro{padding:46px 0 30px;display:grid;gap:14px;max-width:48em}
+.intro h1{font-size:clamp(2.2rem,5vw,3.6rem);text-transform:uppercase;letter-spacing:.04em;color:var(--wine)}
+.tw{overflow-x:auto;border:1px solid var(--rule);background:var(--sheet);margin:8px 0 40px}
+table{border-collapse:collapse;width:100%;font-size:.93rem;line-height:1.4}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--rule)}
+th{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);background:var(--paper)}
+tr:last-child td{border-bottom:0}
+.kap{display:none;padding-bottom:70px}
+.kap.on{display:block}
+.kaphead{display:flex;gap:10px 26px;align-items:baseline;flex-wrap:wrap;margin:0 0 18px;padding-top:6px}
+.kaphead h2{font-size:1.9rem;color:var(--wine)}
+.kaphead span{color:var(--ink-2);font-style:italic}
+.upp{display:grid;grid-template-columns:1fr 1fr;background:var(--sheet);border:1px solid var(--rule);box-shadow:0 30px 50px -36px rgba(30,10,14,.55);margin-bottom:26px;position:relative}
+.upp>*{min-width:0}
+@media (max-width:860px){.upp{grid-template-columns:1fr}}
+.sida{padding:clamp(22px,4.4vw,58px);position:relative}
+.bild{padding:0;background:#1b1516;min-height:420px;position:relative}
+.pic{position:absolute;inset:0;display:grid;place-items:center;color:#D9BE83;font-family:var(--fd);letter-spacing:.14em;text-transform:uppercase;text-align:center;padding:20px;font-size:1.1rem}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.luft{display:grid;place-items:center;padding:clamp(22px,5vw,64px);background:var(--sheet);min-height:420px}
+.luft .ram{position:relative;width:100%;aspect-ratio:4/5;max-width:440px;background:#1b1516;box-shadow:0 0 0 1px var(--rule)}
+.luft .pic img{object-fit:contain}
+.bt{font-size:.8rem;font-style:italic;color:var(--ink-2);margin-top:14px;line-height:1.4}
+.fot{display:flex;justify-content:space-between;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-2);margin-top:30px}
+h5{margin:1.3em 0 .25em;font-family:var(--fb);font-size:.8rem;letter-spacing:.08em;font-weight:700}
+h5:first-child{margin-top:0}
+.sp2{columns:2;column-gap:34px}
+.sp2 h5{break-after:avoid}
+@media (max-width:560px){.sp2{columns:1}}
+.kontroll{background:var(--sheet);border:1px solid var(--rule);border-left:3px solid var(--gold);padding:18px 22px;font-size:.9rem;line-height:1.5}
+.kontroll h4{font-family:var(--fb);font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;margin-bottom:8px;color:var(--wine)}
+.kontroll ul{margin:0 0 12px;padding-left:1.1em}
+.kontroll b{font-weight:600}
+
+/* A. KANON – Kulturkanons form */
+.dA .qt{position:absolute;left:-70px;top:-70px;width:180px;height:180px;border-radius:50%;background:var(--paper)}
+.dA .nl{position:absolute;left:22px;top:12px;font-size:.6rem;letter-spacing:.22em;color:var(--ink-2)}
+.dA .pn{position:absolute;left:22px;top:26px;font-family:var(--fd);font-size:3.6rem;line-height:1;color:var(--wine)}
+.dA h3{text-align:center;font-size:clamp(2rem,4.2vw,3.1rem);text-transform:uppercase;letter-spacing:.05em;color:var(--wine);margin-top:44px}
+.dA .av{text-align:center;color:var(--wine);margin:.2em 0 1.4em}
+.dA .ing{font-style:italic;font-size:1.06rem;margin-bottom:1.6em}
+.dA .txt{font-size:.93rem;line-height:1.5;text-align:justify;hyphens:auto}
+.dA .cit{font-family:var(--fd);font-style:italic;font-size:clamp(1.6rem,3.2vw,2.3rem);line-height:1.15;margin:0 0 .25em}
+.dA .cs{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);margin-bottom:1.8em}
+
+/* B. MARGINAL – faktadriven, med marginalanteckningar */
+.dB .upp{background:#fff;box-shadow:none;border-color:#cfcac0}
+.dB .sida{display:grid;grid-template-columns:8.5em 1fr;gap:0 26px;align-content:start}
+@media (max-width:560px){.dB .sida{grid-template-columns:1fr}}
+.dB .topp{grid-column:1/-1;border-bottom:2px solid var(--ink);padding-bottom:14px;margin-bottom:20px;display:flex;gap:18px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap}
+.dB h3{font-size:clamp(2.2rem,4.6vw,3.4rem);letter-spacing:.01em;color:var(--ink)}
+.dB .topp span{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2)}
+.dB .m{font-size:.76rem;line-height:1.35;color:var(--ink-2);border-top:1px solid var(--gold);padding-top:6px;margin-bottom:18px}
+.dB .m b{display:block;font-family:var(--fd);font-weight:500;font-size:1.7rem;line-height:1;color:var(--ink);margin-bottom:3px}
+.dB .t{font-size:.95rem;line-height:1.5}
+.dB .t h5{color:var(--gold-ink);letter-spacing:.14em;font-size:.72rem}
+.dB .cit{grid-column:1/-1;font-family:var(--fd);font-size:clamp(1.3rem,2.5vw,1.75rem);line-height:1.25;border-left:3px solid var(--gold);padding:4px 0 4px 18px;margin:0 0 22px}
+.dB .cit small{display:block;font-family:var(--fb);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);margin-top:6px}
+.dB .fot{grid-column:1/-1}
+
+/* C. LUFT – essä, en spalt, stor grad */
+.dC .upp{background:var(--paper);border:0;box-shadow:none;border-top:1px solid var(--rule)}
+.dC .sida{padding:clamp(28px,6vw,84px)}
+.dC .ov{font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-ink);margin-bottom:26px}
+.dC h3{font-size:clamp(2.6rem,6vw,4.6rem);font-weight:400;font-style:italic;color:var(--ink);margin-bottom:.5em}
+.dC .ess{font-size:1.16rem;line-height:1.66;max-width:31em}
+.dC .ess p{margin-bottom:1em}
+.dC .ess>p:first-child::first-letter{font-family:var(--fd);font-size:4.2em;line-height:.8;float:left;padding:.06em .08em 0 0;color:var(--wine)}
+.dC .cit{font-family:var(--fd);font-style:italic;font-size:clamp(1.9rem,4.4vw,3.2rem);line-height:1.12;text-align:center;max-width:14em;margin:0 auto}
+.dC .cs{text-align:center;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-2);margin-top:18px}
+.dC .mitt{display:grid;place-items:center;align-content:center}
+.dC .luft{background:var(--paper)}
+
+/* D. NATT – berättande, mörka sidor */
+.dD .upp{background:#15100f;border-color:#2a211f;color:#EDE4D6;box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
+.dD h3{font-size:clamp(2.2rem,4.8vw,3.6rem);text-transform:uppercase;letter-spacing:.12em;color:#D2B271;font-weight:400}
+.dD .av{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:#A99B86;margin:.8em 0 2em}
+.dD .ing{font-family:var(--fd);font-style:italic;font-size:1.4rem;line-height:1.3;color:#F4ECDD;margin-bottom:1.3em}
+.dD .txt{font-size:1.02rem;line-height:1.62}
+.dD h5{color:#D2B271;letter-spacing:.16em;font-size:.72rem}
+.dD .cit{font-family:var(--fd);font-style:italic;font-size:clamp(1.5rem,3vw,2.15rem);line-height:1.2;color:#F4ECDD;border-top:1px solid #D2B271;border-bottom:1px solid #D2B271;padding:.8em 0;margin:0 0 .4em}
+.dD .cs{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:#A99B86;margin-bottom:1.8em}
+.dD .bt,.dD .fot{color:#A99B86}
+.dD .luft{background:#15100f}
+.dD .luft .ram{box-shadow:0 0 80px 10px rgba(210,178,113,.16)}
+
+/* E. ATELJÉ – bilden först, numrerade detaljer */
+.dE .upp{background:#F4EDE2;border-color:#DDD0BD}
+.dE .upp.stor{grid-template-columns:1.15fr .85fr}
+@media (max-width:860px){.dE .upp.stor{grid-template-columns:1fr}}
+.dE .bild{min-height:640px}
+.dE .ov{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:#8A5A12;margin-bottom:10px}
+.dE h3{font-size:clamp(2rem,4vw,3rem);color:#3A2A1E;margin-bottom:.4em}
+.dE .ing{font-size:1.1rem;font-style:italic;margin-bottom:1.4em}
+.dE ol.det{list-style:none;margin:0;padding:0;display:grid;gap:18px;counter-reset:d}
+.dE ol.det li{display:grid;grid-template-columns:44px 1fr;gap:14px;counter-increment:d}
+.dE ol.det li::before{content:counter(d);width:40px;height:40px;border-radius:50%;border:1px solid #8A5A12;display:grid;place-items:center;font-family:var(--fd);font-size:1.4rem;color:#8A5A12}
+.dE ol.det b{display:block;font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;margin-bottom:2px}
+.dE ol.det p{font-size:.96rem;line-height:1.5}
+.dE .cit{font-family:var(--fd);font-style:italic;font-size:clamp(1.5rem,3vw,2.1rem);line-height:1.2;color:#3A2A1E;margin:0 0 .3em}
+.dE .cs{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);margin-bottom:1.6em}
+.dE .txt{font-size:.96rem;line-height:1.52}
+.dE h5{color:#8A5A12;letter-spacing:.14em;font-size:.72rem}
+.dE .luft{background:#F4EDE2}
+
+/* ---------- helheten: omslag och delöppnare ---------- */
+.kap{--acc:#6B1D2A;--acc2:#A8873F;--omslag:linear-gradient(135deg,#8A2C3B,#6B1D2A 55%,#551622);--omtext:#D9BE83;--panel:#E7E3DC}
+.hel{display:grid;grid-template-columns:auto 1fr;gap:26px 40px;align-items:center;margin:0 0 26px}
+@media (max-width:700px){.hel{grid-template-columns:1fr}}
+.hel .bocker{display:flex;gap:14px;align-items:flex-end}
+.hel .bok{width:150px;aspect-ratio:240/300;background:var(--omslag);color:var(--omtext);display:grid;align-content:space-between;justify-items:center;text-align:center;padding:22px 12px 16px;box-shadow:0 24px 40px -24px rgba(30,10,14,.6),inset 5px 0 0 rgba(0,0,0,.14)}
+.hel .bok b{font-family:var(--fd);font-weight:500;font-size:1.35rem;letter-spacing:.22em;text-transform:uppercase}
+.hel .bok i{font-style:normal;font-size:.44rem;letter-spacing:.18em;text-transform:uppercase;line-height:1.7;opacity:.9}
+.hel .bok u{text-decoration:none;font-family:var(--fd);font-size:1.2rem}
+.hel p{max-width:34em;font-size:.95rem;color:var(--ink-2)}
+.delopp .panel{background:var(--panel);display:grid;align-content:center;gap:16px;min-height:340px}
+.delopp .panel h3{font-size:clamp(2rem,4.4vw,3.2rem);text-transform:uppercase;letter-spacing:.08em;color:var(--ink);text-align:left;margin:0;font-style:normal;font-weight:500}
+.delopp .panel .dl{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--acc)}
+.delopp .panel p{font-size:.95rem;max-width:26em}
+.delopp .panel hr{width:70%;border:0;border-top:1px solid var(--ink-2);margin:0}
+.delopp table{font-size:.95rem;background:transparent}
+.delopp th{background:transparent;border-bottom:1px solid var(--ink)}
+.delopp td{border-bottom:1px solid var(--rule)}
+.delopp td:first-child,.delopp th:first-child{width:3em;color:var(--ink-2)}
+.delopp td:last-child,.delopp th:last-child{text-align:right;font-weight:600}
+.delopp .lista{display:grid;align-content:center}
+
+.dB .delopp .sida{display:grid;grid-template-columns:1fr}
+.dB .sida.bild{display:block}
+/* ---------- A2 Skog ---------- */
+.dA.v2{--acc:#1F3D34;--acc2:#B08D4C;--omslag:linear-gradient(135deg,#2C5446,#1F3D34 55%,#16302A);--omtext:#DCC48A;--panel:#DDE3DC}
+.dA.v2 .pn,.dA.v2 h3,.dA.v2 .av{color:#1F3D34}
+.dA.v2 .upp:not(.delopp) .sida:first-child:not(.bild){order:2}
+.dA.v2 .upp:not(.delopp) h3{text-align:left;margin-top:54px}
+.dA.v2 .av{text-align:left}
+.dA.v2 .qt{background:#E4EAE3}
+.dA.v2 h5{color:#1F3D34}
+.dA.v2 .cit{color:#1F3D34}
+/* ---------- A3 Rubrik ---------- */
+.dA.v3{--acc:#A3271F;--acc2:#A3271F;--omslag:linear-gradient(135deg,#2a2422,#181413);--omtext:#E9DFCF;--panel:#EFEAE0}
+.dA.v3 .upp{background:#FBF8F1}
+.dA.v3 .sida:not(.bild):not(.luft):not(.panel)::after{content:"";position:absolute;inset:18px;border:1px solid #A3271F;outline:1px solid #A3271F;outline-offset:3px;pointer-events:none}
+.dA.v3 .qt{display:none}
+.dA.v3 .nl{left:50%;transform:translateX(-50%);top:38px;color:#A3271F}
+.dA.v3 .pn{left:50%;transform:translateX(-50%);top:52px;font-size:2.4rem;color:#A3271F}
+.dA.v3 .upp:not(.delopp) h3{color:var(--ink);margin-top:74px;letter-spacing:.14em;font-weight:400}
+.dA.v3 .av{color:#A3271F;font-style:italic}
+.dA.v3 h5{color:#A3271F;text-align:center;letter-spacing:.2em;font-weight:600}
+.dA.v3 .ing{text-align:center}
+.dA.v3 .sp2>p:first-of-type::first-letter{font-family:var(--fd);font-size:3.4em;line-height:.8;float:left;padding:.08em .08em 0 0;color:#A3271F}
+.dA.v3 .cit{text-align:center;color:#A3271F}
+.dA.v3 .cs{text-align:center}
+.dA.v3 .delopp .panel h3{color:#181413}
+/* ---------- B2 Band ---------- */
+.dB.v2{--panel:#E9E0D0}
+.dB.v2 .upp{background:#F6F0E4;border-color:#DDD0BD}
+.dB.v2 .sida{grid-template-columns:1fr}
+.dB.v2 .sida>div:not(.topp):not(.t):not(.fot){display:grid;grid-template-columns:repeat(3,1fr);gap:0 18px;margin-bottom:6px}
+.dB.v2 .m{border-top:2px solid var(--acc)}
+.dB.v2 .m b{color:var(--acc);font-size:2.2rem}
+.dB.v2 .topp{border-bottom-color:var(--acc)}
+.dB.v2 h3{color:var(--acc)}
+.dB.v2 .cit{border-left-color:var(--acc)}
+.dB.v2 .t h5{color:var(--acc)}
+.dB.v2 .luft{background:#F6F0E4!important}
+/* ---------- B3 Lexikon ---------- */
+.dB.v3{--acc:#211A1B;--omslag:linear-gradient(135deg,#F3EEE4,#E6DFD1);--omtext:#211A1B;--panel:#F1EEE8}
+.dB.v3 .hel .bok{box-shadow:0 24px 40px -24px rgba(30,10,14,.5),inset 0 0 0 1px #211A1B}
+.dB.v3 .sida{grid-template-columns:1fr}
+.dB.v3 .sida>div:not(.topp):not(.t):not(.fot){display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.dB.v3 .m{border:1px solid var(--ink);padding:8px 10px;margin:0;flex:1 1 30%;background:#F6F3EC;color:var(--ink)}
+.dB.v3 .m b{font-size:1.3rem;display:inline;margin-right:6px}
+.dB.v3 h3{font-style:italic;font-weight:400}
+.dB.v3 .topp{border-bottom-width:4px;border-bottom-style:double}
+.dB.v3 .t{columns:2;column-gap:26px;font-size:.88rem;line-height:1.45;text-align:justify;hyphens:auto}
+.dB.v3 .t h5{color:var(--ink);break-after:avoid;border-bottom:1px solid var(--ink);padding-bottom:2px}
+.dB.v3 .cit{border-left:0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:10px 0;font-style:italic}
+@media (max-width:560px){.dB.v3 .t{columns:1}}
+/* ---------- C2 Mitt ---------- */
+.dC.v2 .sida{text-align:center}
+.dC.v2 .upp:not(.delopp) h3{font-style:normal;text-transform:uppercase;letter-spacing:.16em;font-size:clamp(2rem,4.6vw,3.4rem);color:var(--acc)}
+.dC.v2 .ess{margin:0 auto;max-width:26em;font-size:1.08rem;text-align:left}
+.dC.v2 .ess>p:first-child::first-letter{font-size:inherit;float:none;padding:0;color:inherit;font-family:inherit}
+.dC.v2 .ess>p:first-child::first-line{font-variant:small-caps;letter-spacing:.06em}
+.dC.v2 .cit{color:var(--acc)}
+.dC.v2 .ov::after{content:"";display:block;width:40px;height:1px;background:var(--acc2);margin:16px auto 0}
+.dC.v2 .luft .ram{max-width:520px;box-shadow:none}
+.dC.v2 .delopp .panel,.dC.v2 .delopp .panel h3{text-align:left}
+/* ---------- C3 Kant ---------- */
+.dC.v3{--panel:#F4F1EA}
+.dC.v3 .upp{background:#fff;border:0;border-top:3px solid var(--acc2);box-shadow:0 20px 40px -34px rgba(30,10,14,.5)}
+.dC.v3 .upp:not(.delopp){grid-template-columns:1.5fr .7fr}
+@media (max-width:860px){.dC.v3 .upp:not(.delopp){grid-template-columns:1fr}}
+.dC.v3 .upp:not(.delopp) h3{color:var(--acc);font-size:clamp(3rem,7vw,5.4rem)}
+.dC.v3 .ess{max-width:34em;font-size:1.1rem}
+.dC.v3 .ess>p:first-child::first-letter{color:var(--acc2)}
+.dC.v3 .luft{background:#fff;place-items:end;padding:clamp(18px,3vw,36px)}
+.dC.v3 .luft .ram{max-width:260px;margin-left:auto}
+.dC.v3 .bt{text-align:right;max-width:260px;margin-left:auto}
+.dC.v3 .mitt{order:2;place-items:start;padding-left:0}
+.dC.v3 .cit{text-align:left;font-size:clamp(1.5rem,2.6vw,2.1rem);max-width:none}
+.dC.v3 .cit::before{content:"»";display:block;font-size:3em;line-height:.6;color:var(--acc2);height:.5em}
+.dC.v3 .cs{text-align:left}
+footer{padding:30px 0 70px;font-size:.88rem;color:var(--ink-2)}
+@media print{header.site{display:none}.kap{display:block!important;break-before:page}}
+.oms{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:34px 30px;align-items:end}
+.oms figure{margin:0;display:grid;gap:14px}
+.oms figcaption{font-size:.92rem;line-height:1.5;color:var(--ink-2);max-width:30em}
+.oms .par{display:flex;gap:14px;align-items:flex-end}
+.om{flex:1;max-width:190px;aspect-ratio:240/300;position:relative;display:grid;justify-items:center;text-align:center;color:#D9BE83;background:linear-gradient(135deg,#8A2C3B,#6B1D2A 55%,#551622);box-shadow:0 24px 40px -24px rgba(30,10,14,.6),inset 5px 0 0 rgba(0,0,0,.16);overflow:hidden}
+.om b{font-family:var(--fd);font-weight:500;letter-spacing:.22em;text-transform:uppercase;font-size:1.35rem}
+.om i{font-style:normal;font-size:.44rem;letter-spacing:.18em;text-transform:uppercase;line-height:1.7}
+.om u{text-decoration:none;font-size:.44rem;letter-spacing:.2em;text-transform:uppercase;opacity:.85}
+.om .pic{width:100%;height:100%;font-size:.6rem;display:grid;place-items:center;background:#3d1119}
+.om .fon,.om .hel2{position:relative;min-height:0}
+.om .pic{position:absolute;inset:0}
+.om .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.o1{align-content:center;gap:10px;padding:14px}
+.o1 .kv{position:absolute;top:0;right:0;width:34%;aspect-ratio:1;background:#A8873F;color:#551622;border-bottom-left-radius:100%;font-family:var(--fd);font-size:1.1rem;display:grid;place-items:center;padding:0 0 22% 22%}
+.o2{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 12px 10px}
+.o2 .fon{flex:none}
+.o2 .fon{width:54%;aspect-ratio:3/4;border-radius:999px 999px 0 0;overflow:hidden;border:1px solid #A8873F;box-shadow:0 0 0 3px #6B1D2A,0 0 0 4px rgba(168,135,63,.6);margin-bottom:6px}
+.o2 b{font-size:1.1rem}
+.o3{background:#551622;grid-template-rows:74% 26%;grid-template-columns:100%;padding:0}
+.o3 .hel2{width:100%;height:100%;overflow:hidden}
+.o3 .band{display:grid;align-content:center;gap:4px;padding:6px;border-top:2px solid #A8873F;width:100%}
+.o3 b{font-size:1.05rem}
+.kas{display:grid;grid-template-columns:1fr 1fr;gap:3px;width:150px;height:237px;padding:10px 10px 0;background:#3d1119;box-shadow:0 24px 40px -24px rgba(30,10,14,.6);border-bottom:10px solid #2c0c12}
+.kas span{writing-mode:vertical-rl;background:linear-gradient(90deg,#7a2433,#6B1D2A);color:#D9BE83;font-size:.5rem;letter-spacing:.24em;text-transform:uppercase;display:grid;place-items:center;border-top:14px solid #A8873F}
+.ordrad{font-size:.9rem;margin:0 0 10px}
+#lage{margin-top:6px}
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="/bibel2027">Bibeln 2027</a>
+  <div class="val" id="val" role="group" aria-label="Välj variant">
+    <button type="button" data-k="A1" aria-pressed="true">A1</button><button type="button" data-k="A2" aria-pressed="false">A2</button><button type="button" data-k="A3" aria-pressed="false">A3</button>
+    <button type="button" data-k="B1" aria-pressed="false">B1</button><button type="button" data-k="B2" aria-pressed="false">B2</button><button type="button" data-k="B3" aria-pressed="false">B3</button>
+    <button type="button" data-k="C1" aria-pressed="false">C1</button><button type="button" data-k="C2" aria-pressed="false">C2</button><button type="button" data-k="C3" aria-pressed="false">C3</button>
+    <button type="button" data-k="F1" aria-pressed="false">Full längd</button>
+  </div>
+</div></header>
+
+<main class="wrap">
+<div class="intro">
+  <span class="label">Provkapitel · 20 december 2026</span>
+  <h1>Tre röster, nio former</h1>
+  <p>Tre tonlägen, vart och ett satt i tre former. Varje variant visar helheten: omslag, delöppnare och ett helt kapitel på tre uppslag.</p>
+  <p>Välj först vad som ska jämföras. Med <b>samma berättelse</b> står Kain och Abel i alla nio former, så att bara ton och form skiljer. Med <b>tre berättelser</b> får varje ton sin egen berättelse. De texterna är omkring 450 ord. <b>Full längd</b> visar Kain och Abel som det blir i boken, omkring 900 ord.</p>
+  <div class="val" id="lage" role="group" aria-label="Vad som jämförs"><button type="button" data-s="kain" aria-pressed="true">Samma berättelse</button><button type="button" data-s="egen" aria-pressed="false">Tre berättelser</button><a href="#omslag" style="align-self:center;margin-left:10px;font-size:.9rem">Omslagsförslag</a></div>
+</div>
+<div class="tw"><table>
+  <tr><th>Ton</th><th>Berättelse</th><th>Variant 1</th><th>Variant 2</th><th>Variant 3</th></tr>
+  <tr><td><b>A Kanon</b><br>Saklig, samma röst som Kulturkanon</td><td>3 Kain och Abel</td><td><b>A1 Oxblod.</b> Kulturkanons mall med ny färg.</td><td><b>A2 Skog.</b> Djupgrönt och mässing. Bilden till vänster, rubriken vänsterställd.</td><td><b>A3 Rubrik.</b> Svart text med röda rubriker och anfang, som i äldre biblar. Ram kring textsidan.</td></tr>
+  <tr><td><b>B Marginal</b><br>Faktadriven: vad texten säger och inte säger</td><td>5 Babels torn eller 3 Kain och Abel</td><td><b>B1 Marginal.</b> Vit sida med fakta i marginalen.</td><td><b>B2 Band.</b> Tonat papper. Fakta som ett band över texten, siffror i oxblod.</td><td><b>B3 Lexikon.</b> Tät tvåspalt med faktarutor. Mest text per sida.</td></tr>
+  <tr><td><b>C Luft</b><br>Essä med egen blick</td><td>9 Isaks offer eller 3 Kain och Abel</td><td><b>C1 Luft.</b> En spalt, stor grad, anfang.</td><td><b>C2 Mitt.</b> Allt centrerat, versalrubrik, citat i oxblod.</td><td><b>C3 Kant.</b> Vit sida med guldlinje, liten bild i ytterkant, kursiv rubrik i oxblod.</td></tr>
+</table></div>
+
+<!-- ===================== A ===================== -->
+<article class="kap dA v1" id="kA" data-l="A">
+  <div class="kaphead"><h2 class="vn"></h2><span class="vd"></span></div>
+  <div class="helhet"></div>
+  <div class="upp">
+    <div class="sida"><span class="qt"></span><span class="nl">NUMMER</span><span class="pn">3</span>
+      <h3>Kain och Abel</h3><p class="av">Första Moseboken 4</p>
+      <p class="ing">KAIN OCH ABEL är Bibelns första berättelse om ett brott. Den upptar sexton verser och handlar om två bröder, två offer och ett mord som texten aldrig förklarar. Frågan som mördaren ställer efteråt har blivit ett talesätt på många språk.</p>
+      <div class="sp2 txt">
+        <h5>BERÄTTELSEN</h5>
+        <p>Eva föder två söner. Kain, den äldre, blir åkerbrukare och Abel blir fårherde. Båda bär fram offer: Kain av markens gröda, Abel av de förstfödda djuren i hjorden. Gud ser till Abels offer men inte till Kains. Texten ger inget skäl.</p>
+        <p>Kain blir vred och får en varning: synden lurar vid dörren, men han ska råda över den. Ute på marken överfaller han sin bror och dräper honom. När Gud frågar var Abel är svarar Kain med en motfråga.</p>
+        <p>Straffet blir att jorden inte längre ska ge honom gröda. Han ska leva »ostadig och flyktig». Kain fruktar att bli dödad av den som möter honom och får då ett tecken som skyddar honom. Han bosätter sig i landet Nod, öster om Eden.</p>
+        <h5>CENTRALA PERSONER</h5>
+        <p><i>Kain: åkerbrukare, förstfödd.</i> Den förste i Bibeln som föds av en kvinna, och den förste som dödar.</p>
+        <p><i>Abel: herde, den yngre.</i> Säger ingenting i hela berättelsen. Hans hebreiska namn, hevel, betyder andedräkt eller vindfläkt.</p>
+        <p><i>Eva: modern.</i> Hon ger Kain hans namn med orden »Jag har fött en man genom HERRENS hjälp.»</p>
+      </div>
+      <div class="fot"><span>Urhistorien</span><span>28</span></div>
+    </div>
+    <div class="sida bild"><div class="pic" data-k="3-1">Jan van Eyck · Gentaltaret</div></div>
+  </div>
+  <div class="upp">
+    <div class="sida bild"><div class="pic" data-k="3-2">Rubens · Kain dräper Abel</div></div>
+    <div class="sida">
+      <p class="cit">»Jag vet icke; skall jag taga vara på min broder?»</p><p class="cs">Första Moseboken 4:9</p>
+      <div class="sp2 txt">
+        <h5>BETYDELSE OCH TOLKNING</h5>
+        <p>Berättelsen följer direkt på utdrivningen ur Eden. Det första som händer utanför paradiset är att en bror dödar en bror.</p>
+        <p>Varför Abels offer togs emot har sysselsatt uttolkare i två tusen år. Hebreerbrevet i Nya testamentet lägger skillnaden i Abels tro. Andra har pekat på att Abel gav det förstfödda och Kain bara av markens frukt. Texten själv tiger.</p>
+        <p>Kains tecken missförstås ofta. I dagligt tal är ett kainsmärke en skamstämpel. I berättelsen är det ett skydd: den som dräper Kain ska drabbas av sjufaldig hämnd. Mördaren döms till landsflykt men inte till döden.</p>
+        <p>Koranen återger berättelsen i femte suran utan att nämna brödernas namn. Där visar en korp mördaren hur han ska begrava sin bror.</p>
+      </div>
+      <div class="fot"><span>Urhistorien</span><span>31</span></div>
+    </div>
+  </div>
+  <div class="upp">
+    <div class="sida">
+      <div class="sp2 txt">
+        <h5>ORDEN</h5>
+        <p><i>Kainsmärke.</i> I svenskan ett tecken på skuld, i texten ett skydd.</p>
+        <p><i>Öster om Eden.</i> Landet Nod, dit Kain drar. Namnet hänger samman med det hebreiska ordet för att irra omkring.</p>
+        <p><i>Min broders väktare.</i> Den engelska formen, my brother's keeper, har spritts genom King James-bibeln från 1611.</p>
+        <h5>I KONST, MUSIK OCH FILM</h5>
+        <p>Bröderna van Eyck målade offret och mordet som två små gråmålningar högst upp på Gentaltaret, färdigt 1432. Rubens gjorde omkring 1608–09 mordet till en studie i muskler och fallande kroppar. William Blake valde stunden efteråt, när Adam och Eva finner kroppen och Kain flyr.</p>
+        <p>John Steinbecks roman <i>Öster om Eden</i> från 1952 flyttar berättelsen till Kalifornien och låter allt hänga på ett enda hebreiskt ord ur varningen till Kain, timshel. Elia Kazan filmade romanen 1955 med James Dean. Lord Byrons drama <i>Cain</i> från 1821 tog mördarens parti och väckte skandal.</p>
+        <p><i>Se även</i> 47 Den barmhärtige samariten.</p>
+      </div>
+      <div class="fot"><span>Urhistorien</span><span>32</span></div>
+    </div>
+    <div class="sida luft"><div><div class="ram"><div class="pic" data-k="3-3">Blake · Abels kropp</div></div>
+      <p class="bt">Föregående uppslag: Hubert och Jan van Eyck, Gentaltaret (detalj), 1432, S:t Bavo-katedralen, Gent. Peter Paul Rubens, Kain dräper Abel, omkring 1608–09, Courtauld Gallery, London. Här: William Blake, Abels kropp påträffas av Adam och Eva, omkring 1826, Tate, London.</p></div></div>
+  </div>
+  <div class="kontroll"><h4>Kontrollista</h4>
+    <b>Kontrollerat mot 1917 års text i dag:</b>
+    <ul><li>1 Mos 4:1, 4:9 och orden »ostadig och flyktig» ur 4:12.</li></ul>
+    <b>Återstår att kontrollera [KOLLA]:</b>
+    <ul><li>Ordalydelsen i 4:7 (varningen) och 4:15 (sjufaldig hämnd), här återgivna utan citattecken.</li><li>Hebr 11:4 och Koranen 5:27–31.</li><li>Verkens datering och ägare mot Courtauld, Tate och S:t Bavo. Sidnummer är påhittade.</li><li>Hänvisningen »Se även» är ett förslag.</li></ul></div>
+</article>
+
+<!-- ===================== B ===================== -->
+<article class="kap dB v1" id="kB" data-l="B" data-s="egen">
+  <div class="kaphead"><h2 class="vn"></h2><span class="vd"></span></div>
+  <div class="helhet"></div>
+  <div class="upp">
+    <div class="sida">
+      <div class="topp"><h3>Babels torn</h3><span>Nummer 5 · Första Moseboken 11:1–9</span></div>
+      <p class="cit">»Kom, låt oss bygga en stad åt oss och ett torn vars spets räcker upp i himmelen, och så göra oss ett namn; vi kunde eljest bliva kringspridda över hela jorden.»<small>Första Moseboken 11:4</small></p>
+      <div><div class="m"><b>9</b>verser är hela berättelsen</div><div class="m"><b>1</b>språk talar människorna när den börjar</div><div class="m"><b>0</b>gånger sägs att tornet rasar</div></div>
+      <div class="t">
+        <h5>VAD TEXTEN SÄGER</h5>
+        <p>Hela jorden har ett enda språk. Människorna drar österut och slår sig ned på en slätt i Sinears land. De bränner tegel i stället för att bryta sten och använder jordbeck som murbruk. Sedan beslutar de att bygga en stad och ett torn.</p>
+        <p>Gud stiger ned, ser bygget och konstaterar att inget längre blir omöjligt för dem. Han förbistrar deras språk, så att den ene inte förstår den andre, och sprider dem över jorden »så att de måste upphöra att bygga på staden».</p>
+        <h5>VAD TEXTEN INTE SÄGER</h5>
+        <p>Tornet rasar inte. Ingen dör. Texten nämner ingen byggherre: kung Nimrod, som står i förgrunden på många målningar, kommer från senare tradition, bland annat hos historikern Josefus.</p>
+        <p>Det står inte heller uttryckligen vad felet var. Viljan att göra sig ett namn och rädslan att bli kringspridda är de enda motiv som anges.</p>
+      </div>
+      <div class="fot"><span>Urhistorien</span><span>40</span></div>
+    </div>
+    <div class="sida bild"><div class="pic" data-k="5-1">Bruegel · Babels torn, Wien</div></div>
+  </div>
+  <div class="upp">
+    <div class="sida bild"><div class="pic" data-k="5-2">Bruegel · Det mindre tornet</div></div>
+    <div class="sida">
+      <div class="topp"><h3 style="font-size:1.9rem">Platsen, namnet, bilden</h3><span>Bakgrund</span></div>
+      <div><div class="m"><b>1563</b>Bruegels signatur och årtal på en sten i förgrunden</div><div class="m"><b>114 × 155</b>centimeter mäter pannån i Wien</div><div class="m"><b>2</b>målade torn av Bruegel finns kvar</div></div>
+      <div class="t">
+        <h5>PLATSEN</h5>
+        <p>Sinear är Bibelns namn på södra Mesopotamien. Uppgiften om tegel och jordbeck stämmer med hur man byggde där, i ett land utan sten. I Babylon stod ett trapptorn helgat åt guden Marduk. Det kallades Etemenanki och byggdes om under Nebukadnessar II på 500-talet f.Kr. Många forskare ser det som berättelsens förebild.</p>
+        <h5>NAMNET</h5>
+        <p>Berättelsen förklarar namnet Babel med det hebreiska verbet balal, röra ihop eller förbistra. Babylonierna själva tolkade stadens namn som »gudens port». Ordleken gör stormaktens stolta namn till ett ord för förvirring.</p>
+        <h5>BILDEN</h5>
+        <p>Pieter Bruegel d.ä. byggde sitt torn på Colosseum, som han hade sett i Rom omkring tio år tidigare. Tornet lutar. De nedre våningarna är inte klara när de övre redan reses. I förgrunden faller stenhuggare på knä för en kung, som enligt museet i Wien inte finns i bibeltexten. En mindre version, målad några år senare, hänger i Rotterdam.</p>
+      </div>
+      <div class="fot"><span>Urhistorien</span><span>43</span></div>
+    </div>
+  </div>
+  <div class="upp">
+    <div class="sida">
+      <div class="topp"><h3 style="font-size:1.9rem">Orden och efterklangen</h3><span>Efterliv</span></div>
+      <div><div class="m"><b>Apg 2</b>Pingsten: alla hör sitt eget språk</div><div class="m"><b>1927</b>Fritz Langs <i>Metropolis</i></div></div>
+      <div class="t">
+        <h5>ORDEN</h5>
+        <p><i>Babels torn.</i> Ett bygge som växer byggherrarna över huvudet.</p>
+        <p><i>Språkförbistring.</i> Från översättningarnas verb förbistra: »Därav fick den namnet Babel, eftersom HERREN där förbistrade hela jordens tungomål.»</p>
+        <p><i>Babylonisk förvirring.</i> Samma sak, med stadens grekiska namnform.</p>
+        <h5>I KONST, MUSIK OCH FILM</h5>
+        <p>Apostlagärningarna låter pingsten svara på Babel: lärjungarna talar, och människor från många länder hör var och en sitt eget språk.</p>
+        <p>Gustave Doré tecknade språkförbistringen till sin illustrerade bibel, utgiven 1866. Fritz Langs stumfilm <i>Metropolis</i> från 1927 återberättar tornbygget som en liknelse om dem som tänker ut bygget och dem som utför det.</p>
+        <p><i>Se även</i> 61 Himmelsfärden och pingsten.</p>
+      </div>
+      <div class="fot"><span>Urhistorien</span><span>44</span></div>
+    </div>
+    <div class="sida luft" style="background:#fff"><div><div class="ram"><div class="pic" data-k="5-3">Doré · Språkförbistringen</div></div>
+      <p class="bt">Pieter Bruegel d.ä., Babels torn, 1563, Kunsthistorisches Museum, Wien. Pieter Bruegel d.ä., Det mindre Babels torn, omkring 1568, Museum Boijmans Van Beuningen, Rotterdam. Gustave Doré, Språkförbistringen, xylografi, 1866.</p></div></div>
+  </div>
+  <div class="kontroll"><h4>Kontrollista</h4>
+    <b>Kontrollerat mot källa i dag:</b>
+    <ul><li>1 Mos 11:1–4 och 11:6–9 mot 1917 års text.</li><li>Bruegels torn i Wien: signerat och daterat 1563, 114,4 × 155,5 cm, kungen saknas i bibeltexten (Kunsthistorisches Museum).</li><li>Tornet i Rotterdam: omkring 1568 enligt Museum Boijmans Van Beuningen, 60 × 74,5 cm.</li></ul>
+    <b>Återstår att kontrollera [KOLLA]:</b>
+    <ul><li>1 Mos 11:5, här återgiven utan citattecken.</li><li>Etemenanki, Nebukadnessar II och dateringen. Påståendet om forskarnas syn behöver en källa.</li><li>Josefus om Nimrod. Tolkningen av namnet Babylon.</li><li>Att de nedre våningarna är ofärdiga: kontrolleras mot bilden och museets text.</li><li>Dorés blad och årtal. Uppgiften om Metropolis.</li></ul></div>
+</article>
+
+<!-- ===================== C ===================== -->
+<article class="kap dC v1" id="kC" data-l="C" data-s="egen">
+  <div class="kaphead"><h2 class="vn"></h2><span class="vd"></span></div>
+  <div class="helhet"></div>
+  <div class="upp">
+    <div class="sida">
+      <p class="ov">Nummer 9 · Första Moseboken 22</p>
+      <h3>Isaks offer</h3>
+      <div class="ess">
+        <p>Det börjar med att läsaren får veta mer än Abraham. »En tid härefter hände sig att Gud satte Abraham på prov», står det i första versen. Abraham vet inte att det är ett prov. Han hör bara befallningen: ta din son och offra honom som brännoffer i Moria land.</p>
+        <p>I den hebreiska texten kommer namnet sist. Din son, din ende, den du har kär, Isak. Varje led gör det svårare. 1917 års översättare flyttade fram namnet, och meningen förlorade sin stegring.</p>
+        <p>Sedan följer det som gör berättelsen svår att läsa. Abraham protesterar inte. Samme man har några kapitel tidigare köpslagit med Gud om staden Sodom och prutat ned antalet rättfärdiga från femtio till tio. Nu stiger han upp tidigt, lastar åsnan och hugger ved. Texten redovisar handgreppen och ingenting annat.</p>
+      </div>
+    </div>
+    <div class="sida luft"><div><div class="ram"><div class="pic" data-k="9-1">Caravaggio · Isaks offer</div></div>
+      <p class="bt">Caravaggio, Isaks offer, omkring 1603, Uffizierna, Florens.</p></div></div>
+  </div>
+  <div class="upp">
+    <div class="sida mitt"><div><p class="cit">»Gud utser nog åt sig fåret till brännoffret, min son.»</p><p class="cs">Första Moseboken 22:8</p></div></div>
+    <div class="sida">
+      <div class="ess">
+        <p>På tredje dagen lämnar han tjänarna och går vidare med pojken. Isak bär veden. Abraham bär elden och kniven. Då kommer berättelsens enda samtal mellan far och son. Isak ser elden och veden och frågar var fåret är.</p>
+        <p>Abrahams svar kan läsas som tro, som undanflykt eller som en fars oförmåga att säga sanningen. Berättaren väljer inte åt oss. Han upprepar bara, för andra gången, att de gick båda tillsammans.</p>
+        <p>Ängeln ropar när handen redan är uträckt efter kniven. En vädur har fastnat med hornen i ett snår och offras i sonens ställe. Abraham ger platsen namnet »HERREN utser».</p>
+        <p>Vad som händer mellan far och son på vägen ned får vi inte veta. Abraham vänder tillbaka till tjänarna, och texten nämner inte Isak. Sara finns inte med i berättelsen alls. Nästa kapitel börjar med hennes död.</p>
+      </div>
+    </div>
+  </div>
+  <div class="upp">
+    <div class="sida">
+      <div class="ess">
+        <p>Tre religioner har läst de nitton verserna på tre sätt. I judisk tradition heter berättelsen Akedah, bindningen, efter ögonblicket då Isak binds på altaret. Den läses vid nyåret, då vädurshornet blåses. Kristna uttolkare såg tidigt sonen som bär veden uppför berget som en förebild till Kristus som bär korset. Koranen berättar om offret utan att nämna sonens namn, och de flesta muslimska uttolkare menar att det var Ismael.</p>
+        <p>Konstnärerna har valt ögonblick. Caravaggio lät omkring 1603 ängeln gripa Abrahams arm. Rembrandt lät 1635 kniven falla ur handen. När Florens år 1401 utlyste en tävling om nya bronsportar till baptisteriet var uppgiften just denna scen, och båda finalisternas reliefer finns kvar.</p>
+        <p>Søren Kierkegaard skrev 1843 en hel bok, <i>Fruktan och bävan</i>, om att han inte kunde förstå Abraham. Han lät berättelsen börja om fyra gånger, med fyra olika Abraham. Boken kommer inte fram till något svar, och det är dess poäng.</p>
+        <p style="font-size:.92rem;color:var(--ink-2)"><i>Se även</i> 57 Korsfästelsen.</p>
+      </div>
+    </div>
+    <div class="sida luft"><div><div class="ram"><div class="pic" data-k="9-3">Ghiberti · Isaks offer</div></div>
+      <p class="bt">Lorenzo Ghiberti, Isaks offer, tävlingsrelief, 1401–02, Museo Nazionale del Bargello, Florens. Brunelleschis relief hänger bredvid.</p></div></div>
+  </div>
+  <div class="kontroll"><h4>Kontrollista</h4>
+    <b>Kontrollerat mot 1917 års text i dag:</b>
+    <ul><li>1 Mos 22:1, 22:2, 22:6–8, 22:10, 22:13 och 22:14.</li><li>Ordalydelsen i 22:8 är »nog», inte »väl» som i bokplanens första utkast.</li></ul>
+    <b>Återstår att kontrollera [KOLLA]:</b>
+    <ul><li>Ordföljden i den hebreiska texten i 22:2, av en exeget.</li><li>1 Mos 18 (femtio till tio), 22:19 och 23:1–2.</li><li>Akedah och läsningen vid Rosh hashana. Koranen 37:99–111.</li><li>Caravaggios, Rembrandts och relieferna i Bargello: datering, ägare och vad bilderna visar.</li><li>Kierkegaards fyra inledande versioner.</li></ul></div>
+</article>
+
+<!-- ===================== F: fullängd ===================== -->
+<article class="kap dA v1" id="kF" data-l="F">
+  <div class="kaphead"><h2 class="vn"></h2><span class="vd"></span></div>
+  <div class="helhet"></div>
+  <div class="upp">
+    <div class="sida"><span class="qt"></span><span class="nl">NUMMER</span><span class="pn">3</span>
+      <h3>Kain och Abel</h3><p class="av">Första Moseboken 4</p>
+      <p class="ing">KAIN OCH ABEL är Bibelns första berättelse om ett brott. Den upptar sexton verser och handlar om två bröder, två offer och ett mord som texten aldrig förklarar. Frågan som mördaren ställer efteråt har blivit ett talesätt på många språk.</p>
+      <div class="sp2 txt" data-rakna="1">
+        <h5>BERÄTTELSEN</h5>
+        <p>Adam och Eva har drivits ut ur Eden. Eva föder en son och ger honom namnet Kain. Sedan föder hon Abel. Kain blir åkerbrukare som sin far, och Abel blir fårherde.</p>
+        <p>Efter någon tid bär båda fram offer. Kain kommer med markens frukt. Abel kommer med det förstfödda i hjorden och med djurens fett. Gud ser till Abel och hans gåva, men till Kain och hans gåva ser han inte. Texten ger inget skäl.</p>
+        <p>Kain blir vred, och hans blick blir mörk. Då talar Gud till honom, innan något har hänt, och frågar varför han är vred. Den som har gott i sinnet kan se upp frimodigt. Men synden lurar vid dörren, säger han, och den vill åt dig, och du bör råda över den. Kain svarar inte.</p>
+        <p>Ute på marken överfaller han sin bror och dräper honom. Berättaren använder en enda mening till mordet och nämner varken vapen eller vittnen.</p>
+        <p>Gud frågar var Abel är. Kain svarar med en lögn och en motfråga. »Vad har du gjort!» säger Gud. Blodet ropar från jorden, och åkerbrukaren förvisas från åkern. Jorden ska inte längre ge honom gröda, och han ska bli »ostadig och flyktig».</p>
+        <p>Kain säger att hans missgärning är större än han kan bära. Den som möter honom kommer att dräpa honom. Gud sätter då ett tecken till skydd för Kain. Den som dräper honom ska drabbas av sjufaldig hämnd. Kain lämnar Guds ansikte och bosätter sig i landet Nod, öster om Eden.</p>
+        <h5>CENTRALA PERSONER</h5>
+        <p><i>Kain: åkerbrukare, förstfödd.</i> Den förste i Bibeln som föds av en kvinna, och den förste som dödar.</p>
+        <p><i>Abel: herde, den yngre.</i> Säger ingenting i hela berättelsen. Hans hebreiska namn, hevel, betyder andedräkt eller vindfläkt.</p>
+        <p><i>Eva: modern.</i> Hon ger Kain hans namn med orden »Jag har fött en man genom HERRENS hjälp.»</p>
+      </div>
+      <div class="fot"><span>Urhistorien</span><span>28</span></div>
+    </div>
+    <div class="sida bild"><div class="pic" data-k="3-1">Jan van Eyck · Gentaltaret</div></div>
+  </div>
+  <div class="upp">
+    <div class="sida bild"><div class="pic" data-k="3-2">Rubens · Kain dräper Abel</div></div>
+    <div class="sida">
+      <p class="cit">»Jag vet icke; skall jag taga vara på min broder?»</p><p class="cs">Första Moseboken 4:9</p>
+      <div class="sp2 txt" data-rakna="2">
+        <h5>BETYDELSE OCH TOLKNING</h5>
+        <p>Berättelsen följer direkt på utdrivningen ur Eden. Det första som händer utanför paradiset är att en bror dödar en bror. Ordet broder står sju gånger på sexton verser. Läsaren får inte glömma vad de två är för varandra.</p>
+        <p>Varför Abels offer togs emot har sysselsatt uttolkare i två tusen år. Hebreerbrevet i Nya testamentet lägger skillnaden i Abels tro. Andra har pekat på att Abel gav det förstfödda och det bästa, medan Kain bara gav av markens frukt. Texten själv tiger. Kain får ingen förklaring, och berättelsen går vidare till vad han gör med sin vrede.</p>
+        <p>Här står ordet synd för första gången i Bibeln. I berättelsen om Eden förekommer det inte. Varningen i sjunde versen hör också till de meningar i Första Moseboken som är svårast att översätta. Den slutar med det hebreiska verbet timshol. 1917 års bibel skriver »du bör råda över henne». King James-bibeln har thou shalt rule, du skall råda. Valet avgör om Kain får en befallning eller en möjlighet.</p>
+        <p>Kains tecken missförstås ofta. I dagligt tal är ett kainsmärke en skamstämpel. I berättelsen är det ett skydd. Mördaren döms till landsflykt men inte till döden, och blodshämnden stoppas innan den har börjat.</p>
+        <p>Fortsättningen läses sällan. Kain bygger en stad, den första som nämns i Bibeln. Bland hans ättlingar finns stamfadern till dem som spelar harpa och pipa, och den förste smeden. Staden, musiken och hantverket har enligt Första Moseboken sitt ursprung i mördarens släkt. Kyrkofadern Augustinus byggde på 400-talet vidare på det: Kain grundar den jordiska staden, och Abel är främling på jorden.</p>
+        <p>Koranen återger berättelsen i femte suran utan att nämna brödernas namn. Där visar en korp mördaren hur han ska begrava sin bror. Avsnittet slutar med att den som dödar en människa har dödat hela mänskligheten, en tanke som också står i den judiska Mishna.</p>
+      </div>
+      <div class="fot"><span>Urhistorien</span><span>31</span></div>
+    </div>
+  </div>
+  <div class="upp">
+    <div class="sida">
+      <div class="sp2 txt" data-rakna="3">
+        <h5>ORDEN</h5>
+        <p><i>Kainsmärke.</i> I svenskan ett tecken på skuld, i texten ett skydd.</p>
+        <p><i>Öster om Eden.</i> Landet Nod, dit Kain drar. Namnet hänger samman med det hebreiska ordet för att irra omkring.</p>
+        <p><i>Min broders väktare.</i> Den engelska formen, my brother's keeper, har spritts genom King James-bibeln från 1611.</p>
+        <p><i>Abel.</i> Namnet är samma hebreiska ord som Predikaren använder när han kallar allt för fåfänglighet.</p>
+        <h5>I KONST, MUSIK OCH FILM</h5>
+        <p>Bröderna van Eyck målade offret och mordet som två små gråmålningar högst upp på Gentaltaret, färdigt 1432. Albrecht Dürer gjorde ett träsnitt av mordet 1511. Tizian målade det på 1540-talet i ett tak i Venedig, sett rakt underifrån. Rubens gjorde omkring 1608–09 scenen till en studie i muskler och fallande kroppar. William Blake valde stunden efteråt, när Adam och Eva finner kroppen och Kain flyr.</p>
+        <p>Eftersom texten inte nämner något vapen har konstnärerna fått välja. I norra Europa blev det ofta käkbenet av en åsna. Det är också vad Shakespeare låter Hamlet tala om på kyrkogården.</p>
+        <p>Lord Byrons drama <i>Cain</i> från 1821 tog mördarens parti och väckte skandal. Charles Baudelaire ställde 1857 brödernas släkten mot varandra i dikten <i>Abel et Caïn</i>. Hermann Hesse vände 1919 på tecknet i romanen <i>Demian</i>, där kainsmärket utmärker de starka. John Steinbecks roman <i>Öster om Eden</i> från 1952 flyttar berättelsen till Kalifornien och låter allt hänga på verbet i varningen till Kain. Elia Kazan filmade romanen 1955 med James Dean.</p>
+        <p><i>Se även</i> 47 Den barmhärtige samariten, där frågan om vem som är ens nästa ställs på nytt.</p>
+      </div>
+      <div class="fot"><span>Urhistorien</span><span>32</span></div>
+    </div>
+    <div class="sida luft"><div><div class="ram"><div class="pic" data-k="3-3">Blake · Abels kropp</div></div>
+      <p class="bt">Föregående uppslag: Hubert och Jan van Eyck, Gentaltaret (detalj), 1432, S:t Bavo-katedralen, Gent. Peter Paul Rubens, Kain dräper Abel, omkring 1608–09, Courtauld Gallery, London. Här: William Blake, Abels kropp påträffas av Adam och Eva, omkring 1826, Tate, London.</p></div></div>
+  </div>
+  <div class="kontroll"><h4>Kontrollista</h4>
+    <p class="ordrad"></p>
+    <b>Kontrollerat mot 1917 års text den 20 december (digital utgåva, hela kapitel 4):</b>
+    <ul><li>Citaten ur 4:1, 4:7, 4:9 och 4:12. Ordet broder står sju gånger i verserna 1–16.</li><li>Verserna 17–22: staden, harpa och pipa, smeden.</li></ul>
+    <b>Återstår att kontrollera [KOLLA]:</b>
+    <ul><li>Verbet timshol och hur King James återger det. Av en exeget.</li><li>Hebr 11:4, Koranen 5:27–32, Mishna Sanhedrin 4:5 och Augustinus, Om Guds stad, bok 15.</li><li>Att ordet synd står första gången i 4:7. Stämmer i 1917 års text för 1 Mos 4, men kapitel 1–3 är inte genomsökta.</li><li>Tizians takmålning i Santa Maria della Salute och Hesses Demian.</li><li>Åsnekäken i nordeuropeisk konst och repliken i Hamlet, akt 5.</li><li>Baudelaires dikt och årtal. Byron, Steinbeck och Kazan: årtal.</li><li>Verkens datering och ägare mot Courtauld, Tate och S:t Bavo. Sidnummer är påhittade.</li></ul></div>
+</article>
+
+<!-- ===================== B: Kain och Abel ===================== -->
+<article class="kap dB v1" id="kBk" data-l="B" data-s="kain">
+  <div class="kaphead"><h2 class="vn"></h2><span class="vd"></span></div>
+  <div class="helhet"></div>
+  <div class="upp">
+    <div class="sida">
+      <div class="topp"><h3>Kain och Abel</h3><span>Nummer 3 · Första Moseboken 4:1–16</span></div>
+      <p class="cit">»Jag vet icke; skall jag taga vara på min broder?»<small>Första Moseboken 4:9</small></p>
+      <div><div class="m"><b>16</b>verser är hela berättelsen</div><div class="m"><b>7</b>gånger står ordet broder</div><div class="m"><b>0</b>ord säger Abel</div></div>
+      <div class="t">
+        <h5>VAD TEXTEN SÄGER</h5>
+        <p>Eva föder Kain och sedan Abel. Kain blir åkerbrukare och Abel fårherde. Båda bär fram offer, Kain av markens frukt och Abel av det förstfödda i hjorden. Gud ser till Abels gåva men inte till Kains.</p>
+        <p>Kain blir vred. Gud varnar honom: synden lurar vid dörren, men han bör råda över den. Ute på marken överfaller Kain sin bror och dräper honom. På frågan var Abel är svarar han att han inte vet.</p>
+        <p>Straffet är landsflykt. Jorden ska inte längre ge Kain gröda, och han ska bli »ostadig och flyktig». Han får ett tecken som skyddar honom och bosätter sig i landet Nod, öster om Eden.</p>
+        <h5>VAD TEXTEN INTE SÄGER</h5>
+        <p>Den säger inte varför Gud föredrog Abels offer. Den nämner inget vapen. Åsnekäken, klubban och yxan på bilderna är konstnärernas val.</p>
+        <p>Den säger inte heller vad Kain sade till Abel innan de gick ut. I den hebreiska texten står bara att han talade med sin bror. Den gamla grekiska översättningen fyller i orden »Låt oss gå ut på marken».</p>
+        <p>Hur tecknet såg ut framgår inte. 1917 års text säger bara att Gud satte ett tecken till skydd för Kain.</p>
+      </div>
+      <div class="fot"><span>Urhistorien</span><span>28</span></div>
+    </div>
+    <div class="sida bild"><div class="pic" data-k="3-1">Jan van Eyck · Gentaltaret</div></div>
+  </div>
+  <div class="upp">
+    <div class="sida bild"><div class="pic" data-k="3-2">Rubens · Kain dräper Abel</div></div>
+    <div class="sida">
+      <div class="topp"><h3 style="font-size:1.9rem">Offret, varningen, tecknet</h3><span>Bakgrund</span></div>
+      <div><div class="m"><b>4:7</b>varningen, en av bokens svåraste verser att översätta</div><div class="m"><b>7</b>gånger ska Kain hämnas</div><div class="m"><b>77</b>gånger hämnas Lemek, fem led senare</div></div>
+      <div class="t">
+        <h5>OFFRET</h5>
+        <p>Åkerbruk och boskapsskötsel var de två näringar som berättelsens första läsare levde av. Abel ger det förstfödda och fettet. Om Kains gåva sägs bara att den kom från markens frukt. Hebreerbrevet i Nya testamentet förklarar skillnaden med Abels tro. Första Moseboken ger ingen förklaring.</p>
+        <h5>VARNINGEN</h5>
+        <p>Vers 7 slutar med det hebreiska verbet timshol. 1917 års bibel har »du bör råda över henne». King James-bibeln har thou shalt rule, du skall råda. Vilken form översättaren väljer avgör om Kain får en befallning eller en möjlighet.</p>
+        <h5>TECKNET</h5>
+        <p>Tecknet är ett skydd mot blodshämnd: den som dräper Kain drabbas sjufalt. Fem led senare skryter ättlingen Lemek med att han hämnas »sju- och sjuttiofalt». I Matteusevangeliet vänder Jesus på talet, när Petrus frågar hur många gånger han ska förlåta sin broder.</p>
+      </div>
+      <div class="fot"><span>Urhistorien</span><span>31</span></div>
+    </div>
+  </div>
+  <div class="upp">
+    <div class="sida">
+      <div class="topp"><h3 style="font-size:1.9rem">Orden och efterklangen</h3><span>Efterliv</span></div>
+      <div><div class="m"><b>1432</b>Gentaltaret står färdigt</div><div class="m"><b>1952</b>Steinbecks <i>Öster om Eden</i></div></div>
+      <div class="t">
+        <h5>ORDEN</h5>
+        <p><i>Kainsmärke.</i> I svenskan ett tecken på skuld, i texten ett skydd.</p>
+        <p><i>Öster om Eden.</i> Landet Nod, dit Kain drar.</p>
+        <p><i>Min broders väktare.</i> Den engelska formen, my brother's keeper, har spritts genom King James-bibeln från 1611.</p>
+        <h5>I KONST, MUSIK OCH FILM</h5>
+        <p>På Gentaltaret, färdigt 1432, står offret och mordet som två gråmålningar. Dürer gjorde ett träsnitt av mordet 1511 och Rubens en målning omkring 1608–09. William Blake målade omkring 1826 Adam och Eva vid Abels kropp.</p>
+        <p>Byrons drama <i>Cain</i> kom 1821. Steinbecks roman <i>Öster om Eden</i> från 1952 bygger på verbet i vers 7 och filmades av Elia Kazan 1955. Koranen berättar om Adams två söner i femte suran, utan att nämna deras namn.</p>
+        <p><i>Se även</i> 47 Den barmhärtige samariten.</p>
+      </div>
+      <div class="fot"><span>Urhistorien</span><span>32</span></div>
+    </div>
+    <div class="sida luft" style="background:#fff"><div><div class="ram"><div class="pic" data-k="3-A">Dürer · Kain dödar Abel</div></div>
+      <p class="bt">Hubert och Jan van Eyck, Gentaltaret (detalj), 1432, S:t Bavo-katedralen, Gent. Peter Paul Rubens, Kain dräper Abel, omkring 1608–09, Courtauld Gallery, London. Albrecht Dürer, Kain dödar Abel, träsnitt, 1511, National Gallery of Art, Washington.</p></div></div>
+  </div>
+  <div class="kontroll"><h4>Kontrollista</h4>
+    <b>Kontrollerat mot 1917 års text den 20 december (digital utgåva):</b>
+    <ul><li>1 Mos 4:1–16, 4:23–24. Ordet broder sju gånger, Abel utan replik, sexton verser.</li><li>Lemek står fem led efter Kain enligt 4:17–18.</li></ul>
+    <b>Återstår att kontrollera [KOLLA]:</b>
+    <ul><li>Septuagintas tillägg i 4:8 och verbet timshol. Av en exeget.</li><li>Matt 18:21–22 och Hebr 11:4.</li><li>Vilka vapen som förekommer på vilka bilder.</li><li>Verkens datering och ägare. Sidnummer är påhittade.</li></ul></div>
+</article>
+
+<!-- ===================== C: Kain och Abel ===================== -->
+<article class="kap dC v1" id="kCk" data-l="C" data-s="kain">
+  <div class="kaphead"><h2 class="vn"></h2><span class="vd"></span></div>
+  <div class="helhet"></div>
+  <div class="upp">
+    <div class="sida">
+      <p class="ov">Nummer 3 · Första Moseboken 4</p>
+      <h3>Kain och Abel</h3>
+      <div class="ess">
+        <p>Abel säger ingenting. Han föds, vaktar får, bär fram sitt offer och dör, och under hela berättelsen får han inte en enda replik. Hans namn är det hebreiska ordet för andedräkt, det som syns en kall morgon och sedan är borta. Predikaren använder långt senare samma ord om allt under solen.</p>
+        <p>Kain talar, och Gud talar med honom. Det är lätt att glömma. Den förste mördaren är också den förste som Gud resonerar med. Innan något har hänt får Kain en fråga: varför är du vred? Sedan en varning om synden, som lurar vid dörren.</p>
+        <p>Varför offret inte togs emot får han aldrig veta, och det får inte vi heller. Uttolkare har i två tusen år letat efter felet hos Kain, i gåvan eller i sinnelaget. Det andra alternativet är svårare att stå ut med: att den ene blev sedd och den andre inte, utan angivet skäl.</p>
+      </div>
+    </div>
+    <div class="sida luft"><div><div class="ram"><div class="pic" data-k="3-2">Rubens · Kain dräper Abel</div></div>
+      <p class="bt">Peter Paul Rubens, Kain dräper Abel, omkring 1608–09, Courtauld Gallery, London.</p></div></div>
+  </div>
+  <div class="upp">
+    <div class="sida mitt"><div><p class="cit">»Jag vet icke; skall jag taga vara på min broder?»</p><p class="cs">Första Moseboken 4:9</p></div></div>
+    <div class="sida">
+      <div class="ess">
+        <p>Mordet tar en mening. De är ute på marken, Kain överfaller sin bror och dräper honom. Inget vapen, inget rop, inget vittne. Berättaren har nyss räknat upp vad var och en offrade. Nu har han ingenting att tillägga.</p>
+        <p>Sedan kommer frågan, och den är av samma slag som den Adam fick i lustgården. Var är du? Var är din broder? Gud frågar inte för att få veta. Adam skyllde på kvinnan. Kain går längre. Han ljuger först och svarar sedan med en motfråga, som om det vore orimligt att begära att han skulle hålla reda på sin bror.</p>
+        <p>Berättelsen svarar inte på hans fråga med ett ja. Den svarar med blodet, som ropar från jorden.</p>
+      </div>
+    </div>
+  </div>
+  <div class="upp">
+    <div class="sida">
+      <div class="ess">
+        <p>Slutet är det märkliga. Kain döms, men han dödas inte. När han säger att vem som helst kan slå ihjäl honom får han ett tecken till skydd. Ordet kainsmärke har i svenskan kommit att betyda motsatsen, en stämpel som pekar ut den skyldige. I texten skyddar det mördaren mot hämnd.</p>
+        <p>Han drar österut och bygger en stad. Bland hans ättlingar finns herdar, musiker och en smed. Första Moseboken låter alltså staden, musiken och hantverket börja i Kains släkt, och den säger det utan kommentar.</p>
+        <p>John Steinbeck läste varningen till Kain som berättelsens kärna och byggde en hel roman på ett enda verb i den. William Blake målade föräldrarna, i stunden när de finner sin döde son och ser den levande fly.</p>
+        <p style="font-size:.92rem;color:var(--ink-2)"><i>Se även</i> 47 Den barmhärtige samariten.</p>
+      </div>
+    </div>
+    <div class="sida luft"><div><div class="ram"><div class="pic" data-k="3-3">Blake · Abels kropp</div></div>
+      <p class="bt">William Blake, Abels kropp påträffas av Adam och Eva, omkring 1826, Tate, London.</p></div></div>
+  </div>
+  <div class="kontroll"><h4>Kontrollista</h4>
+    <b>Kontrollerat mot 1917 års text den 20 december (digital utgåva):</b>
+    <ul><li>1 Mos 4:1–22. Abel har ingen replik. Frågan i 4:6, varningen i 4:7, svaret i 4:9, blodet i 4:10.</li></ul>
+    <b>Återstår att kontrollera [KOLLA]:</b>
+    <ul><li>1 Mos 3:9 och 3:12 (frågan till Adam och hans svar).</li><li>Betydelsen av namnet Abel och ordet hos Predikaren. Av en exeget.</li><li>Vad Blakes bild visar, mot Tates egen beskrivning.</li><li>Steinbecks roman: att den bygger på verbet i 4:7.</li></ul></div>
+</article>
+
+
+<!-- ===================== Omslag ===================== -->
+<section class="omslag" id="omslag">
+  <div class="intro" style="padding-top:20px"><span class="label">Omslag · tre förslag</span>
+    <h1 style="font-size:clamp(1.8rem,4vw,2.8rem)">Två volymer och en kassett</h1>
+    <p>Skisser, inte original. Bilderna är valda ur öppna samlingar, så att omslaget kan användas på alla språk utan ny licens. Ingen text ligger på någon bild.</p></div>
+  <div class="oms">
+    <figure><div class="par"><div class="om o1"><span class="kv">I</span><b>Bibeln</b><i>Berättelserna som<br>formade världen</i><u>Gamla testamentet</u></div><div class="om o1"><span class="kv">II</span><b>Bibeln</b><i>Berättelserna som<br>formade världen</i><u>Nya testamentet</u></div></div>
+      <figcaption><b>1 Klot.</b> Oxblodsrött klotband med guldprägling och Kulturkanons kvartscirkel. Inga bildrättigheter, samma omslag på alla språk utom titeln. Lägst risk och lägst kostnad.</figcaption></figure>
+    <figure><div class="par"><div class="om o2"><div class="fon"><div class="pic" data-k="4-1">Brueghel</div></div><b>Bibeln</b><i>Berättelserna som formade världen</i><u>I · Gamla testamentet</u></div><div class="om o2"><div class="fon"><div class="pic" data-k="38-1">van Eyck</div></div><b>Bibeln</b><i>Berättelserna som formade världen</i><u>II · Nya testamentet</u></div></div>
+      <figcaption><b>2 Fönster.</b> Klotband med en infälld bild i valvbåge: Jan Brueghel d.ä., Djurens intåg i arken, och Jan van Eyck, Bebådelsen. Bilden klistras i en nedsänkt spegel, som på äldre praktband.</figcaption></figure>
+    <figure><div class="par"><div class="om o3"><div class="hel2"><div class="pic" data-k="4-1">Brueghel</div></div><div class="band"><b>Bibeln</b><i>Berättelserna som formade världen</i><u>I · Gamla testamentet</u></div></div><div class="om o3"><div class="hel2"><div class="pic" data-k="38-1">van Eyck</div></div><div class="band"><b>Bibeln</b><i>Berättelserna som formade världen</i><u>II · Nya testamentet</u></div></div></div>
+      <figcaption><b>3 Bild.</b> Skyddsomslag med målningen över tre fjärdedelar och titeln i ett band under. Syns bäst i bokhandel och som liten bild på Amazon. Kräver att bildvalet håller för beskärning.</figcaption></figure>
+    <figure><div class="kas"><span>Bibeln · I · Gamla testamentet</span><span>Bibeln · II · Nya testamentet</span></div>
+      <figcaption><b>Kassett.</b> De två volymerna i en gemensam kassett som julutgåva 2028. Ryggarna bildar ett par. Kassetten gör paketet till en gåva och brukar tåla ett högre pris, men den ökar fraktvikten.</figcaption></figure>
+  </div>
+  <p class="small muted" style="max-width:52em;margin:18px 0 70px">Min rekommendation är förslag 2 för bokhandelsutgåvan och förslag 1 för en numrerad förstaupplaga. Förslag 3 är starkast i en nätbutik men bryter mest mot Kulturkanons utseende. Jag har inte Kulturkanons eget omslag framför mig, så släktskapen behöver ni bedöma.</p>
+</section>
+
+</main>
+
+<footer><div class="wrap">Kaffeförlaget · internt arbetsmaterial · <a href="/bibel2027">tillbaka till presentationen</a>. Bilderna visas från Wikimedia Commons och är arbetsbilder, inte tryckunderlag.</div></footer>
+
+<script>
+// Bildkarta: berättelse-uppslag → fil på Wikimedia Commons (tre tecken katalog + filnamn), eller = följt av hel adress.
+// Framtagen 20 december 2026 genom sökning på Commons och kontroll av att varje bild laddas.
+const IMG = (function (rader) {
+  var m = {};
+  rader.trim().split("\n").forEach(function (r) { var i = r.indexOf("\t"); m[r.slice(0, i)] = r.slice(i + 1); });
+  return m;
+})(`
+1-1	aacEurope_a_Prophecy_copy_K_plate_01.jpg
+1-2	55bMichelangelo_-_Creation_of_Adam_(cropped).jpg
+1-3	228Jan_Brueghel_(I)_-_Garden_of_Eden_-_WGA03559.jpg
+2-1	aabAlbrecht_Dürer,_Adam_and_Eve,_1504,_Engraving.jpg
+2-2	bbdLucas_Cranach_d.Ä._-_Adam_und_Eva_(Courtauld_Institute_of_Art).jpg
+2-3	=https://upload.wikimedia.org/wikipedia/commons/3/37/Masaccio-TheExpulsionOfAdamAndEveFromEden-Restoration.jpg
+3-1	550Ghent_Altarpiece_Google_Art_Project.jpg
+3-2	551Peter_Paul_Rubens_-_Cain_slaying_Abel_(Courtauld_Institute).jpg
+3-3	cc9The_Body_of_Abel_Found_by_Adam_and_Eve_by_William_Blake_c1826_Tate.jpg
+4-1	dd1Jan_Brueghel_the_Elder_-_The_Entry_of_the_Animals_into_Noah's_Ark_-_Google_Art_Project.jpg
+4-2	448Sistine_Chapel_ceiling_-_Deluge_(5387917576).jpg
+4-3	330Noah's_Ark_by_Edward_Hicks,_1846_(Philadelphia_museum_of_art).jpg
+5-1	ffcPieter_Bruegel_the_Elder_-_The_Tower_of_Babel_(Vienna)_-_Google_Art_Project_-_edited.jpg
+5-2	33aPieter_Bruegel_the_Elder_-_The_Tower_of_Babel_(Rotterdam)_-_Google_Art_Project_-_edited.jpg
+5-3	77eConfusion_of_Tongues_(89393754).jpg
+6-1	00bAngelsatmamre-trinity-rublev-1410.jpg
+6-2	ddcRembrandt_van_Rijn,_Abraham_Entertaining_the_Angels,_1656,_NGA_9956.jpg
+6-3	11dAbraham_y_los_tres_ángeles.jpg
+7-1	335Hagar_in_the_Wilderness_MET_DT2013.jpg
+7-2	bb6Abraham_Casting_Out_Hagar_and_Ishmael_MET_DP814516.jpg
+7-3	664Guercino_Abramo_ripudia_Agar.jpg
+8-1	ee1John_Martin_-_Sodom_and_Gomorrah.jpg
+8-2	88aAlbrecht_Dürer_-_Lot_und_seine_Töchter_(NGA).jpg
+8-3	009The_Burning_of_Sodom_(formerly_"The_Destruction_of_Sodom")_MET_DT2014.jpg
+9-1	660Sacrifice_of_Isaac-Caravaggio_(Uffizi).jpg
+9-2	bb1Rembrandt_van_Rijn,_Abraham's_Sacrifice,_1655,_NGA_9957.jpg
+9-3	668Lorenzo_Ghiberti,_The_Sacrifice_of_Isaac,1401-2,_Florence,_Bargello.jpg
+10-1	556La_vision_après_le_sermon_(Paul_Gauguin).jpg
+10-2	77fRembrandt_-_Jacob_Wrestling_with_the_Angel_-_Google_Art_Project.jpg
+10-3	eeaBlake_jacobsladder.jpg
+11-1	cc9Diego_Velázquez_065.jpg
+11-2	aa2Rembrandt_-_Jacob_Blessing_the_Children_of_Joseph_-_WGA19117.jpg
+11-3	cc0Jacopo_Pontormo_-_Joseph_in_Egypt_-_WGA18079.jpg
+12-1	666Moisés_salvado_de_las_aguas_(El_Veronés).jpg
+12-2	44aTriptyque_du_Buisson_ardent_(1475-1476).JPG
+12-3	998Sir_Lawrence_Alma-Tadema_-_The_finding_of_Moses.jpg
+13-1	ff3Joseph_Mallord_William_Turner_-_The_Fifth_Plague_of_Egypt_-_Google_Art_Project.jpg
+13-2	88aMartin,_John_-_The_Seventh_Plague_-_1823.jpg
+13-3	551Poussin-CrossingOfTheRedSea.jpg
+14-1	44aRembrandt_Harmensz._van_Rijn_079.jpg
+14-2	116Nicolas_Poussin_-_The_Adoration_of_the_Golden_Calf_-_WGA18293.jpg
+14-3	559Michelangelo's_Moses_(Rome).jpg
+15-1	339La_Manne_-_Nicolas_Poussin_-_Musée_du_Louvre_Peintures_INV_7275.jpg
+15-2	ee8Peter_Paul_Rubens_-_The_Brazen_Serpent.jpg
+15-3	775Signorelli,_Luca_-_Moses's_Testament_and_Death_-_1481-82.jpg
+16-1	222Jean_Fouquet._La_Prise_de_Jéricho_par_Josué_(enluminure,_détails).jpg
+16-2	aa4Tissot_Drawing_183_The_seven_trumpets_of_Jericho_(Joshua_6_13)_for_Brunoff_174_Les_trompettes_de_Jéricho.jpg
+16-3	eed046.The_Walls_of_Jericho_Fall_Down.jpg
+17-1	661Giaele_e_Sisara_(ca.1620)_-_Artemisia_Gentileschi_(Museum_of_Fine_Arts,_Budapest).jpg
+17-2	=https://upload.wikimedia.org/wikipedia/commons/4/4e/Rembrandt_-_Jael_and_Sisera%2C_WA1950.51.jpg
+17-3	440053.Deborah_Praises_Jael.jpg
+18-1	880Samson_and_Delilah_by_Rubens.jpg
+18-2	11fThe_Blinding_of_Samson_(SM_1383).png
+18-3	99cLovis_Corinth_-_Der_geblendete_Simson_-_Google_Art_Project.jpg
+19-1	aa8Nicolas_Poussin_-_L'Été_ou_Ruth_et_Booz.jpg
+19-2	116HarvestersRestingRuthBoazMillet.jpg
+19-3	dd21795-William-Blake-Naomi-entreating-Ruth-Orpah.jpg
+20-1	77dErnst_Josephson._-_David_och_Saul.JPG
+20-2	cc8Saul_and_David_by_Rembrandt_Mauritshuis_621.jpg
+20-3	441Salvator_Rosa_-_The_Shade_of_Samuel_Appears_to_Saul_-_WGA20058.jpg
+21-1	778David_con_la_cabeza_de_Goliat_(Caravaggio).jpg
+21-2	ff6David_with_the_Head_of_Goliath-Caravaggio_(1610).jpg
+21-3	ff7Donatello,_David,_bronze,_1435-40,_Florence,_Bargello,_detail.jpg
+22-1	22cRembrandt_Harmensz._van_Rijn_016.jpg
+22-2	663Massys,_Jan_-_David_et_Bethsabée,_1562,_INV_1446_;_MN_85.jpg
+22-3	11dNathan_Admonishing_David_MET_DP800564.jpg
+23-1	772Utrecht104.jpg
+23-2	fffLuttrellPsalterFol202vGeoffLutrellMounted.jpg
+23-3	776Anatomical_Man.jpg
+24-1	556Le_Jugement_de_Salomon_-_1649_-_Nicolas_Poussin_-_Louvre_-_INV_7277_;_MR_2316_(2).jpg
+24-2	881Claude_Lorrain_008.jpg
+24-3	221Piero_della_Francesca_-_2a._Procession_of_the_Queen_of_Sheba_-_WGA17488.jpg
+25-1	eedDante_gabriel_rossetti,_l'amata_(la_sposa),_1865-66FXD.jpg
+25-2	882Gustave_Moreau_-_Song_of_Songs_(Cantique_des_Cantiques)_-_Google_Art_Project.jpg
+25-3	44dGod_the_Geometer.jpg
+26-1	ff7Pieter_Claesz_-_Vanitas_Still_Life_-_943_-_Mauritshuis.jpg
+26-2	ddfHarmen_Steenwijck_-_Vanitas_Still-Life_-_WGA21768.jpg
+26-3	aaeStillLifeWithASkull.jpg
+27-1	116Blake_Job_Evil_Dreams_Detail_bb421_1_13-12_ps_300.jpg
+27-2	335Georges_de_La_Tour_044.jpg
+27-3	77aLéon_Bonnat_-_Job.jpg
+28-2	777Dieric_Bouts_-_Altaarstuk_van_het_Heilig_Sacrament.jpg
+28-3	cc9Giuseppe_Angeli,_Elijah_Taken_Up_in_a_Chariot_of_Fire,_c._1740-1755,_NGA_41685.jpg
+29-1	44bEdward_Hicks,_Peaceable_Kingdom,_c._1834,_NGA_59908.jpg
+29-2	eecJesaja_(Michelangelo).jpg
+29-3	=https://upload.wikimedia.org/wikipedia/commons/2/2a/Raffaello%2C_profeta_isaia.jpg
+30-1	223Rembrandt_Harmensz._van_Rijn_-_Jeremia_treurend_over_de_verwoesting_van_Jeruzalem_-_Google_Art_Project.jpg
+30-2	dd9Jews_Mourning_in_Exile_-_Eduard_Bendemann_-_Wallraf-Richartz-Museum_&_Fondation_Corboud-6071_(without_frame).jpg
+30-3	88fTissot_The_Flight_of_the_Prisoners.jpg
+31-1	11eRaphael_-_Ezekiel's_Vision.jpg
+31-2	774The_Vision_of_The_Valley_of_The_Dry_Bones.jpg
+31-3	ddeWilliam_Blake_Ezekiel's_Vision_ca_1803-5_Boston_Museum.jpg
+32-1	00eRembrandt-Belsazar.jpg
+32-2	225Sir_Peter_Paul_Rubens_-_Daniel_in_the_Lions'_Den_-_Google_Art_Project.jpg
+32-3	dd3Briton_Riviere_-_Daniel's_Answer_to_the_King_(Manchester_Art_Gallery).jpg
+33-1	444Pieter_Lastman_-_Jonah_and_the_Whale_-_Google_Art_Project.jpg
+33-2	ffaJan_Brueghel_the_Elder-Jonas_entsteigt_dem_Rachen_des_Walfisches.JPG
+33-3	=https://upload.wikimedia.org/wikipedia/commons/d/d0/Prophet_Jonah.jpg
+34-1	bbfGentileschi,_Artemisia_-_Esther_before_Ahasuerus_-_c._1628–1635.jpg
+34-2	ff4Rembrandt_Harmensz_van_Rijn_-_Ahasuerus,_Haman_and_Esther_-_Google_Art_Project.jpg
+34-3	775Aert_de_Gelder_-_Esther_and_Mordecai_293673.jpg
+35-1	55aJohn_Singer_Sargent_-_Frieze_of_the_Prophets_-_37.45_-_Museum_of_Fine_Arts.jpg
+35-2	ccf136.The_Prophet_Amos.jpg
+35-3	11dSistine_Chapel_ceiling_02_(brightened).jpg
+36-1	ee2Judith_1_(cropped).jpg
+36-2	bb7Judit_decapitando_a_Holofernes,_por_Artemisia_Gentileschi.jpg
+36-3	77fLucas_Cranach_the_Elder_-_Judith_with_the_Head_of_Holofernes_-_Google_Art_Project.jpg
+37-1	115Workshop_of_Andrea_del_Verrocchio._Tobias_and_the_Angel._33x26cm._1470-75._NG_London.jpg
+37-2	112Jacopo_Robusti,_called_Tintoretto_-_Susanna_and_the_Elders_-_Google_Art_Project.jpg
+37-3	bb9Rembrandt_Harmensz._van_Rijn_154.jpg
+38-1	ffbAnnunciation_-_Jan_van_Eyck_-_1434_-_NG_Wash_DC.jpg
+38-2	ffbLa_Anunciación_(Fra_Angelico-Prado).jpg
+38-3	008Dante_Gabriel_Rossetti_-_Ecce_Ancilla_Domini!_-_Google_Art_Project.jpg
+39-1	664Geertgen_tot_Sint_Jans,_The_Nativity_at_Night,_c_1490.jpg
+39-2	88aEl_Greco_(Domenikos_Theotokopoulos)_-_The_Adoration_of_the_Shepherds_(ca._1605–10)_-_Metropolitan_Museum_of_Art.jpg
+39-3	55bL'adoration_des_bergers.jpg
+40-1	bbeAnbetung_der_Könige_(Bruegel,_1564)_–_cropped.jpg
+40-2	557The_Adoration_of_the_Magi_MET_DT3.jpg
+40-3	553Rembrandt_van_Rijn,_Landscape_with_the_Rest_on_the_Flight_into_Egypt.jpg
+41-1	882Rembrandt_-_Simeon_in_the_Temple_DSC6899.jpg
+41-2	bb9Het_loflied_van_Simeon,_Rembrandt_van_Rijn,_1631,_Mauritshuis,_The_Hague.jpg
+41-3	664Albrecht_Dürer_-_Jesus_among_the_Doctors_-_Google_Art_Project.jpg
+42-1	55aPiero_della_Francesca_-_Baptism_of_Christ_-_WGA17595.jpg
+42-2	77aSalome_with_the_Head_of_John_the_Baptist-Caravaggio_(1610).jpg
+42-3	=https://upload.wikimedia.org/wikipedia/commons/3/3c/Aubrey_Beardsley_-_The_Climax.jpg
+43-1	337Duccio_-_The_Temptation_on_the_Mount.jpg
+43-2	117Christ_in_the_Wilderness_-_Ivan_Kramskoy_-_Google_Cultural_Institute.jpg
+43-3	00d05_Tentaciones_de_Cristo_(Botticelli).jpg
+44-1	ee6Duccio_di_Buoninsegna,_The_Calling_of_the_Apostles_Peter_and_Andrew,_1308-1311,_NGA_282.jpg
+44-2	559Caravaggio_—_The_Calling_of_Saint_Matthew.jpg
+44-3	cccRaphael_-_The_Miraculous_Draft_of_Fishes_-_Google_Art_Project.jpg
+45-1	996Bloch-SermonOnTheMount.jpg
+45-2	996Lorrain,_Claude_-_The_Sermon_on_the_Mount_(Frick_Collection;_c._1656).jpg
+45-3	55eFra_Angelico,_Sermon_on_the_Mount,_1446-43;_Convent_of_San_Marco,_Florence.jpg
+46-1	ee0Paolo_Veronese_008.jpg
+46-2	ff3Rembrandt_Christ_in_the_Storm_on_the_Lake_of_Galilee.jpg
+46-3	cc3Eugène_Delacroix_-_Christ_on_the_Sea_of_Galilee_-_Google_Art_Project_(27796212).jpg
+47-1	bb1Vincent_van_Gogh_-_The_Good_Samaritan,_1890_-_Google_Art_Project.jpg
+47-2	55cB090_Rembrandt,_state_4_of_4.jpg
+47-3	11aJacopo_Bassano_-_The_Good_Samaritan_-_Google_Art_Project.jpg
+48-1	993Rembrandt_Harmensz_van_Rijn_-_Return_of_the_Prodigal_Son_-_Google_Art_Project.jpg
+48-2	11dReturn_of_the_Prodigal_Son_1667-1670_Murillo.jpg
+48-3	229Rembrandt_van_Rijn,_Return_of_the_Prodigal_Son,_1636,_NGA_857.jpg
+49-1	ee8Cristo_en_casa_de_Marta_y_María,_by_Diego_Velázquez.jpg
+49-2	44fJohannes_(Jan)_Vermeer_-_Christ_in_the_House_of_Martha_and_Mary_-_Google_Art_Project.jpg
+49-3	773The_Penitent_Magdalen_MET_DT7252.jpg
+50-1	999Pieter_Bruegel_the_Elder_-_Christ_and_the_Woman_Taken_in_Adultery_-_WGA03469.jpg
+50-2	44aRembrandt_Christ_and_the_Woman_Taken_in_Adultery.jpg
+50-3	116Christ_and_the_Adulteress_MET_DP280360.jpg
+51-1	ff4Sebastiano_del_Piombo,_The_Raising_of_Lazarus.jpg
+51-2	66aDe_opwekking_van_Lazarus_(naar_Rembrandt)_-_s0169V1962_-_Van_Gogh_Museum.jpg
+51-3	bb5The_Raising_of_Lazarus,_small_plate_MET_MM10463.jpg
+52-1	bbbEl_Greco_13.jpg
+52-2	112Giotto_di_Bondone_-_No._26_Scenes_from_the_Life_of_Christ_-_10._Entry_into_Jerusalem_-_WGA09206.jpg
+52-3	885Christ's_Entry_into_Brussels_in_1889.jpg
+53-1	448The_Last_Supper_-_Leonardo_Da_Vinci_-_High_Resolution_32x16.jpg
+53-2	777Dieric_Bouts_-_Altaarstuk_van_het_Heilig_Sacrament.jpg
+54-1	aa3Mantegna,_Andrea_-_Agony_in_the_Garden_-_National_Gallery,_London.jpg
+54-2	eefGiotto_-_Scrovegni_-_-31-_-_Kiss_of_Judas.jpg
+54-3	009Caravaggio_-_The_Taking_of_Christ_restored.jpg
+55-1	aa8Rembrandt_Harmensz._van_Rijn_012.jpg
+55-2	11bGerrit_van_Honthorst_-_The_Denial_of_St._Peter_-_71.78_-_Minneapolis_Institute_of_Arts.jpg
+55-3	=https://upload.wikimedia.org/wikipedia/commons/f/fe/%27The_Denial_of_Peter%27_by_Carl_Heinrich_Bloch.jpg
+56-1	881Ecce_Homo_(SM_1577).png
+56-2	33eMunkacsy_Mihaly_Christ_before_Pilate.jpg
+56-3	cc6What_is_truth.jpg
+57-1	ee2Isenheim_Altarpiece_-_In_situ_(cropped).jpg
+57-2	dd7Cristo_crucificado.jpg
+57-3	881Rembrandt_The_Three_Crosses_1653.jpg
+58-1	ff2The_Body_of_the_Dead_Christ_in_the_Tomb_(Holbein_der_Jüngere)_Basel.jpg
+58-2	55aEl_Descendimiento,_by_Rogier_van_der_Weyden,_from_Prado_in_Google_Earth.jpg
+58-3	ff4The_dead_Christ_and_three_mourners,_by_Andrea_Mantegna.jpg
+59-1	=https://upload.wikimedia.org/wikipedia/commons/c/c2/Resurrection.JPG
+59-2	553Titian_-_Noli_me_Tangere_-_Google_Art_Project.jpg
+59-3	77eDisciples_running_by_EB.jpg
+60-1	44d1602-3_Caravaggio,Supper_at_Emmaus_National_Gallery,_London.jpg
+60-2	66cDer_ungläubige_Thomas_-_Michelangelo_Merisi,_named_Caravaggio.jpg
+60-3	998Rembrandt_The_Supper_at_Emmaus.jpg
+61-1	dd3Pentecostés_(El_Greco,_c._1600)_Prado.jpg
+61-2	667Rembrandt_The_Ascension_1636_Oil_on_canvas_Alte_Pinakothek_Munich_Germany.jpg
+61-3	77eGiotto._Pentecost._1320-25_National_Gallery,_London..jpg
+62-1	447Pieter_Bruegel_d._Ä._019.jpg
+62-2	667Conversion_on_the_Way_to_Damascus-Caravaggio_(c.1600-1).jpg
+62-3	775Rembrandt-Lapidation-Saint-Étienne-MBA-Lyon.jpg
+63-1	ee7Raphael_-_St_Paul_Preaching_at_Athens_c.1515-6.jpg
+63-2	aa9Saint_Paul,_Rembrandt_van_Rijn_(and_Workshop?),_c._1657.jpg
+63-3	55dSt._Paul_in_Prison_by_Rembrandt_-_Staatsgalerie_-_Stuttgart_-_Germany_2017.jpg
+64-1	aacAnn_Arbor,_University_of_Michigan_P.Mich.inv._6238_(Papyrus_46)_fol._142r_-_2_Corinthians_11,33-12,9.jpg
+64-2	33cRembrandt_Harmensz._van_Rijn_-_Zelfportret_als_de_apostel_Paulus_-_Google_Art_Project.jpg
+64-3	220Valentin_de_Boulogne_-_Saint_Paul_Writing_His_Epistles_-_BF.1991.4_-_Museum_of_Fine_Arts.jpg
+65-1	bb4Entrega_de_las_llaves_a_San_Pedro_(Perugino).jpg
+65-2	bb3The_Tribute_Money_by_Masaccio.jpg
+65-3	ffa13_Estancia_de_Heliodoro_(Liberación_de_San_Pedro).jpg
+66-1	770Albrecht_Dürer,_The_Four_Horsemen,_1498,_NGA_142352.jpg
+66-2	667William_Blake_-_The_Great_Red_Dragon_and_the_Woman_Clothed_with_the_Sun_-_Google_Art_Project.jpg
+66-3	44aTapisserie_de_l'apocalypse.jpg
+67-1	cc9Das_Jüngste_Gericht_(Memling).jpg
+67-2	118Last_Judgement_(Michelangelo).jpg
+67-3	119Ghent_Altarpiece_-_Adoration_of_the_Mystic_Lamb.jpg
+`);
+function bildUrl(nyckel, bredd) {
+  var c = IMG[nyckel];
+  if (!c) return "";
+  if (c.charAt(0) === "=") return c.slice(1);
+  var f = encodeURIComponent(c.slice(3));
+  return "https://thumb.wikimedia.org/wikipedia/commons/thumb/" + c.charAt(0) + "/" + c.slice(1, 3) + "/" + f + "/" + bredd + "px-" + f;
+}
+function bildSida(nyckel) {
+  var c = IMG[nyckel];
+  if (!c) return "";
+  var namn = c.charAt(0) === "=" ? decodeURIComponent(c.slice(c.lastIndexOf("/") + 1)) : c.slice(3);
+  return "https://commons.wikimedia.org/wiki/File:" + encodeURIComponent(namn);
+}
+
+// Bilder till de öppna alternativen (sökta på Commons och kontrollerade att de laddas, 20 december).
+(function (rader) { rader.trim().split("\n").forEach(function (r) { var i = r.indexOf("\t"); IMG[r.slice(0, i)] = r.slice(i + 1); }); })(`
+3-A	99eAlbrecht_Dürer,_Cain_Killing_Abel,_1511,_NGA_6789.jpg
+11-A	22bRembrandt_Workshop,_Joseph_Accused_by_Potiphar's_Wife,_1655,_NGA_86.jpg
+12-A	668Sébastien_Bourdon,_The_Finding_of_Moses,_c._1655-1660,_NGA_46164.jpg
+14-A	bb6De_dans_om_het_gouden_kalf_Rijksmuseum_SK-A-3841.jpeg
+15-A	dd4Bacchiacca,_The_Gathering_of_Manna,_1540-1555,_NGA_41614.jpg
+18-A	33aSimson_en_Delila_Rijksmuseum_SK-A-1627.jpeg
+21-A	99eAndrea_del_Castagno,_David_with_the_Head_of_Goliath,_c._1450-1455,_NGA_1145.jpg
+22-A	ff0The_Toilet_of_Bathsheba_MET_DP145915.jpg
+33-A	eebJonah_Cast_Up,_280-290_CE,_marble,_late_Roman,_Asia_Minor,_Cleveland_Museum_of_Art.jpg
+39-A	eeaGiorgione_-_Adoration_of_the_Shepherds_-_National_Gallery_of_Art.jpg
+40-A	dd2Sandro_Botticelli,_The_Adoration_of_the_Magi,_c._1478-1482,_NGA_24.jpg
+42-A	bb6Andrea_Solario_-_Salome_with_the_Head_of_St_John_the_Baptist_-_Metropolitan_Museum_of_Art.jpg
+43-A	ee1Juan_de_Flandes,_The_Temptation_of_Christ,_c._1500-1504,_NGA_50726.jpg
+45-A	11eJan_Brueghel_the_Elder_-_The_Sermon_on_the_Mount_-_Google_Art_Project.jpg
+46-A	66dMaster_of_the_Catholic_Kings,_The_Marriage_at_Cana,_c._1495-1497,_NGA_41655.jpg
+51-A	aa3Rembrandt_Harmensz._van_Rijn_-_The_Raising_of_Lazarus_-_Google_Art_Project.jpg
+53-A	77cUgolino_da_siena,_ultima_cena,_1330-35_ca..JPG
+54-A	660Benvenuto_di_Giovanni,_The_Agony_in_the_Garden,_probably_1491,_NGA_460.jpg
+57-A	884Matthias_Grünewald,_The_Small_Crucifixion,_c._1511-1520,_NGA_46118.jpg
+59-A	886Perugino,_resurrezione,_forse_predella_della_pala_chigi_a_siena,_1502_ca..JPG
+60-A	112The_Supper_at_Emmaus_MET_DP120945.jpg
+62-A	44aJacopo_Tintoretto,_The_Conversion_of_Saint_Paul,_c._1544,_NGA_46142.jpg
+65-A	003Lorenzo_Monaco,_Christ_Giving_the_Keys_to_Saint_Peter,_c._1395-1400,_NGA_45750.jpg
+67-A	77cJan_van_Eyck_-_Diptych_-_Crop.jpg
+`);
+
+(function(){
+  "use strict";
+  var NAMN={A1:["A1 Oxblod","Saklig ton i Kulturkanons form"],A2:["A2 Skog","Saklig ton, djupgrönt och mässing"],A3:["A3 Rubrik","Saklig ton, röda rubriker och ram"],
+            B1:["B1 Marginal","Faktadriven ton, fakta i marginalen"],B2:["B2 Band","Faktadriven ton, fakta som band"],B3:["B3 Lexikon","Faktadriven ton, tät tvåspalt"],
+            C1:["C1 Luft","Essä, en spalt, stor grad"],C2:["C2 Mitt","Essä, centrerad"],C3:["C3 Kant","Essä, bild i ytterkant"],
+            F1:["Full längd","Kain och Abel som i boken, omkring 900 ord, i form A1"]};
+  var DEL={A:["Del 1","Urhistorien","Elva kapitel i Första Moseboken, från skapelsen till språkförbistringen. Berättelserna hör inte hemma i någon bestämd tid. De handlar om varför världen ser ut som den gör.",[[1,"Skapelsen",16],[2,"Adam och Eva",22],[3,"Kain och Abel",28],[4,"Noa och floden",34],[5,"Babels torn",40]],14],
+           C:["Del 2","Fäderna","Från och med kapitel tolv följer Första Moseboken en enda släkt i fyra led: Abraham, Isak, Jakob och Josef.",[[6,"Abraham och löftet",48],[7,"Hagar och Ismael",54],[8,"Sodom och Lots hustru",60],[9,"Isaks offer",66],[10,"Jakob: stegen och brottningen",72],[11,"Josef och hans bröder",78]],46]};
+  DEL.B=DEL.A; DEL.F=DEL.A;
+  var KAINDEL=DEL.A, lage="kain";
+  function helhet(L){
+    var d=(lage==="kain")?KAINDEL:DEL[L];
+    return '<div class="hel"><div class="bocker"><div class="bok"><b>Bibeln</b><i>Berättelserna som<br>formade världen<br>Gamla testamentet</i><u>I</u></div><div class="bok"><b>Bibeln</b><i>Berättelserna som<br>formade världen<br>Nya testamentet</i><u>II</u></div></div>'+
+      '<p>Helheten i den här formen: omslagen till de två volymerna, en delöppnare och därefter kapitlet på tre uppslag. Omslaget här är klotbandet. Tre omslagsförslag finns <a href="#omslag">längst ned</a>.</p></div>'+
+      '<div class="upp delopp"><div class="sida panel"><span class="dl">'+d[0]+'</span><h3>'+d[1]+'</h3><hr><p>'+d[2]+'</p></div>'+
+      '<div class="sida lista"><table><tr><th>Nr</th><th>Berättelse</th><th>Sida</th></tr>'+d[3].map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>';}).join('')+'</table><div class="fot"><span>Gamla testamentet</span><span>'+(d[4]+1)+'</span></div></div></div>';
+  }
+  var val=document.getElementById("val");
+  function byt(k){
+    var L=k.charAt(0), v=k.charAt(1);
+    Array.prototype.forEach.call(val.querySelectorAll("button"),function(b){b.setAttribute("aria-pressed",b.getAttribute("data-k")===k);});
+    Array.prototype.forEach.call(document.querySelectorAll(".kap"),function(a){
+      var s=a.getAttribute("data-s"), on=a.getAttribute("data-l")===L&&(!s||s===lage); a.classList.toggle("on",on);
+      if(on){ a.classList.remove("v1","v2","v3"); a.classList.add("v"+v); a.querySelector(".vn").textContent=NAMN[k][0]; a.querySelector(".vd").textContent=NAMN[k][1];
+        var h=a.querySelector(".helhet"); if(!h.firstChild) h.innerHTML=helhet(L); ladda(a); }
+    });
+    nu=k; try{history.replaceState(null,"","#"+k);}catch(e){}
+  }
+  var nu="A1", lg=document.getElementById("lage");
+  lg.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return; lage=b.getAttribute("data-s");
+    Array.prototype.forEach.call(lg.querySelectorAll("button"),function(x){x.setAttribute("aria-pressed",x===b);}); byt(nu);});
+  ladda(document.getElementById("omslag"));
+  Array.prototype.forEach.call(document.querySelectorAll(".ordrad"),function(p){
+    var art=p.closest("article"), n=[1,2,3].map(function(i){var el=art.querySelector('[data-rakna="'+i+'"]');return el?el.textContent.trim().split(/\s+/).length:0;});
+    var ing=art.querySelector(".ing"); if(ing) n[0]+=ing.textContent.trim().split(/\s+/).length;
+    p.textContent="Omfång: "+n.join(" + ")+" = "+(n[0]+n[1]+n[2])+" ord på tre uppslag. Mallen anger 350 + 300 + 250.";});
+  val.addEventListener("click",function(e){var b=e.target.closest("button");if(b){byt(b.getAttribute("data-k"));var t=document.querySelector(".tw");window.scrollTo({top:t.offsetTop+t.offsetHeight-50});}});
+  function ladda(art){
+    Array.prototype.forEach.call(art.querySelectorAll(".pic[data-k]"),function(el){
+      var u=bildUrl(el.getAttribute("data-k"),960); el.removeAttribute("data-k"); if(!u) return;
+      var im=new Image(); im.alt=el.textContent; im.referrerPolicy="no-referrer"; im.onload=function(){el.textContent="";el.appendChild(im);}; im.src=u;
+    });
+  }
+  var start=(location.hash||"#A1").slice(1).toUpperCase(); if(start==="OMSLAG") start="A1";
+  byt(NAMN[start]?start:"A1");
+})();
+</script>
+</body>
+</html>
