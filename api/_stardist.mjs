@@ -3,8 +3,8 @@
 // Miljövariabler i Vercel:
 //   STARDIST_API_USER, STARDIST_API_PASS – användarnamn och lösenord för API-nyckeln
 //   STARDIST_TEST=true                    – skicka som testorder (tas bort av Stardist, skickas aldrig)
-//   STARDIST_SHIP_OMBUD, STARDIST_SHIP_HEM – valfritt: shippingMethodId för respektive val i kassan
-//                                            (lista: GET /v2/ValueLists/ShippingMethods). Tomt = Stardist väljer.
+//   STARDIST_SHIP_OMBUD, STARDIST_SHIP_HEM – valfritt: shippingMethodId för respektive val i kassan.
+//                                            Standard: ombud 1100 (PostNord MyPack Collect), hem 1101 (MyPack Home).
 // Saknas nyckeln loggas ordern bara, och den läggs in manuellt i Report.
 const API = 'https://api.sdist.se/v2';
 
@@ -28,10 +28,10 @@ export function stardistOrder(order) {
     price: r.antal ? Math.round((r.pris_inkl_moms / r.antal) * 100) / 100 : 0,
     vatPercent: 6,
     description: r.namn,
-    externalOrderLineNumber: `${order.ordernummer}-${i + 1}`,
+    externalOrderLineNumber: i + 1, // måste vara ett heltal (int32) enligt Stardists API
   }));
-  if (frakt > 0) rader.push({ lineType: 2, orderQuantity: 1, price: frakt, vatPercent: 6, description: 'Frakt', externalOrderLineNumber: `${order.ordernummer}-frakt` });
-  const ship = order.frakt === 'hem' ? process.env.STARDIST_SHIP_HEM : process.env.STARDIST_SHIP_OMBUD;
+  if (frakt > 0) rader.push({ lineType: 2, orderQuantity: 1, price: frakt, vatPercent: 6, description: 'Frakt', externalOrderLineNumber: rader.length + 1 });
+  const ship = order.frakt === 'hem' ? (process.env.STARDIST_SHIP_HEM || 1101) : (process.env.STARDIST_SHIP_OMBUD || 1100);
   const body = {
     isTest: process.env.STARDIST_TEST === 'true',
     externalOrderId: order.ordernummer,
@@ -48,15 +48,15 @@ export function stardistOrder(order) {
 
 export async function tillStardist(order) {
   const user = process.env.STARDIST_API_USER, pass = process.env.STARDIST_API_PASS;
-  if (!user || !pass) { console.log('Stardist API ej konfigurerat – lägg in ordern manuellt i Report:', order.ordernummer); return null; }
+  if (!user || !pass) { console.log('Stardist API ej konfigurerat – lägg in ordern manuellt i Report:', order.ordernummer); return { ejKonfigurerat: true }; }
   const auth = 'Basic ' + Buffer.from(`${user}:${pass}`).toString('base64');
 
   // Samma Stripe-händelse kan komma flera gånger: kontrollera om ordern redan finns hos Stardist.
   const finns = await fetch(`${API}/Orders/GetByExternalOrderIds?ExternalOrderIds=${encodeURIComponent(order.ordernummer)}`, { headers: { authorization: auth } });
   if (finns.ok) {
     const j = await finns.json().catch(() => null);
-    const lista = j?.data || j?.items || (Array.isArray(j) ? j : []);
-    if (lista.length) { console.log('Ordern finns redan hos Stardist', order.ordernummer); return lista[0]; }
+    const lista = j?.result?.data || j?.data || (Array.isArray(j) ? j : []); // svar: { message, result: { data: [...] } }
+    if (lista.length) { console.log('Ordern finns redan hos Stardist', order.ordernummer); return { fannsRedan: true, stardistOrdernr: lista[0]?.orderNumber ?? null }; }
   }
 
   const res = await fetch(`${API}/Orders/Place`, {
@@ -66,6 +66,7 @@ export async function tillStardist(order) {
   });
   const text = await res.text();
   if (!res.ok) throw new Error(`Stardist svarade ${res.status}: ${text.slice(0, 500)}`);
-  console.log('Order skickad till Stardist', order.ordernummer, text.slice(0, 200));
-  return text;
+  let svar = null; try { svar = JSON.parse(text)?.result; } catch {}
+  console.log('Order skickad till Stardist', order.ordernummer, 'Stardist ordernr', svar?.orderNumber, 'test:', process.env.STARDIST_TEST === 'true');
+  return { skickad: true, stardistOrdernr: svar?.orderNumber ?? null };
 }
