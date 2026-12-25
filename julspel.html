@@ -309,7 +309,7 @@ function rita(html){stoppaTimer();clearTimeout(bombT);if(typeof pa!=='undefined'
 // ---------- skärmar ----------
 function start(){
   rita('<section class="hero stack"><div class="krans">Svenska Kulturkanon presenterar</div><h1>Kanon&shy;kalaset</h1><p class="lead">Julspelet om verken som skapade Sverige. Samla familjen i lag – en telefon räcker, den går runt.</p><div class="band"></div>'+
-  (liveAterupta()?'<button class="knapp rod" data-lv="ater">Fortsätt spelet med telefonerna (rum '+L.rum+')</button>':'')+(S.igang?'<button class="knapp" data-g="meny">Fortsätt spelet</button><button class="knapp ljus" data-nytt>Starta nytt spel</button>':'<button class="knapp" data-g="lagen">Kom igång – en telefon</button>')+'<button class="knapp ljus" data-lv="lagen">Spela med flera telefoner (QR-kod)</button><div class="lag" style="grid-template-columns:minmax(0,1fr) auto"><input id="rumkod" maxlength="4" placeholder="Har du en rumskod?" autocapitalize="characters" style="text-transform:uppercase"><button class="knapp" style="width:auto" data-lv="ga">Gå med</button></div>'+
+  (liveAterupta()?'<button class="knapp rod" data-lv="ater">Fortsätt spelet med telefonerna (rum '+L.rum+')</button>':'')+(S.igang?'<button class="knapp" data-g="meny">Fortsätt spelet</button><button class="knapp ljus" data-nytt>Starta nytt spel</button>':'<button class="knapp" data-g="lagen">Kom igång – en telefon</button>')+'<button class="knapp ljus" data-lv="lagen">Spela med flera telefoner (QR-kod)</button><button class="knapp ljus" data-ut="ny">Utmana på distans</button><div class="lag" style="grid-template-columns:minmax(0,1fr) auto"><input id="rumkod" maxlength="4" placeholder="Har du en rumskod?" autocapitalize="characters" style="text-transform:uppercase"><button class="knapp" style="width:auto" data-lv="ga">Gå med</button></div>'+
   '<p class="sma">Tips: lägg telefonen mitt på bordet och höj volymen så att alla hör när tiden tar slut.</p></section>'+fot());
 }
 function fot(){return '<div class="fot sma">Alla frågor och verk kommer ur boken <a href="/bestall">Svenska Kulturkanon – 100+ verk som skapade Sverige</a>.</div>'}
@@ -597,7 +597,7 @@ const LIVESPEL=[
  {id:'lbluff',n:'Bluffen',d:'Alla bluffar i hemlighet i telefonen och röstar sedan på det de tror är sant.'},
  {id:'ltid',n:'Tidslinjen',d:'Alla lag ordnar samma fem verk i sina telefoner. Flest rätt vinner.'}
 ];
-async function lfetch(body){const r=await fetch(LAPI,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'Fel '+r.status);return j}
+async function lfetch(body){const r=await fetch(LAPI,{method:'POST',keepalive:true,headers:{'content-type':'application/json'},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'Fel '+r.status);return j}
 const joinUrl=()=>location.origin+location.pathname.replace(/\.html$/,'')+'?rum='+L.rum;
 
 // ---------------- VÄRD ----------------
@@ -626,6 +626,7 @@ function hantera(g){
   if(d.typ==='join'){const lag=Math.max(0,Math.min(V.lag.length-1,+d.lag||0));V.spelare[g.id]={namn:String(d.namn||'Spelare').slice(0,20),lag};return true}
   const lag=lagAv(g.id);if(lag===undefined||!V.r||d.seq!==V.r.seq)return false;
   const r=V.r;
+  if(d.typ==='lamnade'){r.lamnade=r.lamnade||[];if(!r.lamnade.includes(lag)){r.lamnade.push(lag);return true}return false}
   if(r.typ==='jep'){
     if(d.typ==='val'&&r.steg==='bord'&&lag===r.valjer){const [k,i]=d.cell||[];if(r.bord[k]&&r.bord[k][i]&&!r.bord[k][i].anv){jepOppna(k,i);return true}}
     if(d.typ==='buzz'&&r.steg==='fraga'&&r.buzz===null&&!r.sparr.includes(lag)){r.buzz=lag;r.buzzNamn=V.spelare[g.id].namn;return true}
@@ -698,7 +699,7 @@ function vardVy(){
   if(V.fas==='lobby'||V.fas==='qr'){
     rita('<div class="topp"><button class="tillbaka" data-lv="avsluta">‹ Avsluta</button><span class="titel">Flera telefoner</span></div><div class="kort stack" style="text-align:center"><span class="tag">Skanna för att vara med</span><div id="lqr" style="display:flex;justify-content:center;margin:8px 0"></div><p style="margin:0">eller gå till <b>'+esc(location.host+location.pathname.replace(/\.html$/,''))+'</b> och skriv koden</p><div class="svar" style="color:var(--rod);font-size:56px;letter-spacing:.15em">'+L.rum+'</div></div>'+
     '<div class="stack" style="margin-top:12px">'+V.lag.map((l,i)=>{const m=sp.filter(([,s])=>s.lag===i).map(([,s])=>s.namn);return '<div class="ratt" style="display:block"><span class="prick" style="display:inline-block;background:'+l.f+'"></span> <b>'+esc(l.namn)+'</b><br><small style="margin:0">'+(m.length?m.map(esc).join(', '):'Ingen ännu')+'</small></div>'}).join('')+'</div>'+
-    '<div class="stack" style="margin-top:14px"><button class="knapp" data-lv="meny"'+(sp.length?'':' disabled')+'>'+(V.fas==='qr'?'Tillbaka till spelet':'Alla är med – välj spel')+'</button></div>');
+    '<div class="stack" style="margin-top:14px"><button class="knapp ljus" data-lv="dela">Skicka länken till dem som spelar på distans</button><p class="sma" style="margin:0">Spelar ni på distans? Alla ser frågorna och svarar i sin egen telefon – värdskärmen kan delas i ett videosamtal. Vill du själv spela, öppna länken i din telefon.</p><button class="knapp" data-lv="meny"'+(sp.length?'':' disabled')+'>'+(V.fas==='qr'?'Tillbaka till spelet':'Alla är med – välj spel')+'</button></div>');
     try{new QRCode($('#lqr'),{text:joinUrl(),width:220,height:220,correctLevel:QRCode.CorrectLevel.M})}catch(e){$('#lqr').textContent=joinUrl()}
     return;
   }
@@ -732,8 +733,8 @@ function vardVy(){
   rita(h);tickNedr();
 }
 function svaradeRad(r){return lagStatus(r.svarade)+'<div class="stack" style="margin-top:12px"><button class="knapp ljus" data-lv="avsluta-runda">Visa svaret nu</button></div>'}
-function lagStatus(klara){return '<div class="tag-tag" style="justify-content:center;margin-top:10px">'+V.lag.map((l,i)=>'<span class="chip'+(klara.includes(i)?' tur':'')+'"><span class="prick" style="background:'+l.f+'"></span>'+esc(l.namn)+(klara.includes(i)?' ✓':' …')+'</span>').join('')+'</div>'}
-function slutRad(r){if(!r.slut)return '';const p=Object.entries(r.poang||{}).map(([l,x])=>esc(V.lag[l].namn)+' +'+x).join(' · ');
+function lagStatus(klara){const lm=(V.r&&V.r.lamnade)||[];return '<div class="tag-tag" style="justify-content:center;margin-top:10px">'+V.lag.map((l,i)=>'<span class="chip'+(klara.includes(i)?' tur':'')+'"><span class="prick" style="background:'+l.f+'"></span>'+esc(l.namn)+(klara.includes(i)?' ✓':' …')+(lm.includes(i)?' ⚠':'')+'</span>').join('')+'</div>'+(lm.length?'<p class="sma" style="text-align:center">⚠ = någon i laget lämnade spelet medan frågan visades</p>':'')}
+function slutRad(r){if(!r.slut)return '';const p=Object.entries(r.poang||{}).map(([l,x])=>esc(V.lag[l].namn)+' +'+x+((r.lamnade||[]).includes(+l)?' ⚠':'')).join(' · ');
   return '<div class="kort rod" style="text-align:center;margin-top:10px"><b>'+(p||'Inga poäng den här gången')+'</b></div>'+larLive(r)+'<div class="stack" style="margin-top:12px"><button class="knapp" data-lspel="'+r.typ+'">En runda till</button><button class="knapp ljus" data-lv="meny">Annat spel</button></div>'}
 function larLive(r){if(r.typ==='ltid')return r.ratt.map(i=>r.texter[i]?'<div class="lar"><b>Lär dig mer</b><p><i>'+esc(r.kort[i].t)+'</i> ('+r.ar[i]+'). '+esc(r.texter[i])+'</p>'+(r.sidor[i]?'<span class="sida">Läs mer i boken, s. '+r.sidor[i]+'</span>':'')+'</div>':'').join('');
   if(!r.forklaring)return '';return '<div class="lar"><b>Lär dig mer</b><p>'+esc(r.forklaring)+'</p>'+(r.sida?'<span class="sida">Läs mer i boken, s. '+r.sida+'</span>':'')+'</div>'}
@@ -764,6 +765,9 @@ function telStart(rum){
   if(!T.id)T.id=Math.random().toString(36).slice(2,10)+Date.now().toString(36);
   telSpara();telPoll();telVy();vaken();
 }
+function telFragaOppen(){const g=L.lage,r=g&&g.r;if(!r||g.fas!=='spel'||r.slut)return false;const jag=g.spelare?.[T.id];if(!jag)return false;
+  if(r.typ==='jep')return r.steg==='fraga';if(r.typ==='lbluff')return r.steg==='skriv'||r.steg==='rosta';return !(r.svarade||[]).includes(jag.lag)}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&L.rum&&!V&&telFragaOppen()&&T.lokal.lamnadeSeq!==L.lage.r.seq){T.lokal.lamnadeSeq=L.lage.r.seq;telSpara();telGor({typ:'lamnade'})}});
 function telSpara(){try{localStorage.setItem('kanonkalaset-tel-'+L.rum,JSON.stringify(T))}catch(e){}}
 async function telGor(data){try{await lfetch({op:'gor',rum:L.rum,id:T.id,data:{...data,seq:L.lage?.r?.seq}})}catch(e){toast(e.message)}}
 function telPoll(){clearInterval(L.poll);const f=async()=>{if(document.visibilityState==='hidden')return;try{const r=await fetch(LAPI+'?rum='+L.rum+'&v='+L.v,{cache:'no-store'});const j=await r.json();
@@ -831,14 +835,113 @@ async function telKnapp(d,b){
 }
 function liveAterupta(){try{const s=JSON.parse(localStorage.getItem('kanonkalaset-live-vard'));if(s&&s.V&&s.V.fas!=='slut'){L.rum=s.rum;L.token=s.token;V=s.V;return true}}catch(e){}return false}
 
+
+// ================= UTMANA PÅ DISTANS =================
+// Alla spelar samma tio frågor när de vill. Servern har facit och klocka; telefonen får bara en fråga i taget.
+const UAPI='/api/utmaning';
+const U={id:null,pid:null,fraga:null,lamnade:0,timer:null,svarar:false};
+const enhetId=()=>{let e;try{e=localStorage.getItem('kanonkalaset-enhet')}catch(x){}if(!e){e=Math.random().toString(36).slice(2)+Date.now().toString(36);try{localStorage.setItem('kanonkalaset-enhet',e)}catch(x){}}return e};
+async function ufetch(body){const r=await fetch(UAPI,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));if(!r.ok){const e=new Error(j.error||'Fel '+r.status);e.klar=j.klar;throw e}return j}
+const utLank=id=>location.origin+location.pathname.replace(/\.html$/,'')+'?utmaning='+id;
+async function dela(url,text){
+  try{if(navigator.share){await navigator.share({title:'Kanonkalaset',text,url});return}}catch(e){if(e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(text+' '+url);toast('Länken är kopierad')}catch(e){prompt('Kopiera länken:',url)}
+}
+function utStart(){
+  rita('<div class="topp"><button class="tillbaka" data-g="start">‹ Tillbaka</button><span class="titel">Utmana på distans</span></div><h2>Utmana någon</h2><p class="lead">Du får en länk med tio frågor ur boken. Skicka den till familj och vänner – alla spelar samma frågor när de vill, och topplistan visar vem som vann.</p>'+
+  '<div class="kort stack"><label class="vem" for="unamn" style="text-align:left">Ditt namn</label><input id="unamn" maxlength="20" autocomplete="nickname" style="width:100%;min-height:52px;border-radius:12px;border:1.5px solid #cbbf9f;padding:0 14px;font:600 18px var(--ui)"><button class="knapp" data-ut="skapa">Skapa utmaning</button></div>'+
+  '<div class="lar"><b>Rättvist spel</b><p>Facit finns bara på servern och skickas först när du har svarat. Varje fråga har 20 sekunder och klockan går på servern – att ladda om sidan hjälper inte. Svarsalternativen blandas olika för alla, och den som lämnar spelet under en fråga markeras på topplistan.</p></div>');
+}
+async function utSkapa(){
+  const n=($('#unamn').value||'').trim();if(!n){toast('Skriv ditt namn');return}
+  try{const {id}=await ufetch({op:'skapa',namn:n});try{localStorage.setItem('kanonkalaset-namn',n)}catch(e){}history.replaceState(null,'','?utmaning='+id);U.id=id;
+    rita('<div class="topp"><button class="tillbaka" data-g="start">‹ Start</button><span class="titel">Utmaning '+id+'</span></div><div class="kort rod stack" style="text-align:center"><span class="tag" style="background:var(--guld);color:var(--ink)">Klar att skicka</span><h2 style="color:var(--gradde)">Din utmaning</h2><p>Skicka länken till dem du vill utmana. Den gäller i sju dagar.</p><div id="uqr" style="display:flex;justify-content:center;background:#fff;border-radius:12px;padding:10px;width:fit-content;margin:0 auto"></div><p class="sma" style="color:var(--blek);word-break:break-all">'+esc(utLank(id))+'</p></div>'+
+    '<div class="stack" style="margin-top:14px"><button class="knapp" data-ut="dela">Skicka länken</button><button class="knapp rod" data-ut="oppna">Spela själv nu</button></div>');
+    try{new QRCode($('#uqr'),{text:utLank(id),width:180,height:180,correctLevel:QRCode.CorrectLevel.M})}catch(e){}
+  }catch(e){toast(e.message)}
+}
+async function utOppna(id){
+  U.id=id.toUpperCase();rita('<div class="hero stack"><h2>Hämtar utmaningen …</h2></div>');
+  let j;try{const r=await fetch(UAPI+'?id='+U.id,{cache:'no-store'});j=await r.json();if(!r.ok)throw new Error(j.error)}catch(e){rita('<div class="hero stack"><h2>Utmaningen hittades inte</h2><p class="lead">'+esc(e.message)+'</p><button class="knapp" data-ut="ny">Skapa en egen utmaning</button><button class="knapp ljus" data-g="start">Till Kanonkalaset</button></div>');return}
+  let sparad=null;try{sparad=JSON.parse(localStorage.getItem('kanonkalaset-ut-'+U.id))}catch(e){}
+  const u=j.utmaning,namn=(()=>{try{return localStorage.getItem('kanonkalaset-namn')||''}catch(e){return ''}})();
+  rita('<div class="topp"><button class="tillbaka" data-g="start">‹ Kanonkalaset</button><span class="titel">Utmaning '+esc(u.id)+'</span></div><div class="kort rod stack" style="text-align:center"><span class="tag" style="background:var(--guld);color:var(--ink)">Du är utmanad</span><h2 style="color:var(--gradde)">'+esc(u.skapare)+' utmanar dig</h2><p>Tio frågor om verken som skapade Sverige. 20 sekunder per fråga – snabbare rätt svar ger mer poäng.</p></div>'+
+  (!u.oppen?'<p class="lead" style="text-align:center">Utmaningen är avslutad.</p>':sparad&&sparad.klar?'<p class="lead" style="text-align:center">Du har redan spelat. Så här ligger det till:</p>':sparad&&sparad.pid?'<div class="stack" style="margin-top:12px"><button class="knapp" data-ut="fortsatt">Fortsätt där du var</button></div>':
+   '<div class="kort stack" style="margin-top:12px"><label class="vem" for="unamn" style="text-align:left">Ditt namn på topplistan</label><input id="unamn" maxlength="20" value="'+esc(namn)+'" style="width:100%;min-height:52px;border-radius:12px;border:1.5px solid #cbbf9f;padding:0 14px;font:600 18px var(--ui)"><button class="knapp" data-ut="borja">Starta – klockan börjar direkt</button><p class="vem" style="margin:0">Lämna inte spelet medan en fråga visas – det syns på topplistan.</p></div>')+
+  utTopplista(j.topplista));
+}
+function utTopplista(t){
+  if(!t||!t.length)return '<p class="sma" style="text-align:center;margin-top:16px">Ingen har spelat än.</p>';
+  return '<h3 style="margin:20px 0 8px;color:var(--guld)">Topplista</h3><ol class="tavla">'+t.map((s,n)=>'<li><span class="plats">'+(n+1)+'</span><span class="namn">'+esc(s.namn)+(s.lamnade?' <small title="Lämnade spelet under en fråga">⚠ lämnade '+s.lamnade+'×</small>':'')+(s.klar?'':' <small>spelar ('+s.besvarade+'/'+s.antal+')</small>')+'</span><span class="ctl"><b>'+s.poang+'</b></span></li>').join('')+'</ol><p class="sma">⚠ betyder att spelaren lämnade spelet medan en fråga visades. Poängen räknas ändå.</p>';
+}
+async function utBorja(fortsatt){
+  let pid;
+  try{
+    if(fortsatt){pid=JSON.parse(localStorage.getItem('kanonkalaset-ut-'+U.id)).pid}
+    else{const n=($('#unamn').value||'').trim();if(!n){toast('Skriv ditt namn');return}try{localStorage.setItem('kanonkalaset-namn',n)}catch(e){}
+      const r=await ufetch({op:'borja',id:U.id,namn:n,enhet:enhetId()});pid=r.pid}
+  }catch(e){if(e.klar){try{localStorage.setItem('kanonkalaset-ut-'+U.id,JSON.stringify({klar:true}))}catch(x){}utOppna(U.id);toast(e.message);return}toast(e.message);return}
+  U.pid=pid;try{localStorage.setItem('kanonkalaset-ut-'+U.id,JSON.stringify({pid}))}catch(e){}vaken();utFraga();
+}
+async function utFraga(){
+  let f;try{f=await ufetch({op:'fraga',id:U.id,pid:U.pid})}catch(e){toast(e.message);return}
+  if(f.klar){utSlut(f.poang);return}
+  U.fraga=f;U.lamnade=0;U.svarar=false;const slut=Date.now()+f.kvar,sek=f.sek;
+  rita('<div class="topp"><span class="chip tur">Fråga '+(f.nr+1)+' av '+f.antal+'</span><span class="titel">'+f.poang+' poäng</span></div>'+
+  '<div class="timer" style="width:96px;height:96px"><svg viewBox="0 0 132 132"><circle class="bak" cx="66" cy="66" r="56"/><circle class="fram" id="ufram" cx="66" cy="66" r="56" stroke-dasharray="351.86" stroke-dashoffset="0"/></svg><div class="tal" id="utal" style="font-size:34px">'+Math.ceil(f.kvar/1000)+'</div></div>'+
+  (f.typ==='flerval'?'<div class="kort" style="margin-top:10px"><p class="fraga">'+esc(f.text)+'</p></div><div class="alt" style="margin-top:10px">'+f.alt.map((a,i)=>'<button data-usvar="'+i+'">'+esc(a)+'</button>').join('')+'</div>':
+   '<div class="kort" style="text-align:center;margin-top:10px"><span class="tag">Vilket år?</span><div class="ordet">'+esc(f.text)+'</div><div class="vem">'+esc(f.vem)+'</div></div><input id="uar" type="number" inputmode="numeric" placeholder="År" style="width:100%;min-height:64px;border-radius:14px;border:0;margin-top:12px;font:700 30px var(--ui);text-align:center"><div class="stack" style="margin-top:10px"><button class="knapp" data-ut="ar">Svara</button></div><p class="sma" style="text-align:center">Exakt rätt ger 200 poäng, varje år fel drar 4.</p>'));
+  stoppaTimer();
+  const tick=()=>{const kvar=Math.max(0,slut-Date.now()),s=Math.ceil(kvar/1000);const t=$('#utal');if(t)t.textContent=s;const c=$('#ufram');if(c)c.setAttribute('stroke-dashoffset',351.86*(1-kvar/(sek*1000)));if(s<=5)document.querySelector('.timer')?.classList.add('bradska');
+    if(kvar<=0){stoppaTimer();utSvara(f.typ==='ar'?($('#uar')?.value||null):null)}};
+  tick();timerId=setInterval(tick,250);
+}
+async function utSvara(svar){
+  if(U.svarar||!U.fraga)return;U.svarar=true;stoppaTimer();document.querySelectorAll('[data-usvar],[data-ut=ar]').forEach(b=>b.disabled=true);
+  const f=U.fraga;let r;
+  try{r=await ufetch({op:'svara',id:U.id,pid:U.pid,nr:f.nr,svar:f.typ==='flerval'?(svar===null?null:+svar):svar,lamnade:U.lamnade})}catch(e){toast(e.message);U.fraga=null;setTimeout(utFraga,800);return}
+  U.fraga=null;
+  const huvud=r.forSent?'Tiden tog slut':r.ratt?'Rätt!':f.typ==='ar'&&r.poang>0?'Nära!':'Fel';
+  rita('<div class="topp"><span class="chip tur">Fråga '+(f.nr+1)+' av '+f.antal+'</span><span class="titel">'+r.total+' poäng</span></div><div class="kort rod stack" style="text-align:center"><span class="tag" style="background:var(--guld);color:var(--ink)">'+huvud+'</span><h2 style="color:var(--gradde);font-size:52px">+'+r.poang+'</h2><p>'+(f.typ==='ar'?'Rätt år: <b>'+esc(r.rattSvar)+'</b>'+(r.din!==null?' – du svarade '+esc(r.din):''):'Rätt svar: <b>'+esc(r.rattSvar)+'</b>')+'</p><p class="sma" style="color:var(--blek)">'+(r.forSent?'Svaret kom efter tiden.':'Du svarade på '+String(r.sekunder).replace('.',',')+' sekunder.')+(U.lamnade?' Du lämnade spelet under frågan – det syns på topplistan.':'')+'</p></div>'+
+  (r.forklaring?'<div class="lar"><b>Lär dig mer</b><p>'+esc(r.forklaring)+'</p>'+(r.sida?'<span class="sida">Läs mer i boken, s. '+r.sida+'</span>':'')+'</div>':'')+
+  '<div class="stack" style="margin-top:14px"><button class="knapp" data-ut="nasta">'+(r.klar?'Se resultatet':'Nästa fråga')+'</button></div>');
+}
+async function utSlut(poang){
+  try{localStorage.setItem('kanonkalaset-ut-'+U.id,JSON.stringify({klar:true}))}catch(e){}
+  let t=[];try{const r=await fetch(UAPI+'?id='+U.id,{cache:'no-store'});t=(await r.json()).topplista||[]}catch(e){}
+  const namn=(()=>{try{return localStorage.getItem('kanonkalaset-namn')||''}catch(e){return ''}})(),plats=t.findIndex(s=>s.namn===namn)+1;
+  rita('<div class="topp"><button class="tillbaka" data-g="start">‹ Kanonkalaset</button><span class="titel">Utmaning '+esc(U.id)+'</span></div><div class="kort rod stack" style="text-align:center"><span class="tag" style="background:var(--guld);color:var(--ink)">Klart!</span><h2 style="color:var(--gradde);font-size:56px">'+poang+' poäng</h2>'+(plats?'<p>Du ligger på plats '+plats+' av '+t.length+'.</p>':'')+'</div>'+
+  '<div class="stack" style="margin-top:14px"><button class="knapp" data-ut="dela">Utmana fler med samma frågor</button><button class="knapp ljus" data-ut="ny">Skapa en ny utmaning</button><button class="knapp ljus" data-ut="uppdatera">Uppdatera topplistan</button></div>'+utTopplista(t)+
+  '<div class="stack" style="margin-top:16px"><a class="knapp rod" href="/bestall" style="text-decoration:none">Läs mer i boken Svenska Kulturkanon</a></div>');
+  if(plats===1)fira();
+}
+// Lämnar man sidan medan en fråga visas räknas det
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&U.fraga&&!U.svarar)U.lamnade++});
+window.addEventListener('blur',()=>{if(U.fraga&&!U.svarar&&document.visibilityState==='visible')U.lamnade++});
+function utKnapp(d){
+  const a=d.ut;
+  if(a==='ny'){history.replaceState(null,'',location.pathname);utStart();return}
+  if(a==='skapa'){utSkapa();return}
+  if(a==='dela'){dela(utLank(U.id),'Jag utmanar dig i Kanonkalaset – tio frågor om verken som skapade Sverige!');return}
+  if(a==='oppna'){utOppna(U.id);return}
+  if(a==='borja'){utBorja(false);return}
+  if(a==='fortsatt'){utBorja(true);return}
+  if(a==='ar'){const v=$('#uar').value;if(!v){toast('Skriv ett år');return}utSvara(v);return}
+  if(a==='nasta'){utFraga();return}
+  if(a==='uppdatera'){utSlut(+($('h2')?.textContent||'0').replace(/\D/g,''));return}
+}
+
 // ---------- händelser ----------
 const VY={start,lagen,meny,tavla:()=>tavla(false)};
 document.addEventListener('input',e=>{const n=e.target.dataset.namn;if(n!==undefined){S.lag[n].namn=e.target.value.trim()||NAMN[n];spara()}});
 document.addEventListener('click',e=>{
   const b=e.target.closest('button,[data-g]');if(!b)return;const d=b.dataset;
+  if(d.ut){utKnapp(d);return}
+  if(d.usvar!==undefined){utSvara(+d.usvar);return}
   if(d.lv==='lagen'){lagenLive=true;lagen();return}
   if(d.lv==='starta'){lagenLive=false;liveStarta();return}
   if(d.lv==='ater'){vardLoop();vardVy();vaken();return}
+  if(d.lv==='dela'){dela(joinUrl(),'Var med i Kanonkalaset! Rumskod '+L.rum);return}
   if(d.lv==='ga'){const k=($('#rumkod').value||'').trim().toUpperCase();if(!/^[A-Z]{4}$/.test(k)){toast('Rumskoden har fyra bokstäver');return}history.replaceState(null,'','?rum='+k);telStart(k);return}
   if(d.lv){liveKnapp(d);return}
   if(d.lspel){liveSpel(d.lspel);return}
@@ -902,7 +1005,7 @@ document.addEventListener('click',e=>{
 
 // snö
 {const s=$('#sno');const n=matchMedia('(prefers-reduced-motion:reduce)').matches?0:36;for(let k=0;k<n;k++){const i=document.createElement('i');const z=2+Math.random()*5;i.style.cssText='left:'+Math.random()*100+'vw;width:'+z+'px;height:'+z+'px;opacity:'+(.35+Math.random()*.5)+';animation-duration:'+(8+Math.random()*10)+'s;animation-delay:-'+Math.random()*18+'s;--dx:'+(Math.random()*80-40)+'px';s.appendChild(i)}}
-{const q=new URLSearchParams(location.search).get('rum');if(q&&/^[A-Za-z]{4}$/.test(q))telStart(q);else start();}
+{const P=new URLSearchParams(location.search),q=P.get('rum'),ui=P.get('utmaning');if(ui&&/^[A-Za-z2-9]{6}$/.test(ui))utOppna(ui);else if(q&&/^[A-Za-z]{4}$/.test(q))telStart(q);else start();}
 }
 </script>
 </body>
